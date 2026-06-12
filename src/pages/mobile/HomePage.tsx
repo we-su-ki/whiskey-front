@@ -1,9 +1,9 @@
 // src/pages/mobile/HomePage.tsx (프로젝트 경로에 맞게 수정하세요)
-import { DrinkCarousel } from '../../components/DrinkCarousel';
+import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
 
 export default function HomePage() {
   return (
-    <>
+    <div className="pt-5">
       {/* 캐러셀 컴포넌트 */}
       <DrinkCarousel />
 
@@ -20,7 +20,8 @@ export default function HomePage() {
         <button className="w-full h-12 bg-blue-600 text-white font-medium rounded-xl shadow-md shadow-blue-100 active:bg-blue-700 active:scale-[0.99] transition-all">
           기능 실행 버튼
         </button>
+
       </div>
-    </>
+    </div>
   );
 }

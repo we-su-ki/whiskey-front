@@ -2,14 +2,26 @@
 import { useState } from 'react';
 import HomePage from './HomePage';     // 방금 분리한 홈 페이지
 import RecipePage from './RecipePage';   // 기존 레시피 페이지
-import CreatePage from './CreatePage';   // 기존 생성 페이지
+import CreatePage from './PredictPage';   // 기존 생성 페이지
 
 type MobileTabType = 'recipe' | 'home' | 'create';
 
 export default function MobilePage() {
   const [activeTab, setActiveTab] = useState<MobileTabType>('home');
 
-  // 모바일 탭 내부 라우팅 (각 페이지 컴포넌트 호출)
+  // 👉 탭별 헤더 타이틀
+  const getHeaderTitle = () => {
+    switch (activeTab) {
+      case 'recipe':
+        return '레시피';
+      case 'create':
+        return '칵테일 생성';
+      case 'home':
+      default:
+        return 'Wesuki';
+    }
+  };
+
   const renderMobileContent = () => {
     switch (activeTab) {
       case 'recipe':
@@ -30,7 +42,9 @@ export default function MobilePage() {
         
         {/* 1. 상단 고정 헤더 */}
         <header className="h-[55px] w-full border-b border-gray-200 bg-white flex items-center justify-between px-4 absolute top-0 left-0 z-10">
-          <h1 className="text-lg font-bold text-gray-800">MyMobileWeb</h1>
+          <h1 className="text-base font-bold text-gray-800">
+            {getHeaderTitle()}
+          </h1>
           <button className="p-2 text-xl hover:opacity-70 active:scale-95 transition-transform">🔔</button>
         </header>
 
@@ -40,29 +54,41 @@ export default function MobilePage() {
         </main>
 
         {/* 3. 하단 고정 탭바 */}
-        <nav className="h-[55px] w-full border-t border-gray-200 bg-white flex justify-around items-center absolute bottom-0 left-0 z-10 px-6">
-          <button 
+        <nav className="h-[65px] w-full border-t border-gray-200 bg-white flex justify-around items-center absolute bottom-0 left-0 z-10">
+          <button
             onClick={() => setActiveTab('recipe')}
-            className={`flex flex-col items-center gap-0.5 group ${activeTab === 'recipe' ? 'text-blue-600' : 'text-gray-400'}`}
+            className={`flex flex-col items-center justify-center transition-colors ${
+              activeTab === 'recipe'
+                ? 'text-blue-600 font-semibold'
+                : 'text-gray-500'
+            }`}
           >
-            <span className="text-xl transition-transform group-active:scale-90">📖</span>
-            <span className="text-[10px] font-medium">레시피</span>
+            <span className="text-2xl">📖</span>
+            <span className="text-xs mt-1">레시피</span>
           </button>
-          
-          <button 
+
+          <button
             onClick={() => setActiveTab('home')}
-            className={`flex flex-col items-center gap-0.5 group ${activeTab === 'home' ? 'text-blue-600' : 'text-gray-400'}`}
+            className={`flex flex-col items-center justify-center transition-colors ${
+              activeTab === 'home'
+                ? 'text-blue-600 font-semibold'
+                : 'text-gray-500'
+            }`}
           >
-            <span className="text-xl transition-transform group-active:scale-90">🏠</span>
-            <span className="text-[10px] font-medium">홈</span>
+            <span className="text-2xl">🏠</span>
+            <span className="text-xs mt-1">홈</span>
           </button>
-          
-          <button 
+
+          <button
             onClick={() => setActiveTab('create')}
-            className={`flex flex-col items-center gap-0.5 group ${activeTab === 'create' ? 'text-blue-600' : 'text-gray-400'}`}
+            className={`flex flex-col items-center justify-center transition-colors ${
+              activeTab === 'create'
+                ? 'text-blue-600 font-semibold'
+                : 'text-gray-500'
+            }`}
           >
-            <span className="text-xl transition-transform group-active:scale-90">🍸</span>
-            <span className="text-[10px] font-medium">칵테일 생성</span>
+            <span className="text-2xl">🍸</span>
+            <span className="text-xs mt-1">칵테일 생성</span>
           </button>
         </nav>
 

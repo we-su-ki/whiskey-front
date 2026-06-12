@@ -1,7 +1,7 @@
 // src/types.ts
 
 export interface TasteProfile {
-  abv: number;
+  abv?: number;
   sweetness: number;
   sourness: number;
   bitterness: number;
@@ -21,6 +21,8 @@ export interface FetchCocktailsParams {
   size?: number;
   method?: string;
   keyword?: string;
+
+  is_alcohol?: boolean;
 }
 
 export interface PageResponse<T> {
@@ -59,6 +61,9 @@ export interface Cocktail {
     | 'Float';
 
   ingredients: CocktailIngredient[];
+
+  pureAlcoholGrams: number;      // 추가
+  proofInsideBracket: number;    // 추가 (이 필드가 도수입니다)
 
   scoreStrength: number;
   scoreSweetSour: number;

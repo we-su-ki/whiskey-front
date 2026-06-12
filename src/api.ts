@@ -64,20 +64,32 @@ export async function fetchCocktails({
   size = 20,
   method,
   keyword,
+  is_alcohol,
 }: FetchCocktailsParams = {}): Promise<PageResponse<Cocktail>> {
   try {
     const params = new URLSearchParams({
       page: page.toString(),
       size: size.toString(),
     });
+
     if (method) params.append('method', method);
     if (keyword) params.append('keyword', keyword);
 
-    const res = await fetchWithTimeout(`${BASE}/cocktails?${params.toString()}`);
+    // ✅ boolean → string 변환
+    if (typeof is_alcohol === 'boolean') {
+      params.append('is_alcohol', String(is_alcohol));
+    }
+
+    const res = await fetchWithTimeout(
+      `${BASE}/cocktails?${params.toString()}`
+    );
+
     if (!res.ok) throw new Error(`서버 오류 (${res.status})`);
+
     return res.json() as Promise<PageResponse<Cocktail>>;
   } catch (err) {
     console.error('[API] /cocktails 호출 실패', err);
+
     return {
       content: MOCK_COCKTAILS as Cocktail[],
       pageNumber: page,

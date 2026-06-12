@@ -29,7 +29,7 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
       <div className="text-left">
         <p style={{
           fontFamily: "'Cinzel', serif",
-          fontSize: '13px',
+          fontSize: '15px',
           letterSpacing: '0.18em',
           color: isActive ? '#3C3A37' : '#7A6A5E',
           fontWeight: 500,
@@ -39,7 +39,7 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
         </p>
         <p style={{
           fontFamily: "'Montserrat', sans-serif",
-          fontSize: '9px',
+          fontSize: '11px',
           letterSpacing: '0.2em',
           color: isActive ? 'rgba(60,58,55,0.7)' : '#5C5450',
           marginTop: '3px',

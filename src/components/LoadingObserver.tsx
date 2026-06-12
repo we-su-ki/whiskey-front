@@ -28,12 +28,12 @@ export default function LoadingObserver({ onIntersect, isLoading, isLast }: any)
               borderRadius: '50%',
             }}
           />
-          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.3em', color: '#7A6A5E', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.3em', color: '#7A6A5E', textTransform: 'uppercase' }}>
             Loading
           </span>
         </div>
       ) : isLast ? (
-        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.3em', color: '#5C5450', textTransform: 'uppercase' }}>
+        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.3em', color: '#5C5450', textTransform: 'uppercase' }}>
           — End of Collection —
         </span>
       ) : null}

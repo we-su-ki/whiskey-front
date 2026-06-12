@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import FilterContent, { type FilterParams } from './Recipe/FilterContent';
+import FilterContent, { type FilterParams, DEFAULT_FILTER_PARAMS } from './Recipe/FilterContent';
 
 type Props = {
   params: FilterParams;
@@ -8,7 +8,7 @@ type Props = {
 };
 
 export default function FilterModal({ params, setParams, onClose }: Props) {
-  const [tempParams, setTempParams] = useState<FilterParams>(params);
+  const [tempParams, setTempParams] = useState<FilterParams>({ ...DEFAULT_FILTER_PARAMS, ...params });
 
   const handleApply = () => {
     setParams(tempParams);
@@ -22,7 +22,7 @@ export default function FilterModal({ params, setParams, onClose }: Props) {
       onClick={onClose}
     >
       <div
-        className="w-full p-6"
+        className="w-full p-6 max-h-[80vh] overflow-y-auto"
         style={{
           background: '#424040',
           borderTop: '1px solid rgba(255,255,255,0.07)',
@@ -31,7 +31,7 @@ export default function FilterModal({ params, setParams, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-6">
-          <h2 style={{ fontFamily: "'Cinzel', serif", fontSize: '18px', fontWeight: 500, letterSpacing: '0.18em', color: '#D2C2A8', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)', margin: 0 }}>
+          <h2 style={{ fontFamily: "'Cinzel', serif", fontSize: '20px', fontWeight: 500, letterSpacing: '0.18em', color: '#D2C2A8', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)', margin: 0 }}>
             Filter
           </h2>
           <button

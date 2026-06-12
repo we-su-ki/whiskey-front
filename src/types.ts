@@ -19,10 +19,23 @@ export interface TasteProfile {
 export interface FetchCocktailsParams {
   page?: number;
   size?: number;
-  method?: string;
   keyword?: string;
-
-  is_alcohol?: boolean;
+  method?: string;
+  isAlcohol?: boolean;
+  minProof?: number;
+  maxProof?: number;
+  minSweetness?: number; maxSweetness?: number;
+  minSourness?: number; maxSourness?: number;
+  minBitterness?: number; maxBitterness?: number;
+  minUmamiSalty?: number; maxUmamiSalty?: number;
+  minFruity?: number; maxFruity?: number;
+  minCitrus?: number; maxCitrus?: number;
+  minFloral?: number; maxFloral?: number;
+  minHerbal?: number; maxHerbal?: number;
+  minSpicy?: number; maxSpicy?: number;
+  minWoodySmoky?: number; maxWoodySmoky?: number;
+  minBody?: number; maxBody?: number;
+  minFizzy?: number; maxFizzy?: number;
 }
 
 export interface PageResponse<T> {

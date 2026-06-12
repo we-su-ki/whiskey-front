@@ -18,7 +18,7 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
         marginBottom: '8px',
       }}
     >
-      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
         선택한 재료
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
@@ -26,7 +26,7 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
       <div className="space-y-3">
         {items.map((item) => (
           <div key={item.id} className="flex items-center justify-between">
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#887870', letterSpacing: '0.08em' }}>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#887870', letterSpacing: '0.08em' }}>
               {item.name}
             </span>
             <div className="flex items-center gap-2">
@@ -41,13 +41,13 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
                   border: '1px solid rgba(255,255,255,0.06)',
                   borderRadius: '2px',
                   fontFamily: "'Montserrat', sans-serif",
-                  fontSize: '11px',
+                  fontSize: '13px',
                   color: '#D2C2A8',
                   textAlign: 'center',
                   boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
                 }}
               />
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', color: '#5C5450', letterSpacing: '0.1em' }}>ml</span>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#5C5450', letterSpacing: '0.1em' }}>ml</span>
               <button
                 onClick={() => onRemove(item.id)}
                 style={{

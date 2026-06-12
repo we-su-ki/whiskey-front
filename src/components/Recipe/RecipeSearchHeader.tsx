@@ -30,7 +30,7 @@ export default function RecipeSearchHeader({ onSearch, onOpenFilter }: any) {
               border: '1px solid rgba(255,255,255,0.06)',
               borderRadius: '2px',
               fontFamily: "'Montserrat', sans-serif",
-              fontSize: '12px',
+              fontSize: '14px',
               color: '#D2C2A8',
               letterSpacing: '0.08em',
               boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',

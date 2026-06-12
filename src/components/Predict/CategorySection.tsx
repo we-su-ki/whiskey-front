@@ -31,7 +31,7 @@ export default function CategorySection({ title, items, isSelected, onToggle }: 
         className="w-full h-[54px] px-4 flex items-center justify-between transition-opacity hover:opacity-80"
         style={{
           fontFamily: "'Cinzel', serif",
-          fontSize: '12px',
+          fontSize: '14px',
           letterSpacing: '0.16em',
           color: isOpen ? '#B89070' : '#887870',
           textShadow: isOpen ? '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)' : 'none',
@@ -57,7 +57,7 @@ export default function CategorySection({ title, items, isSelected, onToggle }: 
               border: '1px solid rgba(255,255,255,0.06)',
               borderRadius: '2px',
               fontFamily: "'Montserrat', sans-serif",
-              fontSize: '11px',
+              fontSize: '13px',
               color: '#D2C2A8',
               boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
             }}
@@ -74,7 +74,7 @@ export default function CategorySection({ title, items, isSelected, onToggle }: 
                         color: '#3C3A37',
                         border: '1px solid #B89070',
                         fontFamily: "'Montserrat', sans-serif",
-                        fontSize: '10px',
+                        fontSize: '12px',
                         letterSpacing: '0.1em',
                         padding: '5px 12px',
                         borderRadius: '2px',
@@ -86,7 +86,7 @@ export default function CategorySection({ title, items, isSelected, onToggle }: 
                         color: '#7A6A5E',
                         border: '1px solid rgba(255,255,255,0.05)',
                         fontFamily: "'Montserrat', sans-serif",
-                        fontSize: '10px',
+                        fontSize: '12px',
                         letterSpacing: '0.1em',
                         padding: '5px 12px',
                         borderRadius: '2px',

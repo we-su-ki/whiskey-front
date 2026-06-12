@@ -62,9 +62,22 @@ export async function recommendCocktails(query: string): Promise<Cocktail[]> {
 export async function fetchCocktails({
   page = 0,
   size = 20,
-  method,
   keyword,
-  is_alcohol,
+  method,
+  isAlcohol,
+  minProof, maxProof,
+  minSweetness, maxSweetness,
+  minSourness, maxSourness,
+  minBitterness, maxBitterness,
+  minUmamiSalty, maxUmamiSalty,
+  minFruity, maxFruity,
+  minCitrus, maxCitrus,
+  minFloral, maxFloral,
+  minHerbal, maxHerbal,
+  minSpicy, maxSpicy,
+  minWoodySmoky, maxWoodySmoky,
+  minBody, maxBody,
+  minFizzy, maxFizzy,
 }: FetchCocktailsParams = {}): Promise<PageResponse<Cocktail>> {
   try {
     const params = new URLSearchParams({
@@ -72,12 +85,32 @@ export async function fetchCocktails({
       size: size.toString(),
     });
 
-    if (method) params.append('method', method);
     if (keyword) params.append('keyword', keyword);
+    if (method) params.append('method', method);
+    if (typeof isAlcohol === 'boolean') params.append('isAlcohol', String(isAlcohol));
+    if (minProof != null && minProof > 0) params.append('minProof', String(minProof));
+    if (maxProof != null && maxProof < 60) params.append('maxProof', String(maxProof));
 
-    // ✅ boolean → string 변환
-    if (typeof is_alcohol === 'boolean') {
-      params.append('is_alcohol', String(is_alcohol));
+    const tasteEntries: [string, number | undefined][] = [
+      ['minSweetness', minSweetness], ['maxSweetness', maxSweetness],
+      ['minSourness', minSourness], ['maxSourness', maxSourness],
+      ['minBitterness', minBitterness], ['maxBitterness', maxBitterness],
+      ['minUmamiSalty', minUmamiSalty], ['maxUmamiSalty', maxUmamiSalty],
+      ['minFruity', minFruity], ['maxFruity', maxFruity],
+      ['minCitrus', minCitrus], ['maxCitrus', maxCitrus],
+      ['minFloral', minFloral], ['maxFloral', maxFloral],
+      ['minHerbal', minHerbal], ['maxHerbal', maxHerbal],
+      ['minSpicy', minSpicy], ['maxSpicy', maxSpicy],
+      ['minWoodySmoky', minWoodySmoky], ['maxWoodySmoky', maxWoodySmoky],
+      ['minBody', minBody], ['maxBody', maxBody],
+      ['minFizzy', minFizzy], ['maxFizzy', maxFizzy],
+    ];
+    for (const [key, val] of tasteEntries) {
+      if (val != null) {
+        const isMin = key.startsWith('min');
+        if (isMin && val > 0) params.append(key, String(val));
+        if (!isMin && val < 10) params.append(key, String(val));
+      }
     }
 
     const res = await fetchWithTimeout(

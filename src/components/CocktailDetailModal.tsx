@@ -69,7 +69,7 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
               border: '1px solid #B89070',
               color: '#B89070',
               fontFamily: "'Montserrat', sans-serif",
-              fontSize: '9px',
+              fontSize: '11px',
               letterSpacing: '0.22em',
               padding: '3px 8px',
               borderRadius: '2px',
@@ -82,7 +82,7 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
           <h2
             style={{
               fontFamily: "'Cinzel', serif",
-              fontSize: '22px',
+              fontSize: '24px',
               fontWeight: 500,
               letterSpacing: '0.08em',
               color: '#D2C2A8',
@@ -96,13 +96,13 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
 
         {/* Body */}
         <div className="px-6 pb-6 overflow-y-auto space-y-5">
-          <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#7A6A5E', fontStyle: 'italic', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#7A6A5E', fontStyle: 'italic', lineHeight: 1.7 }}>
             "{cocktail.reviewText}"
           </p>
 
           {/* Recipe */}
           <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '14px' }}>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '10px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '10px' }}>
               Recipe
             </p>
             <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '10px' }} />
@@ -112,7 +112,7 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
                   key={idx}
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: '10px',
+                    fontSize: '12px',
                     color: '#887870',
                     background: '#3C3A37',
                     border: '1px solid rgba(255,255,255,0.06)',
@@ -125,14 +125,14 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
                 </span>
               ))}
             </div>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', color: '#5C5450', marginTop: '8px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#5C5450', marginTop: '8px' }}>
               {cocktail.glassRaw} / {cocktail.garnishRaw}
             </p>
           </div>
 
           {/* Taste Profile */}
           <div>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
               Taste Profile
             </p>
             <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
@@ -141,8 +141,8 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
               {/* ABV */}
               <div>
                 <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#7A6A5E' }}>알코올 도수 (ABV)</span>
-                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', fontWeight: 600 }}>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#7A6A5E' }}>알코올 도수 (ABV)</span>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#B89070', fontWeight: 600 }}>
                     {(cocktail.proofInsideBracket ?? 0).toFixed(1)}%
                   </span>
                 </div>
@@ -160,8 +160,8 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
               {allStats.map((stat, idx) => (
                 <div key={idx}>
                   <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#7A6A5E' }}>{stat.label}</span>
-                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', fontWeight: 600 }}>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#7A6A5E' }}>{stat.label}</span>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#B89070', fontWeight: 600 }}>
                       {stat.value.toFixed(1)} / 10
                     </span>
                   </div>
@@ -175,10 +175,10 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
 
           {/* Method Guide */}
           <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '14px' }}>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '8px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '8px' }}>
               Method
             </p>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#7A6A5E', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#7A6A5E', lineHeight: 1.7 }}>
               {cocktail.methodRaw}
             </p>
           </div>

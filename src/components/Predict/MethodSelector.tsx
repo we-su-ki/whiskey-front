@@ -17,7 +17,7 @@ export default function MethodSelector({ method, setMethod }: Props) {
         marginBottom: '8px',
       }}
     >
-      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
         제조 방법
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
@@ -35,7 +35,7 @@ export default function MethodSelector({ method, setMethod }: Props) {
                     color: '#3C3A37',
                     border: '1px solid #B89070',
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: '10px',
+                    fontSize: '12px',
                     letterSpacing: '0.15em',
                     padding: '8px 16px',
                     borderRadius: '2px',
@@ -47,7 +47,7 @@ export default function MethodSelector({ method, setMethod }: Props) {
                     color: '#7A6A5E',
                     border: '1px solid rgba(255,255,255,0.05)',
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: '10px',
+                    fontSize: '12px',
                     letterSpacing: '0.15em',
                     padding: '8px 16px',
                     borderRadius: '2px',

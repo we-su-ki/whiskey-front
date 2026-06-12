@@ -1,10 +1,39 @@
-﻿import React from 'react';
+import React from 'react';
 
 export type FilterParams = {
   keyword: string;
   method: string;
-  is_alcohol: string;
-  strength: string;
+  isAlcohol: string;
+  minProof: number; maxProof: number;
+  minSweetness: number; maxSweetness: number;
+  minSourness: number; maxSourness: number;
+  minBitterness: number; maxBitterness: number;
+  minUmamiSalty: number; maxUmamiSalty: number;
+  minFruity: number; maxFruity: number;
+  minCitrus: number; maxCitrus: number;
+  minFloral: number; maxFloral: number;
+  minHerbal: number; maxHerbal: number;
+  minSpicy: number; maxSpicy: number;
+  minWoodySmoky: number; maxWoodySmoky: number;
+  minBody: number; maxBody: number;
+  minFizzy: number; maxFizzy: number;
+};
+
+export const DEFAULT_FILTER_PARAMS: FilterParams = {
+  keyword: '', method: '', isAlcohol: '',
+  minProof: 0, maxProof: 60,
+  minSweetness: 0, maxSweetness: 10,
+  minSourness: 0, maxSourness: 10,
+  minBitterness: 0, maxBitterness: 10,
+  minUmamiSalty: 0, maxUmamiSalty: 10,
+  minFruity: 0, maxFruity: 10,
+  minCitrus: 0, maxCitrus: 10,
+  minFloral: 0, maxFloral: 10,
+  minHerbal: 0, maxHerbal: 10,
+  minSpicy: 0, maxSpicy: 10,
+  minWoodySmoky: 0, maxWoodySmoky: 10,
+  minBody: 0, maxBody: 10,
+  minFizzy: 0, maxFizzy: 10,
 };
 
 type Props = {
@@ -16,8 +45,8 @@ type Props = {
 
 const labelStyle: React.CSSProperties = {
   fontFamily: "'Montserrat', sans-serif",
-  fontSize: '9px',
-  letterSpacing: '0.45em',
+  fontSize: '11px',
+  letterSpacing: '0.4em',
   textTransform: 'uppercase',
   color: '#B89070',
   marginBottom: '10px',
@@ -27,66 +56,122 @@ const labelStyle: React.CSSProperties = {
 const dividerStyle: React.CSSProperties = {
   borderTop: '1px solid rgba(0,0,0,0.4)',
   borderBottom: '1px solid rgba(255,255,255,0.07)',
-  marginBottom: '12px',
+  marginBottom: '14px',
 };
 
 const activePill: React.CSSProperties = {
-  background: '#B89070',
-  color: '#3C3A37',
+  background: '#B89070', color: '#3C3A37',
   border: '1px solid #B89070',
   fontFamily: "'Montserrat', sans-serif",
-  fontSize: '10px',
-  letterSpacing: '0.12em',
-  padding: '6px 14px',
-  borderRadius: '2px',
-  cursor: 'pointer',
-  fontWeight: 600,
+  fontSize: '12px', letterSpacing: '0.12em',
+  padding: '6px 14px', borderRadius: '2px',
+  cursor: 'pointer', fontWeight: 600,
 };
 
 const inactivePill: React.CSSProperties = {
-  background: '#424040',
-  color: '#7A6A5E',
+  background: '#424040', color: '#7A6A5E',
   border: '1px solid rgba(255,255,255,0.06)',
   fontFamily: "'Montserrat', sans-serif",
-  fontSize: '10px',
-  letterSpacing: '0.12em',
-  padding: '6px 14px',
-  borderRadius: '2px',
+  fontSize: '12px', letterSpacing: '0.12em',
+  padding: '6px 14px', borderRadius: '2px',
   cursor: 'pointer',
 };
 
+function DualSlider({
+  label, abbr, min, max, step, minVal, maxVal, onMinChange, onMaxChange,
+}: {
+  label: string; abbr?: string; min: number; max: number; step: number;
+  minVal: number; maxVal: number;
+  onMinChange: (v: number) => void;
+  onMaxChange: (v: number) => void;
+}) {
+  const minPct = ((minVal - min) / (max - min)) * 100;
+  const maxPct = ((maxVal - min) / (max - min)) * 100;
+  const isDefault = minVal === min && maxVal === max;
+
+  return (
+    <div style={{ marginBottom: '16px' }}>
+      <div className="flex justify-between items-center" style={{ marginBottom: '8px' }}>
+        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7A6A5E' }}>
+          {label}
+        </span>
+        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: isDefault ? '#5C5450' : '#B89070' }}>
+          {isDefault ? '전체' : `${minVal}${abbr ?? ''} – ${maxVal}${abbr ?? ''}`}
+        </span>
+      </div>
+
+      <div style={{ position: 'relative', height: '20px' }}>
+        {/* Track */}
+        <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: '2px', transform: 'translateY(-50%)', background: '#2C2A28', borderRadius: '1px' }}>
+          <div style={{ position: 'absolute', left: `${minPct}%`, width: `${maxPct - minPct}%`, height: '100%', background: '#B89070', borderRadius: '1px' }} />
+        </div>
+
+        {/* Thumbs (visual only) */}
+        <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#B89070', borderRadius: '50%', border: '2px solid #3C3A37', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
+        <div style={{ position: 'absolute', top: '50%', left: `${maxPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#B89070', borderRadius: '50%', border: '2px solid #3C3A37', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
+
+        {/* Min range input */}
+        <input
+          type="range" min={min} max={max} step={step} value={minVal}
+          onChange={e => { const v = +e.target.value; onMinChange(Math.min(v, maxVal)); }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: minVal > (max + min) / 2 ? 5 : 3 }}
+        />
+        {/* Max range input */}
+        <input
+          type="range" min={min} max={max} step={step} value={maxVal}
+          onChange={e => { const v = +e.target.value; onMaxChange(Math.max(v, minVal)); }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: minVal > (max + min) / 2 ? 3 : 5 }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function FilterContent({ params, setParams, onApply, showApplyButton = true }: Props) {
+  const set = <K extends keyof FilterParams>(key: K, val: FilterParams[K]) =>
+    setParams(p => ({ ...p, [key]: val }));
+
+  const tasteSliders: { label: string; minKey: keyof FilterParams; maxKey: keyof FilterParams }[] = [
+    { label: '단맛', minKey: 'minSweetness', maxKey: 'maxSweetness' },
+    { label: '산미', minKey: 'minSourness', maxKey: 'maxSourness' },
+    { label: '쓴맛', minKey: 'minBitterness', maxKey: 'maxBitterness' },
+    { label: '감칠/짠맛', minKey: 'minUmamiSalty', maxKey: 'maxUmamiSalty' },
+    { label: '과일향', minKey: 'minFruity', maxKey: 'maxFruity' },
+    { label: '시트러스', minKey: 'minCitrus', maxKey: 'maxCitrus' },
+    { label: '꽃향', minKey: 'minFloral', maxKey: 'maxFloral' },
+    { label: '허브향', minKey: 'minHerbal', maxKey: 'maxHerbal' },
+    { label: '스파이시', minKey: 'minSpicy', maxKey: 'maxSpicy' },
+    { label: '우디/스모키', minKey: 'minWoodySmoky', maxKey: 'maxWoodySmoky' },
+    { label: '바디감', minKey: 'minBody', maxKey: 'maxBody' },
+    { label: '탄산감', minKey: 'minFizzy', maxKey: 'maxFizzy' },
+  ];
+
   return (
     <div className="w-full space-y-5">
+
       {/* 제조 방식 */}
       <div>
         <span style={labelStyle}>제조 방식</span>
         <div style={dividerStyle} />
         <div className="flex flex-wrap gap-2">
-          {['', 'Shaking', 'Stirring'].map((m) => (
-            <button
-              key={m || 'all'}
-              onClick={() => setParams(p => ({ ...p, method: m }))}
-              style={params.method === m ? activePill : inactivePill}
-            >
+          {['', 'Shake', 'Build', 'Stir', 'Blend', 'Float'].map((m) => (
+            <button key={m || 'all'} onClick={() => set('method', m)}
+              style={params.method === m ? activePill : inactivePill}>
               {m || '전체'}
             </button>
           ))}
         </div>
       </div>
 
-      {/* 알코올 여부 */}
+      {/* 알코올 유무 */}
       <div>
         <span style={labelStyle}>알코올</span>
         <div style={dividerStyle} />
         <div className="flex flex-wrap gap-2">
-          {['', 'true', 'false'].map((v) => (
-            <button
-              key={v || 'all-alc'}
-              onClick={() => setParams(p => ({ ...p, is_alcohol: v }))}
-              style={params.is_alcohol === v ? activePill : inactivePill}
-            >
-              {v === '' ? '전체' : v === 'true' ? '알콜' : '논알콜'}
+          {(['', 'true', 'false'] as const).map((v) => (
+            <button key={v || 'all-alc'} onClick={() => set('isAlcohol', v)}
+              style={params.isAlcohol === v ? activePill : inactivePill}>
+              {v === '' ? '전체' : v === 'true' ? '알코올' : '논알코올'}
             </button>
           ))}
         </div>
@@ -94,38 +179,62 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
 
       {/* 도수 */}
       <div>
-        <span style={labelStyle}>도수</span>
+        <span style={labelStyle}>도수 (ABV)</span>
         <div style={dividerStyle} />
-        <div className="flex flex-wrap gap-2">
-          {['', 'low', 'mid', 'high'].map((v) => (
-            <button
-              key={v || 'all-strength'}
-              onClick={() => setParams(p => ({ ...p, strength: v }))}
-              style={params.strength === v ? activePill : inactivePill}
-            >
-              {v === '' ? '전체' : v === 'low' ? 'Low' : v === 'mid' ? 'Mid' : 'High'}
-            </button>
+        <DualSlider
+          label="" abbr="%" min={0} max={60} step={1}
+          minVal={params.minProof} maxVal={params.maxProof}
+          onMinChange={v => set('minProof', v)}
+          onMaxChange={v => set('maxProof', v)}
+        />
+      </div>
+
+      {/* 맛 지표 */}
+      <div>
+        <span style={labelStyle}>맛 지표</span>
+        <div style={dividerStyle} />
+        <div>
+          {tasteSliders.map(({ label, minKey, maxKey }) => (
+            <DualSlider
+              key={label}
+              label={label}
+              min={0} max={10} step={0.5}
+              minVal={params[minKey] as number}
+              maxVal={params[maxKey] as number}
+              onMinChange={v => set(minKey, v as FilterParams[typeof minKey])}
+              onMaxChange={v => set(maxKey, v as FilterParams[typeof maxKey])}
+            />
           ))}
         </div>
       </div>
+
+      {/* 초기화 */}
+      <button
+        onClick={() => setParams(p => ({ ...DEFAULT_FILTER_PARAMS, keyword: p.keyword }))}
+        style={{
+          width: '100%', height: '38px',
+          background: 'transparent',
+          color: '#5C5450',
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: '11px', letterSpacing: '0.25em',
+          textTransform: 'uppercase',
+          border: '1px solid rgba(255,255,255,0.06)',
+          borderRadius: '2px', cursor: 'pointer',
+        }}
+      >
+        초기화
+      </button>
 
       {showApplyButton && (
         <button
           onClick={onApply}
           style={{
-            width: '100%',
-            height: '44px',
-            background: '#B89070',
-            color: '#3C3A37',
+            width: '100%', height: '44px',
+            background: '#B89070', color: '#3C3A37',
             fontFamily: "'Montserrat', sans-serif",
-            fontSize: '10px',
-            letterSpacing: '0.3em',
-            textTransform: 'uppercase',
-            fontWeight: 600,
-            border: 'none',
-            borderRadius: '2px',
-            cursor: 'pointer',
-            marginTop: '8px',
+            fontSize: '12px', letterSpacing: '0.3em',
+            textTransform: 'uppercase', fontWeight: 600,
+            border: 'none', borderRadius: '2px', cursor: 'pointer',
           }}
         >
           Apply

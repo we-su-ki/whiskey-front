@@ -42,10 +42,10 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
         boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
       }}
     >
-      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '4px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '4px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
         AI 예측 결과
       </p>
-      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#5C5450', letterSpacing: '0.08em', marginBottom: '16px' }}>
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#5C5450', letterSpacing: '0.08em', marginBottom: '16px' }}>
         선택한 재료를 기반으로 예상되는 칵테일 프로필
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
@@ -57,7 +57,7 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
             key={flavor.label}
             style={{
               fontFamily: "'Montserrat', sans-serif",
-              fontSize: '9px',
+              fontSize: '11px',
               letterSpacing: '0.2em',
               color: '#B89070',
               border: '1px solid rgba(184,144,112,0.4)',
@@ -87,8 +87,8 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
         {stats.map((stat) => (
           <div key={stat.label}>
             <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#7A6A5E' }}>{stat.label}</span>
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', fontWeight: 600 }}>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#7A6A5E' }}>{stat.label}</span>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#B89070', fontWeight: 600 }}>
                 {stat.value.toFixed(1)} / 10
               </span>
             </div>

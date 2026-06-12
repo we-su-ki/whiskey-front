@@ -15,17 +15,17 @@
         boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
       }}
     >
-      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '16px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '16px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
         How to Use
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
       <div className="space-y-3">
         {steps.map((step) => (
           <div key={step.num} className="flex items-start gap-4">
-            <span style={{ fontFamily: "'Cinzel', serif", fontSize: '11px', color: '#B89070', letterSpacing: '0.1em', minWidth: '24px', lineHeight: 1.6 }}>
+            <span style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', color: '#B89070', letterSpacing: '0.1em', minWidth: '24px', lineHeight: 1.6 }}>
               {step.num}
             </span>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#7A6A5E', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#7A6A5E', lineHeight: 1.7 }}>
               {step.text}
             </p>
           </div>

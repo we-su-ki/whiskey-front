@@ -17,14 +17,14 @@ function FeatureCard({ label, title, description, cta, onClick }: { label: strin
     <div onClick={onClick} className="group relative overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-0.5 flex flex-col justify-between p-10 min-h-[260px]"
       style={{ background: '#3C3A37', border: '1px solid rgba(0,0,0,0.75)', borderRadius: '3px', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05)' }}>
       <div className="relative z-10">
-        <p className="text-[9px] tracking-[0.5em] uppercase mb-3" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070', opacity: 0.75, textShadow: DEBOSS_SUBTLE }}>{label}</p>
+        <p className="text-[11px] tracking-[0.5em] uppercase mb-3" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070', opacity: 0.75, textShadow: DEBOSS_SUBTLE }}>{label}</p>
         <HairlineDivider width="w-8" />
-        <h2 className="text-[24px] tracking-[0.08em] mt-5 mb-5 transition-colors duration-300 group-hover:text-[#C8A880]"
+        <h2 className="text-[26px] tracking-[0.08em] mt-5 mb-5 transition-colors duration-300 group-hover:text-[#C8A880]"
           style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#D2C2A8', textShadow: DEBOSS }}>{title}</h2>
-        <p className="leading-relaxed text-[14px]" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#7A6A5E', textShadow: '-1px -1px 1px rgba(0,0,0,0.4)' }}>{description}</p>
+        <p className="leading-relaxed text-[15px]" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#7A6A5E', textShadow: '-1px -1px 1px rgba(0,0,0,0.4)' }}>{description}</p>
       </div>
       <div className="relative z-10 flex justify-end mt-8">
-        <span className="flex items-center gap-2 text-[10px] tracking-[0.35em] uppercase transition-colors duration-300 group-hover:text-[#C8A880]"
+        <span className="flex items-center gap-2 text-[11px] tracking-[0.35em] uppercase transition-colors duration-300 group-hover:text-[#C8A880]"
           style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070', textShadow: DEBOSS_SUBTLE }}>
           {cta}<span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </span>
@@ -38,10 +38,10 @@ export default function DesktopHomePage({ onNavigate }: Props) {
     <div className="w-full animate-fadeIn min-h-full">
       <section className="mb-10">
         <div className="text-center py-10">
-          <p className="text-[9px] tracking-[0.55em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.65, textShadow: DEBOSS_SUBTLE }}>Curated Collection</p>
+          <p className="text-[11px] tracking-[0.55em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.65, textShadow: DEBOSS_SUBTLE }}>Curated Collection</p>
           <HairlineDivider width="w-14" />
-          <h1 className="text-[44px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
-          <p className="text-[11px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
+          <h1 className="text-[48px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
+          <p className="text-[12px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
           <HairlineDivider width="w-14" />
         </div>
         <div style={{ background: 'transparent', padding: '3px', borderRadius: '4px', boxShadow: '0 4px 16px rgba(0,0,0,0.25)' }}>

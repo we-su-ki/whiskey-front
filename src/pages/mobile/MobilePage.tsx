@@ -42,7 +42,7 @@ export default function MobilePage() {
           <h1
             style={{
               fontFamily: "'Cinzel', serif",
-              fontSize: '18px',
+              fontSize: '20px',
               fontWeight: 500,
               letterSpacing: '0.28em',
               color: '#B89070',
@@ -98,7 +98,7 @@ export default function MobilePage() {
                 <span
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: '8px',
+                    fontSize: '10px',
                     letterSpacing: '0.2em',
                     textTransform: 'uppercase',
                     color: isActive ? '#B89070' : '#5C5450',

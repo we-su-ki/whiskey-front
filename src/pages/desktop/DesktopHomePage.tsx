@@ -1,99 +1,56 @@
-// src/pages/desktop/DesktopHomePage.tsx
+﻿// src/pages/desktop/DesktopHomePage.tsx
+import type { Dispatch, SetStateAction } from 'react';
 import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
 
-type Props = {
-  onNavigate: (tab: 'recipe' | 'predict') => void;
-};
+type DesktopTabType = 'recipe' | 'home' | 'predict';
+type Props = { onNavigate: Dispatch<SetStateAction<DesktopTabType>> };
+
+const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
+const DEBOSS_SUBTLE = '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)';
+
+function HairlineDivider({ width = 'w-10' }: { width?: string }) {
+  return <div className={`${width} mx-auto`} style={{ height: '1px', borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.09)' }} />;
+}
+
+function FeatureCard({ label, title, description, cta, onClick }: { label: string; title: string; description: React.ReactNode; cta: string; onClick: () => void }) {
+  return (
+    <div onClick={onClick} className="group relative overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-0.5 flex flex-col justify-between p-10 min-h-[260px]"
+      style={{ background: '#3C3A37', border: '1px solid rgba(0,0,0,0.75)', borderRadius: '3px', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05)' }}>
+      <div className="relative z-10">
+        <p className="text-[9px] tracking-[0.5em] uppercase mb-3" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070', opacity: 0.75, textShadow: DEBOSS_SUBTLE }}>{label}</p>
+        <HairlineDivider width="w-8" />
+        <h2 className="text-[24px] tracking-[0.08em] mt-5 mb-5 transition-colors duration-300 group-hover:text-[#C8A880]"
+          style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#D2C2A8', textShadow: DEBOSS }}>{title}</h2>
+        <p className="leading-relaxed text-[14px]" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#7A6A5E', textShadow: '-1px -1px 1px rgba(0,0,0,0.4)' }}>{description}</p>
+      </div>
+      <div className="relative z-10 flex justify-end mt-8">
+        <span className="flex items-center gap-2 text-[10px] tracking-[0.35em] uppercase transition-colors duration-300 group-hover:text-[#C8A880]"
+          style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070', textShadow: DEBOSS_SUBTLE }}>
+          {cta}<span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function DesktopHomePage({ onNavigate }: Props) {
   return (
-    <div className="w-full animate-fadeIn">
-      {/* 캐러셀 영역 */}
-      <section className="mb-16">
-        <div className="bg-[#FCFBF8] rounded-[36px] border border-[#E7E0D7] overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
+    <div className="w-full animate-fadeIn min-h-full">
+      <section className="mb-10">
+        <div className="text-center py-10">
+          <p className="text-[9px] tracking-[0.55em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.65, textShadow: DEBOSS_SUBTLE }}>Curated Collection</p>
+          <HairlineDivider width="w-14" />
+          <h1 className="text-[44px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
+          <p className="text-[11px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
+          <HairlineDivider width="w-14" />
+        </div>
+        <div style={{ background: 'transparent', padding: '3px', borderRadius: '4px', boxShadow: '0 4px 16px rgba(0,0,0,0.25)' }}>
           <DrinkCarousel />
         </div>
       </section>
-
-      {/* 기능 카드 */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {/* 레시피 카드 */}
-        <div
-          onClick={() => onNavigate('recipe')}
-          className="
-            group
-            bg-[#FCFBF8]
-            rounded-[36px]
-            p-10
-            border border-[#E7E0D7]
-            cursor-pointer
-            transition-all duration-300
-            hover:-translate-y-1
-            hover:shadow-[0_16px_50px_rgba(176,141,87,0.12)]
-            min-h-[240px]
-            flex flex-col justify-between
-          "
-        >
-          <div>
-            <h2 className="text-2xl font-bold text-[#1E1E1E] mb-4 transition-colors duration-300 group-hover:text-[#B08D57]">
-              칵테일 레시피 탐색 🍸
-            </h2>
-
-            <p className="text-[#7A746B] leading-relaxed text-lg">
-              다양한 베이스와 도수의 칵테일 레시피를 찾아보세요.
-              <br />
-              사이드바 필터를 통해 원하는 칵테일을 빠르게 찾을 수 있습니다.
-            </p>
-          </div>
-
-          <div className="flex justify-end">
-            <span className="text-[#B08D57] font-semibold flex items-center gap-2 text-lg">
-              탐색하기
-              <span className="group-hover:translate-x-1 transition-transform duration-300">
-                →
-              </span>
-            </span>
-          </div>
-        </div>
-
-        {/* AI 카드 */}
-        <div
-          onClick={() => onNavigate('predict')}
-          className="
-            group
-            bg-[#FCFBF8]
-            rounded-[36px]
-            p-10
-            border border-[#E7E0D7]
-            cursor-pointer
-            transition-all duration-300
-            hover:-translate-y-1
-            hover:shadow-[0_16px_50px_rgba(176,141,87,0.12)]
-            min-h-[240px]
-            flex flex-col justify-between
-          "
-        >
-          <div>
-            <h2 className="text-2xl font-bold text-[#1E1E1E] mb-4 transition-colors duration-300 group-hover:text-[#B08D57]">
-              AI 칵테일 맛 예측 🔮
-            </h2>
-
-            <p className="text-[#7A746B] leading-relaxed text-lg">
-              나만의 재료를 조합하여 어떤 맛의 칵테일이 탄생할지
-              <br />
-              AI 모델을 통해 미리 예측해 보세요.
-            </p>
-          </div>
-
-          <div className="flex justify-end">
-            <span className="text-[#B08D57] font-semibold flex items-center gap-2 text-lg">
-              생성하기
-              <span className="group-hover:translate-x-1 transition-transform duration-300">
-                →
-              </span>
-            </span>
-          </div>
-        </div>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
+        <FeatureCard label="Explore" title="칵테일 레시피 탐색" description={<>다양한 베이스와 도수의 칵테일 레시피를 탐색하세요.<br />원하는 스타일을 빠르게 찾을 수 있습니다.</>} cta="탐색하기" onClick={() => onNavigate('recipe')} />
+        <FeatureCard label="AI Powered" title="AI 칵테일 맛 예측" description={<>재료를 조합해 어떤 맛의 칵테일이 탄생할지<br />AI 모델로 미리 예측해 보세요.</>} cta="생성하기" onClick={() => onNavigate('predict')} />
       </section>
     </div>
   );

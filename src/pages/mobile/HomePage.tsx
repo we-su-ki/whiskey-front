@@ -1,27 +1,22 @@
-// src/pages/mobile/HomePage.tsx (프로젝트 경로에 맞게 수정하세요)
-import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
+﻿import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
 
 export default function HomePage() {
   return (
-    <div className="pt-5">
-      {/* 캐러셀 컴포넌트 */}
-      <DrinkCarousel />
-
-      {/* 하단 홈 컨텐츠 */}
-      <div className="px-6 space-y-4">
-        <div className="p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
-          <h2 className="font-semibold text-gray-700 mb-1">모바일 퍼스트 시작! 🚀</h2>
-          <p className="text-sm text-gray-500 leading-relaxed">
-            현재 상단 헤더(<span className="font-mono text-blue-600">55px</span>)와 
-            하단 탭바(<span className="font-mono text-blue-600">55px</span>)가 고정된 상태야.
-          </p>
-        </div>
-
-        <button className="w-full h-12 bg-blue-600 text-white font-medium rounded-xl shadow-md shadow-blue-100 active:bg-blue-700 active:scale-[0.99] transition-all">
-          기능 실행 버튼
-        </button>
-
+    <div style={{ background: '#3C3A37', minHeight: '100%' }}>
+      {/* Brand header */}
+      <div className="px-6 pt-6 pb-2">
+        <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '8px', letterSpacing: '0.5em', color: '#7A6A5E', textTransform: 'uppercase', textAlign: 'center', marginBottom: '10px' }}>
+          Curated Collection
+        </p>
+        <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', margin: '0 0 10px' }} />
+        <p style={{ fontFamily: "'Cinzel', serif", fontSize: '10px', letterSpacing: '0.35em', color: '#B89070', textTransform: 'uppercase', textAlign: 'center', textShadow: '0 1px 2px rgba(0,0,0,0.4)', marginBottom: '10px' }}>
+          TODAY'S PICK
+        </p>
+        <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)' }} />
       </div>
+
+      {/* Carousel */}
+      <DrinkCarousel />
     </div>
   );
 }

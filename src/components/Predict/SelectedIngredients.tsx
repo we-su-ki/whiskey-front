@@ -1,4 +1,4 @@
-interface Props {
+﻿interface Props {
   items: any[];
   onUpdateMl: (id: number, value: string) => void;
   onRemove: (id: number) => void;
@@ -6,22 +6,63 @@ interface Props {
 
 export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Props) {
   if (items.length === 0) return null;
+
   return (
-    <div className="bg-white rounded-3xl border border-gray-200 p-4 shadow-sm mb-4">
-      <h2 className="font-bold text-lg mb-4">선택한 재료</h2>
+    <div
+      style={{
+        background: '#424040',
+        border: '1px solid rgba(255,255,255,0.05)',
+        borderRadius: '3px',
+        padding: '16px',
+        boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
+        marginBottom: '8px',
+      }}
+    >
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+        선택한 재료
+      </p>
+      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
+
       <div className="space-y-3">
         {items.map((item) => (
           <div key={item.id} className="flex items-center justify-between">
-            <span>{item.name}</span>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#887870', letterSpacing: '0.08em' }}>
+              {item.name}
+            </span>
             <div className="flex items-center gap-2">
               <input
                 type="number"
                 value={item.ml}
                 onChange={(e) => onUpdateMl(item.id, e.target.value)}
-                className="w-20 h-10 rounded-xl border border-gray-300 px-3"
+                className="outline-none"
+                style={{
+                  width: '64px', height: '32px',
+                  background: '#3C3A37',
+                  border: '1px solid rgba(255,255,255,0.06)',
+                  borderRadius: '2px',
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontSize: '11px',
+                  color: '#D2C2A8',
+                  textAlign: 'center',
+                  boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
+                }}
               />
-              <span>ml</span>
-              <button onClick={() => onRemove(item.id)} className="text-red-500">×</button>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', color: '#5C5450', letterSpacing: '0.1em' }}>ml</span>
+              <button
+                onClick={() => onRemove(item.id)}
+                style={{
+                  width: '24px', height: '24px',
+                  border: '1px solid rgba(184,144,112,0.3)',
+                  borderRadius: '2px',
+                  color: '#B89070',
+                  background: 'transparent',
+                  fontSize: '14px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                ×
+              </button>
             </div>
           </div>
         ))}

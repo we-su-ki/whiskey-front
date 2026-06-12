@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import CocktailDetailModal from '../../components/CocktailDetailModal';
 import FilterModal from '../../components/FilterModal';
 import RecipeSearchHeader from '../../components/Recipe/RecipeSearchHeader';
@@ -13,19 +13,27 @@ export default function RecipePage() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   return (
-    <div className="w-full min-h-screen bg-gray-50 pb-6">
-      <RecipeSearchHeader 
+    <div className="w-full min-h-full" style={{ background: '#3C3A37' }}>
+      <RecipeSearchHeader
         onSearch={(val: string) => setParams(p => ({ ...p, keyword: val }))}
         onOpenFilter={() => setIsFilterOpen(true)}
       />
 
-      <CocktailGrid cocktails={cocktails} onSelect={setSelectedCocktail} />
+      {cocktails.length === 0 && !isLoading ? (
+        <div className="flex items-center justify-center py-20">
+          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', letterSpacing: '0.3em', color: '#5C5450', textTransform: 'uppercase' }}>
+            검색 결과가 없습니다
+          </span>
+        </div>
+      ) : (
+        <CocktailGrid cocktails={cocktails} onSelect={setSelectedCocktail} />
+      )}
 
       {cocktails.length > 0 && (
-        <LoadingObserver 
-          onIntersect={() => setPage(p => p + 1)} 
-          isLoading={isLoading} 
-          isLast={isLast} 
+        <LoadingObserver
+          onIntersect={() => setPage(p => p + 1)}
+          isLoading={isLoading}
+          isLast={isLast}
         />
       )}
 

@@ -1,5 +1,5 @@
-interface Props {
-  method: '' |'Shake' | 'Stir' | 'NONE' | 'Build' | 'Blend' | 'Float';
+﻿interface Props {
+  method: '' | 'Shake' | 'Stir' | 'NONE' | 'Build' | 'Blend' | 'Float';
   setMethod: (method: any) => void;
 }
 
@@ -7,20 +7,55 @@ export default function MethodSelector({ method, setMethod }: Props) {
   const methods = ['Build', 'Stir', 'Shake', 'Blend', 'Float'];
 
   return (
-    <div className="bg-white rounded-3xl border border-gray-200 p-4 shadow-sm mb-4">
-      <h2 className="font-bold text-lg mb-3">제조 방법</h2>
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
+    <div
+      style={{
+        background: '#424040',
+        border: '1px solid rgba(255,255,255,0.05)',
+        borderRadius: '3px',
+        padding: '16px',
+        boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
+        marginBottom: '8px',
+      }}
+    >
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+        제조 방법
+      </p>
+      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
+
+      <div className="flex gap-2 overflow-x-auto scrollbar-none pb-1">
         {methods.map((m) => (
           <button
             key={m}
             onClick={() => setMethod(m)}
-            className={`flex-shrink-0 px-4 py-3 rounded-2xl border transition-all ${
+            className="flex-shrink-0 transition-opacity hover:opacity-80"
+            style={
               method === m
-                ? 'bg-black text-white border-black shadow-md'
-                : 'bg-gray-50 text-gray-700 border-gray-200'
-            }`}
+                ? {
+                    background: '#B89070',
+                    color: '#3C3A37',
+                    border: '1px solid #B89070',
+                    fontFamily: "'Montserrat', sans-serif",
+                    fontSize: '10px',
+                    letterSpacing: '0.15em',
+                    padding: '8px 16px',
+                    borderRadius: '2px',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                  }
+                : {
+                    background: '#3C3A37',
+                    color: '#7A6A5E',
+                    border: '1px solid rgba(255,255,255,0.05)',
+                    fontFamily: "'Montserrat', sans-serif",
+                    fontSize: '10px',
+                    letterSpacing: '0.15em',
+                    padding: '8px 16px',
+                    borderRadius: '2px',
+                    cursor: 'pointer',
+                  }
+            }
           >
-            <span className="font-semibold text-sm">{m}</span>
+            {m}
           </button>
         ))}
       </div>

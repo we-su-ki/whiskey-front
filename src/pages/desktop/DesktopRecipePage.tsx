@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Search } from 'lucide-react';
+﻿import { useState } from 'react';
 import CocktailDetailModal from '../../components/CocktailDetailModal';
 import FilterContent from '../../components/Recipe/FilterContent';
 import CocktailGrid from '../../components/Recipe/CocktailGrid';
@@ -19,55 +18,90 @@ export default function DesktopRecipePage() {
 
   return (
     <div className="flex gap-8 items-start animate-fadeIn">
-      {/* 왼쪽 사이드바 (필터 영역) */}
-      <aside className="w-[300px] shrink-0 sticky top-[100px]">
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
-          <h2 className="text-xl font-bold text-gray-800 mb-6 border-b pb-4">상세 필터</h2>
-          <FilterContent 
-            params={params} 
-            setParams={setParams} 
-            showApplyButton={false} 
-          />
+      {/* Sidebar filter */}
+      <aside className="w-[260px] shrink-0 sticky top-[100px]">
+        <div
+          style={{
+            background: '#424040',
+            border: '1px solid rgba(255,255,255,0.05)',
+            borderRadius: '3px',
+            padding: '20px',
+            boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
+          }}
+        >
+          <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)' }}>
+            Filter
+          </p>
+          <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
+          <FilterContent params={params} setParams={setParams} showApplyButton={false} />
         </div>
       </aside>
 
-      {/* 오른쪽 메인 (검색바 및 그리드) */}
+      {/* Main area */}
       <div className="flex-1 min-w-0">
-        {/* 검색바 */}
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 mb-8 flex items-center">
-          <form onSubmit={handleSearch} className="flex-1 relative flex items-center">
-            <Search className="absolute left-4 text-gray-400" size={20} />
-            <input 
-              type="text" 
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="찾고 싶은 칵테일 이름을 검색해보세요."
-              className="w-full bg-gray-50 rounded-full py-4 pl-12 pr-6 outline-none focus:ring-2 focus:ring-blue-500 transition-all text-lg"
-            />
-            <button type="submit" className="absolute right-2 px-6 py-2 bg-black text-white rounded-full font-medium hover:bg-gray-800 transition-colors">
-              검색
+        {/* Search bar */}
+        <div className="mb-6">
+          <form onSubmit={handleSearch} className="flex items-center gap-2">
+            <div className="flex-1 relative">
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="칵테일 이름을 검색해보세요."
+                className="w-full h-11 px-4 outline-none"
+                style={{
+                  background: '#424040',
+                  border: '1px solid rgba(255,255,255,0.06)',
+                  borderRadius: '2px',
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontSize: '12px',
+                  color: '#D2C2A8',
+                  letterSpacing: '0.08em',
+                  boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
+                }}
+              />
+            </div>
+            <button
+              type="submit"
+              style={{
+                height: '44px',
+                padding: '0 20px',
+                background: '#B89070',
+                color: '#3C3A37',
+                border: 'none',
+                borderRadius: '2px',
+                fontFamily: "'Montserrat', sans-serif",
+                fontSize: '10px',
+                letterSpacing: '0.3em',
+                textTransform: 'uppercase',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Search
             </button>
           </form>
         </div>
 
-        {/* 칵테일 그리드 */}
         {cocktails.length === 0 && !isLoading ? (
-          <div className="text-center py-20 text-gray-500">
-            검색 결과가 없습니다.
+          <div className="flex items-center justify-center py-20">
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', letterSpacing: '0.3em', color: '#5C5450', textTransform: 'uppercase' }}>
+              검색 결과가 없습니다
+            </span>
           </div>
         ) : (
-          <CocktailGrid 
-            cocktails={cocktails} 
-            onSelect={setSelectedCocktail} 
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full"
+          <CocktailGrid
+            cocktails={cocktails}
+            onSelect={setSelectedCocktail}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full"
           />
         )}
 
         {cocktails.length > 0 && (
-          <LoadingObserver 
-            onIntersect={() => setPage(p => p + 1)} 
-            isLoading={isLoading} 
-            isLast={isLast} 
+          <LoadingObserver
+            onIntersect={() => setPage(p => p + 1)}
+            isLoading={isLoading}
+            isLast={isLast}
           />
         )}
       </div>

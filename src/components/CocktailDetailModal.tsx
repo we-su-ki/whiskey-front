@@ -1,207 +1,184 @@
-import type { Cocktail } from '../types';
+﻿import type { Cocktail } from '../types';
 
 interface CocktailDetailModalProps {
   cocktail: Cocktail;
   onClose: () => void;
 }
 
-export default function CocktailDetailModal({
-  cocktail,
-  onClose,
-}: CocktailDetailModalProps) {
-  // 데이터가 없을 경우를 대비해 0을 기본값으로 설정
+export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetailModalProps) {
   const profile = cocktail.tasteProfile;
 
   const allStats = [
-    {
-      label: '🍭 단맛 (Sweetness)',
-      value: profile?.sweetness ?? 0,
-      color: 'bg-pink-400',
-    },
-    {
-      label: '🍋 산미 (Sourness)',
-      value: profile?.sourness ?? 0,
-      color: 'bg-yellow-400',
-    },
-    {
-      label: '🌿 쓴맛 (Bitterness)',
-      value: profile?.bitterness ?? 0,
-      color: 'bg-emerald-600',
-    },
-    {
-      label: '🥩 감칠/짠맛 (Umami/Salty)',
-      value: profile?.umamiSalty ?? 0,
-      color: 'bg-red-400',
-    },
-    {
-      label: '🍎 과일향 (Fruity)',
-      value: profile?.fruity ?? 0,
-      color: 'bg-purple-400',
-    },
-    {
-      label: '🍊 시트러스 (Citrus)',
-      value: profile?.citrus ?? 0,
-      color: 'bg-orange-400',
-    },
-    {
-      label: '🌸 꽃향기 (Floral)',
-      value: profile?.floral ?? 0,
-      color: 'bg-indigo-300',
-    },
-    {
-      label: '🌱 허브향 (Herbal)',
-      value: profile?.herbal ?? 0,
-      color: 'bg-green-500',
-    },
-    {
-      label: '🌶️ 스파이시 (Spicy)',
-      value: profile?.spicy ?? 0,
-      color: 'bg-amber-600',
-    },
-    {
-      label: '🪵 우디/스모키 (Woody/Smoky)',
-      value: profile?.woodySmoky ?? 0,
-      color: 'bg-stone-500',
-    },
-    {
-      label: '🥛 바디감 (Body)',
-      value: profile?.body ?? 0,
-      color: 'bg-slate-700',
-    },
-    {
-      label: '🫧 탄산감 (Fizzy)',
-      value: profile?.fizzy ?? 0,
-      color: 'bg-blue-400',
-    },
+    { label: '단맛', value: profile?.sweetness ?? 0 },
+    { label: '산미', value: profile?.sourness ?? 0 },
+    { label: '쓴맛', value: profile?.bitterness ?? 0 },
+    { label: '감칠/짠맛', value: profile?.umamiSalty ?? 0 },
+    { label: '과일향', value: profile?.fruity ?? 0 },
+    { label: '시트러스', value: profile?.citrus ?? 0 },
+    { label: '플로럴', value: profile?.floral ?? 0 },
+    { label: '허브향', value: profile?.herbal ?? 0 },
+    { label: '스파이시', value: profile?.spicy ?? 0 },
+    { label: '우디/스모키', value: profile?.woodySmoky ?? 0 },
+    { label: '바디감', value: profile?.body ?? 0 },
+    { label: '탄산감', value: profile?.fizzy ?? 0 },
   ];
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto shadow-2xl relative border border-gray-100 flex flex-col">
-
-        {/* 이미지 영역 */}
-        <div className="h-48 w-full relative shrink-0">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: 'rgba(0,0,0,0.82)' }}>
+      <div
+        className="max-w-md w-full max-h-[88vh] overflow-y-auto scrollbar-none flex flex-col relative"
+        style={{
+          background: '#3C3A37',
+          borderRadius: '3px',
+          border: '1px solid rgba(255,255,255,0.06)',
+          boxShadow: '0 24px 60px rgba(0,0,0,0.8)',
+        }}
+      >
+        {/* Image */}
+        <div className="h-52 w-full relative shrink-0">
           <img
             src={cocktail.imageUrl}
             alt={cocktail.name}
             className="w-full h-full object-cover"
+            style={{ borderRadius: '2px 2px 0 0' }}
           />
-
-          {/* 살짝 어둡게만 유지 */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-
-          {/* 닫기 버튼 */}
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(60,58,55,0.95) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)' }} />
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 bg-black/40 hover:bg-black/60 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm transition-colors"
+            className="absolute top-4 right-4 flex items-center justify-center transition-opacity hover:opacity-70"
+            style={{
+              width: '28px', height: '28px',
+              border: '1px solid #B89070',
+              borderRadius: '2px',
+              color: '#B89070',
+              background: 'rgba(60,58,55,0.7)',
+              fontFamily: "'Montserrat', sans-serif",
+              fontSize: '14px',
+            }}
           >
             ✕
           </button>
         </div>
 
-        {/* 👇 제조 방식 + 칵테일 이름을 이미지 아래로 이동 */}
-        <div className="px-5 pt-4 shrink-0">
-          <span className="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase inline-block mb-2">
+        {/* Header */}
+        <div className="px-6 pt-4 pb-2 shrink-0">
+          <span
+            style={{
+              display: 'inline-block',
+              border: '1px solid #B89070',
+              color: '#B89070',
+              fontFamily: "'Montserrat', sans-serif",
+              fontSize: '9px',
+              letterSpacing: '0.22em',
+              padding: '3px 8px',
+              borderRadius: '2px',
+              textTransform: 'uppercase',
+              marginBottom: '10px',
+            }}
+          >
             {cocktail.methodCategory}
           </span>
-
-          <h2 className="text-2xl font-bold text-gray-900 leading-tight">
+          <h2
+            style={{
+              fontFamily: "'Cinzel', serif",
+              fontSize: '22px',
+              fontWeight: 500,
+              letterSpacing: '0.08em',
+              color: '#D2C2A8',
+              textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)',
+              margin: 0,
+            }}
+          >
             {cocktail.name}
           </h2>
         </div>
 
-        {/* 본문 */}
-        <div className="p-5 pt-4 overflow-y-auto space-y-5">
-          <p className="text-gray-500 text-xs italic">
+        {/* Body */}
+        <div className="px-6 pb-6 overflow-y-auto space-y-5">
+          <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#7A6A5E', fontStyle: 'italic', lineHeight: 1.7 }}>
             "{cocktail.reviewText}"
           </p>
 
-          {/* 레시피 */}
-          <div className="bg-gray-50 p-3.5 rounded-2xl border border-gray-100">
-            <h3 className="text-xs font-bold text-gray-800 mb-2">
-              📋 레시피
-            </h3>
-
-            <div className="flex flex-wrap gap-1.5">
+          {/* Recipe */}
+          <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '14px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '10px' }}>
+              Recipe
+            </p>
+            <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '10px' }} />
+            <div className="flex flex-wrap gap-2">
               {cocktail.ingredients.map((ing, idx) => (
                 <span
                   key={idx}
-                  className="text-[11px] bg-white border px-2 py-1 rounded-lg text-gray-600 shadow-sm"
+                  style={{
+                    fontFamily: "'Montserrat', sans-serif",
+                    fontSize: '10px',
+                    color: '#887870',
+                    background: '#3C3A37',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    borderRadius: '2px',
+                    padding: '4px 8px',
+                  }}
                 >
                   {ing.name}{' '}
-                  <b className="text-amber-600 font-semibold">
-                    {ing.ml}ml
-                  </b>
+                  <b style={{ color: '#B89070', fontWeight: 600 }}>{ing.ml}ml</b>
                 </span>
               ))}
             </div>
-
-            <p className="text-[10px] text-gray-400 mt-2">
-              유형: {cocktail.glassRaw} / 가니쉬:{' '}
-              {cocktail.garnishRaw}
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', color: '#5C5450', marginTop: '8px' }}>
+              {cocktail.glassRaw} / {cocktail.garnishRaw}
             </p>
           </div>
 
           {/* Taste Profile */}
           <div>
-            <h3 className="text-xs font-bold text-gray-800 mb-3">
-              📊 13가지 Taste Profile 세부 정보
-            </h3>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+              Taste Profile
+            </p>
+            <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {/* ABV */}
               <div>
-                <div className="flex justify-between text-[11px] font-medium text-gray-500 mb-0.5">
-                  <span>알코올 도수 (ABV)</span>
-                  <span className="text-red-500 font-bold">
+                <div className="flex justify-between" style={{ marginBottom: '4px' }}>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#7A6A5E' }}>알코올 도수 (ABV)</span>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', fontWeight: 600 }}>
                     {(cocktail.proofInsideBracket ?? 0).toFixed(1)}%
                   </span>
                 </div>
-
-                <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
+                <div style={{ width: '100%', height: '3px', background: '#383533', borderRadius: '1px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}>
                   <div
-                    className="bg-red-500 h-full"
                     style={{
-                      width: `${Math.min(
-                        (cocktail.proofInsideBracket ?? 0) * 2.5,
-                        100
-                      )}%`,
+                      height: '100%',
+                      width: `${Math.min((cocktail.proofInsideBracket ?? 0) * 2.5, 100)}%`,
+                      background: '#B89070',
                     }}
                   />
                 </div>
               </div>
 
-              {/* Taste Stats */}
               {allStats.map((stat, idx) => (
                 <div key={idx}>
-                  <div className="flex justify-between text-[11px] font-medium text-gray-500 mb-0.5">
-                    <span>{stat.label}</span>
-
-                    <span className="text-gray-900 font-bold">
+                  <div className="flex justify-between" style={{ marginBottom: '4px' }}>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#7A6A5E' }}>{stat.label}</span>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', fontWeight: 600 }}>
                       {stat.value.toFixed(1)} / 10
                     </span>
                   </div>
-
-                  <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
-                    <div
-                      className={`${stat.color} h-full rounded-full`}
-                      style={{
-                        width: `${stat.value * 10}%`,
-                      }}
-                    />
+                  <div style={{ width: '100%', height: '3px', background: '#383533', borderRadius: '1px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}>
+                    <div style={{ height: '100%', width: `${stat.value * 10}%`, background: '#B89070' }} />
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* 조제 가이드 */}
-          <div className="bg-gray-50 p-3.5 rounded-2xl text-[11px] text-gray-500 border border-gray-100">
-            <span className="font-bold text-gray-800 block mb-1">
-              🥄 조제 가이드
-            </span>
-
-            <p className="leading-relaxed">
+          {/* Method Guide */}
+          <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '14px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '8px' }}>
+              Method
+            </p>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#7A6A5E', lineHeight: 1.7 }}>
               {cocktail.methodRaw}
             </p>
           </div>

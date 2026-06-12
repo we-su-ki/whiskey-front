@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { X } from 'lucide-react';
+﻿import { useState } from 'react';
 import FilterContent, { type FilterParams } from './Recipe/FilterContent';
 
 type Props = {
@@ -17,20 +16,46 @@ export default function FilterModal({ params, setParams, onClose }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-end z-50">
-      <div className="w-full bg-white rounded-t-2xl p-6 animate-slideUp">
+    <div
+      className="fixed inset-0 z-50 flex items-end"
+      style={{ background: 'rgba(0,0,0,0.75)' }}
+      onClick={onClose}
+    >
+      <div
+        className="w-full p-6"
+        style={{
+          background: '#424040',
+          borderTop: '1px solid rgba(255,255,255,0.07)',
+          borderRadius: '3px 3px 0 0',
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex justify-between items-center mb-6">
-          <h2 className="font-bold text-xl text-gray-800">필터</h2>
-          <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded-full transition-colors">
-            <X size={24} className="text-gray-600" />
+          <h2 style={{ fontFamily: "'Cinzel', serif", fontSize: '18px', fontWeight: 500, letterSpacing: '0.18em', color: '#D2C2A8', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)', margin: 0 }}>
+            Filter
+          </h2>
+          <button
+            onClick={onClose}
+            style={{
+              width: '28px', height: '28px',
+              border: '1px solid rgba(184,144,112,0.4)',
+              borderRadius: '2px',
+              color: '#B89070',
+              background: 'transparent',
+              fontFamily: "'Montserrat', sans-serif",
+              fontSize: '14px',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}
+          >
+            ✕
           </button>
         </div>
 
-        <FilterContent 
-          params={tempParams} 
-          setParams={setTempParams} 
-          onApply={handleApply} 
-          showApplyButton={true} 
+        <FilterContent
+          params={tempParams}
+          setParams={setTempParams}
+          onApply={handleApply}
+          showApplyButton={true}
         />
       </div>
     </div>

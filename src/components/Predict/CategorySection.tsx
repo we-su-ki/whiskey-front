@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import type { Ingredient } from '../../types';
 
@@ -18,34 +18,81 @@ export default function CategorySection({ title, items, isSelected, onToggle }: 
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-3">
+    <div
+      className="mb-2 overflow-hidden"
+      style={{
+        background: '#424040',
+        border: '1px solid rgba(255,255,255,0.05)',
+        borderRadius: '3px',
+      }}
+    >
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full h-[58px] px-4 flex items-center justify-between font-semibold text-gray-800"
+        className="w-full h-[54px] px-4 flex items-center justify-between transition-opacity hover:opacity-80"
+        style={{
+          fontFamily: "'Cinzel', serif",
+          fontSize: '12px',
+          letterSpacing: '0.16em',
+          color: isOpen ? '#B89070' : '#887870',
+          textShadow: isOpen ? '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)' : 'none',
+        }}
       >
-        {title}
-        {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+        <span>{title}</span>
+        {isOpen
+          ? <ChevronUp size={14} style={{ color: '#B89070' }} />
+          : <ChevronDown size={14} style={{ color: '#5C5450' }} />
+        }
       </button>
-      
+
       {isOpen && (
-        <div className="px-4 pb-4">
+        <div className="px-4 pb-4" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
           <input
             type="text"
             placeholder="재료 검색..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 px-3 mb-3 rounded-xl border border-gray-200 outline-none focus:border-black"
+            className="w-full h-9 px-3 outline-none mt-3 mb-3"
+            style={{
+              background: '#3C3A37',
+              border: '1px solid rgba(255,255,255,0.06)',
+              borderRadius: '2px',
+              fontFamily: "'Montserrat', sans-serif",
+              fontSize: '11px',
+              color: '#D2C2A8',
+              boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
+            }}
           />
-          <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto scrollbar-hide">
+          <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto scrollbar-none">
             {filteredItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => onToggle(item)}
-                className={`px-4 py-2 rounded-full text-sm transition ${
-                  isSelected(item.id) 
-                    ? 'bg-black text-white' 
-                    : 'bg-gray-100 text-gray-700'
-                }`}
+                style={
+                  isSelected(item.id)
+                    ? {
+                        background: '#B89070',
+                        color: '#3C3A37',
+                        border: '1px solid #B89070',
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontSize: '10px',
+                        letterSpacing: '0.1em',
+                        padding: '5px 12px',
+                        borderRadius: '2px',
+                        cursor: 'pointer',
+                        fontWeight: 600,
+                      }
+                    : {
+                        background: '#3C3A37',
+                        color: '#7A6A5E',
+                        border: '1px solid rgba(255,255,255,0.05)',
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontSize: '10px',
+                        letterSpacing: '0.1em',
+                        padding: '5px 12px',
+                        borderRadius: '2px',
+                        cursor: 'pointer',
+                      }
+                }
               >
                 {item.name}
               </button>

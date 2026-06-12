@@ -1,84 +1,36 @@
-// src/pages/desktop/DesktopPage.tsx
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import DesktopHomePage from './DesktopHomePage';
 import DesktopRecipePage from './DesktopRecipePage';
 import DesktopPredictPage from './DesktopPredictPage';
 
 type DesktopTabType = 'recipe' | 'home' | 'predict';
+const DEBOSS_TEXT = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
 
 export default function DesktopPage() {
   const [activeTab, setActiveTab] = useState<DesktopTabType>('home');
-
   return (
-    <div className="h-[100dvh] w-full bg-[#F5F3EF] flex flex-col overflow-y-auto">
-      {/* 상단 내비게이션 */}
-      <header className="h-[84px] w-full bg-[#FCFBF8]/90 backdrop-blur-md flex items-center justify-center px-8 lg:px-16 border-b border-[#E7E0D7] sticky top-0 z-50">
+    <div className="h-[100dvh] w-full flex flex-col overflow-y-auto">
+      <header className="h-[84px] w-full backdrop-blur-md sticky top-0 z-50 flex items-center justify-center px-8 lg:px-16"
+        style={{ background: 'rgba(60,58,55,0.92)', borderBottom: '1px solid rgba(0,0,0,0.85)', boxShadow: '0 1px 0 rgba(255,255,255,0.055)' }}>
         <div className="w-full max-w-[1440px] flex items-center justify-between">
-          
-          {/* 로고 */}
-          <h1
-            className="text-4xl font-black text-[#1E1E1E] cursor-pointer tracking-[-0.04em] hover:text-[#B08D57] transition-colors duration-300"
-            onClick={() => setActiveTab('home')}
-          >
-            WeSuKi
-          </h1>
-
-          {/* 메뉴 */}
+          <button className="text-[26px] text-[#B89070] cursor-pointer tracking-[0.28em] transition-colors duration-300 hover:text-[#C8A880] bg-transparent border-none p-0"
+            style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, textShadow: DEBOSS_TEXT }}
+            onClick={() => setActiveTab('home')}>WESUKI</button>
           <nav className="flex gap-12">
-            <button
-              onClick={() => setActiveTab('home')}
-              className={`relative font-semibold text-lg transition-all duration-300
-              ${
-                activeTab === 'home'
-                  ? 'text-[#B08D57]'
-                  : 'text-[#7A746B] hover:text-[#1E1E1E]'
-              }`}
-            >
-              홈
-              {activeTab === 'home' && (
-                <span className="absolute left-0 -bottom-2 h-[2px] w-full bg-[#B08D57] rounded-full" />
-              )}
-            </button>
-
-            <button
-              onClick={() => setActiveTab('recipe')}
-              className={`relative font-semibold text-lg transition-all duration-300
-              ${
-                activeTab === 'recipe'
-                  ? 'text-[#B08D57]'
-                  : 'text-[#7A746B] hover:text-[#1E1E1E]'
-              }`}
-            >
-              레시피
-              {activeTab === 'recipe' && (
-                <span className="absolute left-0 -bottom-2 h-[2px] w-full bg-[#B08D57] rounded-full" />
-              )}
-            </button>
-
-            <button
-              onClick={() => setActiveTab('predict')}
-              className={`relative font-semibold text-lg transition-all duration-300
-              ${
-                activeTab === 'predict'
-                  ? 'text-[#B08D57]'
-                  : 'text-[#7A746B] hover:text-[#1E1E1E]'
-              }`}
-            >
-              칵테일 생성
-              {activeTab === 'predict' && (
-                <span className="absolute left-0 -bottom-2 h-[2px] w-full bg-[#B08D57] rounded-full" />
-              )}
-            </button>
+            {([{ id: 'home', label: '홈' },{ id: 'recipe', label: '레시피' },{ id: 'predict', label: '칵테일 생성' }] as const).map((tab) => (
+              <button key={tab.id} onClick={() => setActiveTab(tab.id)}
+                className="relative text-[11px] tracking-[0.22em] uppercase transition-all duration-300 bg-transparent border-none p-0 cursor-pointer"
+                style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: activeTab === tab.id ? 500 : 300, color: activeTab === tab.id ? '#B89070' : '#7A6A5E', textShadow: activeTab === tab.id ? DEBOSS_TEXT : 'none' }}>
+                {tab.label}
+                {activeTab === tab.id && <span className="absolute left-0 -bottom-2 w-full" style={{ height: '1px', background: '#B89070', boxShadow: '0 -1px 0 rgba(0,0,0,0.6)' }} />}
+              </button>
+            ))}
           </nav>
         </div>
       </header>
-
-      {/* 메인 컨텐츠 */}
       <main className="flex-1 w-full flex justify-center py-10 px-8 lg:px-16">
-        <div className="w-full max-w-[1440px]">
-          {activeTab === 'home' && (
-            <DesktopHomePage onNavigate={setActiveTab} />
-          )}
+        <div className="w-full max-w-[1440px] p-8">
+          {activeTab === 'home' && <DesktopHomePage onNavigate={setActiveTab} />}
           {activeTab === 'recipe' && <DesktopRecipePage />}
           {activeTab === 'predict' && <DesktopPredictPage />}
         </div>

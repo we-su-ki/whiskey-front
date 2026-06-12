@@ -1,4 +1,3 @@
-﻿// src/components/CocktailCard.tsx
 import type { Cocktail } from '../types';
 
 const TASTE_LABELS: Record<string, string> = {
@@ -26,41 +25,84 @@ export function CocktailCard({ cocktail, onClick, showTaste = false, className =
   return (
     <div
       onClick={onClick}
-      className={`group relative overflow-hidden transition-all duration-500 cursor-pointer hover:-translate-y-0.5 ${className}`}
+      className={`group relative overflow-hidden cursor-pointer ${className}`}
       style={{
-        background: '#3C3A37',
-        border: '1px solid rgba(0,0,0,0.7)',
+        aspectRatio: '3 / 4',
         borderRadius: '3px',
-        padding: '20px',
-        boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
+        background: '#424040',
+        border: '1px solid rgba(0,0,0,0.6)',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
       }}
     >
-      <div className="relative w-full aspect-square overflow-hidden mb-5" style={{ borderRadius: '2px', background: '#424040' }}>
-        <img src={cocktail.imageUrl} alt={cocktail.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </div>
+      {/* Full-bleed image */}
+      <img
+        src={cocktail.imageUrl}
+        alt={cocktail.name}
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
 
-      <h3
-        className="text-center text-[14px] truncate mb-4 tracking-[0.12em] uppercase"
-        style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#D2C2A8', textShadow: '-1px -1px 1px rgba(0,0,0,0.8), 1px 1px 1px rgba(255,255,255,0.1)' }}
-      >
-        {cocktail.name}
-      </h3>
-
-      {showTaste && (
-        <div className="w-full space-y-3 px-1">
-          {topThreeTastes.map((taste, tIdx) => (
-            <div key={tIdx}>
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] tracking-[0.14em] uppercase" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#7A6A5E' }}>{taste.label}</span>
-                <span className="text-[10px]" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070' }}>{taste.value.toFixed(1)}</span>
-              </div>
-              <div className="w-full overflow-hidden" style={{ height: '3px', borderRadius: '1px', background: '#424040', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.7)' }}>
-                <div className="h-full transition-all duration-700" style={{ width: `${Math.min(taste.value * 10, 100)}%`, borderRadius: '1px', background: '#B89070' }} />
-              </div>
-            </div>
-          ))}
+      {/* Method badge — top left */}
+      {cocktail.method && (
+        <div
+          className="absolute top-3 left-3"
+          style={{
+            fontFamily: "'Montserrat', sans-serif",
+            fontSize: '8px',
+            letterSpacing: '0.25em',
+            textTransform: 'uppercase',
+            color: '#D2C2A8',
+            background: 'rgba(60,58,55,0.82)',
+            border: '1px solid rgba(184,144,112,0.3)',
+            borderRadius: '2px',
+            padding: '3px 8px',
+            backdropFilter: 'blur(4px)',
+          }}
+        >
+          {cocktail.method}
         </div>
       )}
+
+      {/* Bottom gradient + name */}
+      <div
+        className="absolute bottom-0 left-0 right-0"
+        style={{
+          background: 'linear-gradient(to top, rgba(20,18,16,0.92) 0%, rgba(20,18,16,0.55) 50%, transparent 100%)',
+          padding: showTaste ? '48px 14px 14px' : '40px 14px 14px',
+        }}
+      >
+        <h3
+          className="text-center truncate tracking-[0.14em] uppercase mb-0"
+          style={{
+            fontFamily: "'Cinzel', serif",
+            fontSize: '12px',
+            fontWeight: 500,
+            color: '#D2C2A8',
+            textShadow: '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)',
+          }}
+        >
+          {cocktail.name}
+        </h3>
+
+        {showTaste && (
+          <div className="w-full space-y-2 mt-3">
+            {topThreeTastes.map((taste, tIdx) => (
+              <div key={tIdx}>
+                <div className="flex items-center justify-between mb-1">
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.6)' }}>
+                    {taste.label}
+                  </span>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', color: '#B89070' }}>
+                    {taste.value.toFixed(1)}
+                  </span>
+                </div>
+                <div style={{ width: '100%', height: '1px', background: 'rgba(255,255,255,0.08)' }}>
+                  <div style={{ height: '100%', width: `${Math.min(taste.value * 10, 100)}%`, background: '#B89070' }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -31,20 +31,28 @@ export default function DesktopPredictPage() {
           groupedCategories={groupedCategories}
           isSelected={(id) => selectedIngredients.some((s) => s.id === id)}
           onToggle={toggleIngredient}
+          selectedItems={selectedIngredients}
         />
+        <div className="mt-3">
+          <SelectedIngredients
+            items={selectedIngredients}
+            onUpdateMl={updateMl}
+            onRemove={removeIngredient}
+          />
+        </div>
       </div>
 
       {/* Right column: sticky panel */}
       <aside
         className="w-[420px] shrink-0 sticky top-[100px] max-h-[calc(100vh-120px)] overflow-y-auto scrollbar-none flex flex-col gap-3"
       >
-        <SelectedIngredients
-          items={selectedIngredients}
-          onUpdateMl={updateMl}
-          onRemove={removeIngredient}
-        />
-
         <MethodSelector method={method} setMethod={setMethod} />
+
+        {prediction && (
+          <div ref={predictionRef} className="scroll-mt-[120px]">
+            <PredictionResultCard prediction={prediction} />
+          </div>
+        )}
 
         <PredictionButton
           onClick={handlePredict}
@@ -52,12 +60,6 @@ export default function DesktopPredictPage() {
           disabled={!canPredict}
           method={method}
         />
-
-        {prediction && (
-          <div ref={predictionRef} className="scroll-mt-[120px]">
-            <PredictionResultCard prediction={prediction} />
-          </div>
-        )}
       </aside>
     </div>
   );

@@ -5,8 +5,9 @@ const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.0
 export default function PredictGuide() {
   const steps = [
     { num: '01', text: '재료 선택' },
-    { num: '02', text: '제조 방식 선택' },
-    { num: '03', text: '맛 프로필 예측' },
+    { num: '02', text: '용량 선택' },
+    { num: '03', text: '제조 방식 선택' },
+    { num: '04', text: '맛 프로필 예측' },
   ];
 
   return (

@@ -5,9 +5,10 @@ interface Props {
   groupedCategories: { title: string; items: Ingredient[] }[];
   isSelected: (id: number) => boolean;
   onToggle: (item: Ingredient) => void;
+  selectedItems: Ingredient[];
 }
 
-export default function IngredientPicker({ groupedCategories, isSelected, onToggle }: Props) {
+export default function IngredientPicker({ groupedCategories, isSelected, onToggle, selectedItems }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [searchTerm, setSearchTerm] = useState('');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -133,6 +134,33 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
             boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
           }}
         />
+
+        {selectedItems.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {selectedItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => onToggle(item)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  background: 'rgba(184,144,112,0.12)',
+                  border: '1px solid rgba(184,144,112,0.35)',
+                  borderRadius: '2px',
+                  padding: '3px 10px',
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: '13px',
+                  color: '#C4A882',
+                  cursor: 'pointer',
+                }}
+              >
+                {item.name}
+                <span style={{ fontSize: '12px', color: '#B89070', lineHeight: 1 }}>×</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-2 max-h-52 overflow-y-auto scrollbar-none">
           {filtered.map((item) => (

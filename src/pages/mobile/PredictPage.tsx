@@ -31,6 +31,7 @@ export default function CreatePage() {
           groupedCategories={groupedCategories}
           isSelected={(id) => selectedIngredients.some((s) => s.id === id)}
           onToggle={toggleIngredient}
+          selectedItems={selectedIngredients}
         />
 
         <SelectedIngredients
@@ -41,18 +42,18 @@ export default function CreatePage() {
 
         <MethodSelector method={method} setMethod={setMethod} />
 
+        {prediction && (
+          <div ref={predictionRef} className="scroll-mt-[60px]">
+            <PredictionResultCard prediction={prediction} />
+          </div>
+        )}
+
         <PredictionButton
           onClick={handlePredict}
           isLoading={isLoading}
           disabled={!canPredict}
           method={method}
         />
-
-        {prediction && (
-          <div ref={predictionRef} className="scroll-mt-[60px]">
-            <PredictionResultCard prediction={prediction} />
-          </div>
-        )}
       </div>
     </div>
   );

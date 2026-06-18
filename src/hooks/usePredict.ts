@@ -68,28 +68,37 @@ export function usePredict() {
 
   const canPredict = selectedIngredients.length >= 2 && method !== '';
 
-  const handlePredict = async () => {
-    if (!canPredict) return;
+  const runPredict = async (ingredients: typeof selectedIngredients, m: string) => {
     setIsLoading(true);
-
     try {
-      const payload = selectedIngredients.map((item) => ({
+      const payload = ingredients.map((item) => ({
         id: item.id,
         amount: item.ml || 1,
       }));
-
-      const data = await predictFlavors(payload, method);
+      const data = await predictFlavors(payload, m);
       setPrediction(data);
-
-      setTimeout(() => {
-        predictionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
     } catch (err) {
       console.error(err);
     } finally {
       setIsLoading(false);
     }
   };
+
+  const handlePredict = () => {
+    if (!canPredict) return;
+    runPredict(selectedIngredients, method);
+    setTimeout(() => {
+      predictionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  };
+
+  useEffect(() => {
+    if (!canPredict) return;
+    const timer = setTimeout(() => {
+      runPredict(selectedIngredients, method);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [selectedIngredients, method]);
 
   return {
     ingredients,

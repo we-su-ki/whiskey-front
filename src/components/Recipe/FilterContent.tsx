@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export type FilterParams = {
   keyword: string;
@@ -96,6 +96,13 @@ function DualSlider({
   const minPct = ((minVal - min) / (max - min)) * 100;
   const maxPct = ((maxVal - min) / (max - min)) * 100;
   const isDefault = minVal === min && maxVal === max;
+  const [pointerOnLeft, setPointerOnLeft] = useState(true);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    setPointerOnLeft(pct <= (minPct + maxPct) / 2);
+  };
 
   return (
     <div style={{ marginBottom: '16px' }}>
@@ -108,7 +115,7 @@ function DualSlider({
         </span>
       </div>
 
-      <div style={{ position: 'relative', height: '20px' }}>
+      <div style={{ position: 'relative', height: '20px' }} onMouseMove={handleMouseMove}>
         {/* Track */}
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: '2px', transform: 'translateY(-50%)', background: '#2C2A28', borderRadius: '1px' }}>
           <div style={{ position: 'absolute', left: `${minPct}%`, width: `${maxPct - minPct}%`, height: '100%', background: '#C59C7C', borderRadius: '1px' }} />
@@ -122,13 +129,13 @@ function DualSlider({
         <input
           type="range" min={min} max={max} step={step} value={minVal}
           onChange={e => { const v = +e.target.value; onMinChange(Math.min(v, maxVal)); }}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: minVal > (max + min) / 2 ? 5 : 3 }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: pointerOnLeft ? 5 : 3 }}
         />
         {/* Max range input */}
         <input
           type="range" min={min} max={max} step={step} value={maxVal}
           onChange={e => { const v = +e.target.value; onMaxChange(Math.max(v, minVal)); }}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: minVal > (max + min) / 2 ? 3 : 5 }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: pointerOnLeft ? 3 : 5 }}
         />
       </div>
     </div>

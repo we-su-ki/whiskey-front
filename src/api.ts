@@ -41,12 +41,12 @@ async function fetchWithTimeout(
 }
 
 /* ── 칵테일 추천 ── */
-export async function recommendCocktails(query: string): Promise<Cocktail[]> {
+export async function recommendCocktails(query: string, isAlcohol: boolean | null = null): Promise<Cocktail[]> {
   try {
     const res = await fetchWithTimeout(`${BASE}/cocktails/recommend`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({ query, isAlcohol }),
     });
 
     if (!res.ok) throw new Error(`서버 오류 (${res.status})`);

@@ -8,14 +8,16 @@ function HairlineDivider() {
   return <div className="w-10 mx-auto" style={{ height: '1px', borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.09)' }} />;
 }
 
-export default function HomePage() {
+interface Props { onSearch: (query: string, isAlcohol?: boolean | null) => void }
+
+export default function HomePage({ onSearch }: Props) {
   const [query, setQuery] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
-    // TODO: connect to recommendation API
-    console.log('cocktail query:', query);
+    onSearch(query);
+    setQuery('');
   };
 
   return (

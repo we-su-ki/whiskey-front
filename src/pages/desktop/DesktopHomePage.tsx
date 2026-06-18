@@ -3,8 +3,8 @@ import { useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
 
-type DesktopTabType = 'recipe' | 'home' | 'predict';
-type Props = { onNavigate: Dispatch<SetStateAction<DesktopTabType>> };
+type DesktopTabType = 'recipe' | 'home' | 'predict' | 'recommend';
+type Props = { onNavigate: Dispatch<SetStateAction<DesktopTabType>>; onSearch: (query: string, isAlcohol?: boolean | null) => void };
 
 const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
 const DEBOSS_SUBTLE = '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)';
@@ -34,14 +34,14 @@ function FeatureCard({ label, title, description, cta, onClick }: { label: strin
   );
 }
 
-export default function DesktopHomePage({ onNavigate }: Props) {
+export default function DesktopHomePage({ onNavigate, onSearch }: Props) {
   const [query, setQuery] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
-    // TODO: connect to recommendation API
-    console.log('cocktail query:', query);
+    onSearch(query);
+    setQuery('');
   };
 
   return (

@@ -1,0 +1,159 @@
+import { useState, useEffect } from 'react';
+import RecommendResultCard from '../../components/Recommend/RecommendResultCard';
+import CocktailDetailModal from '../../components/CocktailDetailModal';
+import type { Cocktail } from '../../types';
+
+const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
+
+type AlcoholFilter = 'all' | 'alcohol' | 'non';
+const ALCOHOL_OPTIONS: { key: AlcoholFilter; label: string; value: boolean | null }[] = [
+  { key: 'all', label: '전체', value: null },
+  { key: 'alcohol', label: '알코올', value: true },
+  { key: 'non', label: '논알코올', value: false },
+];
+const SUGGESTIONS = ['달콤하고 상큼한', '묵직하고 스모키한', '가볍고 청량한', '쓴맛이 강한'];
+
+interface Props {
+  cocktails: Cocktail[];
+  query: string;
+  isLoading: boolean;
+  error: string;
+  onSearch: (query: string, isAlcohol: boolean | null) => void;
+}
+
+export default function RecommendPage({ cocktails, query, isLoading, error, onSearch }: Props) {
+  const [selected, setSelected] = useState<Cocktail | null>(null);
+  const [input, setInput] = useState('');
+  const [alcoholFilter, setAlcoholFilter] = useState<AlcoholFilter>('all');
+
+  useEffect(() => { if (query) setInput(query); }, [query]);
+
+  const submit = (text: string) => {
+    if (!text.trim()) return;
+    const isAlcohol = ALCOHOL_OPTIONS.find(o => o.key === alcoholFilter)?.value ?? null;
+    onSearch(text, isAlcohol);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submit(input);
+    setInput('');
+  };
+
+  const hasQuery = !!query;
+  const hasResults = !isLoading && cocktails.length > 0;
+
+  return (
+    <div style={{ background: '#3C3A37', minHeight: '100%', padding: '36px 16px 32px' }}>
+
+      {/* ── HERO (항상 표시) ── */}
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: '28px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px', width: '100%' }}>
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, rgba(184,144,112,0.2))' }} />
+          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', color: '#5A4A40', textTransform: 'uppercase' }}>AI Powered</span>
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, transparent, rgba(184,144,112,0.2))' }} />
+        </div>
+
+        <h1 style={{ fontFamily: "'Cinzel', serif", fontSize: '24px', letterSpacing: '0.2em', color: '#D2C2A8', textShadow: DEBOSS, fontWeight: 500, marginBottom: '10px' }}>
+          AI 칵테일 추천
+        </h1>
+        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#5A4A40', letterSpacing: '0.04em', marginBottom: '28px', lineHeight: 1.8 }}>
+          원하는 맛과 분위기를 말하면<br />AI가 칵테일을 추천해 드립니다
+        </p>
+
+        {/* Search */}
+        <form onSubmit={handleSubmit} style={{ width: '100%', marginBottom: '16px' }}>
+          <div style={{ display: 'flex', border: '1px solid rgba(184,144,112,0.35)', borderRadius: '2px', background: 'rgba(40,38,36,0.7)', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.35)', marginBottom: '10px' }}>
+            <input
+              type="text"
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              placeholder="어떤 칵테일을 찾고 계신가요?"
+              style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', padding: '12px 16px', fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: '#D2C2A8', letterSpacing: '0.04em' }}
+            />
+            <button type="submit" style={{ padding: '12px 16px', background: 'transparent', border: 'none', borderLeft: '1px solid rgba(184,144,112,0.2)', color: '#B89070', fontFamily: "'Cinzel', serif", fontSize: '14px', cursor: 'pointer' }}>
+              →
+            </button>
+          </div>
+          <div style={{ display: 'flex', gap: '6px' }}>
+            {ALCOHOL_OPTIONS.map(opt => {
+              const active = alcoholFilter === opt.key;
+              return (
+                <button key={opt.key} type="button" onClick={() => setAlcoholFilter(opt.key)}
+                  style={{ flex: 1, padding: '5px 0', borderRadius: '2px', border: active ? '1px solid rgba(184,144,112,0.5)' : '1px solid rgba(184,144,112,0.12)', background: active ? 'rgba(184,144,112,0.12)' : 'transparent', fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', color: active ? '#D4B890' : '#5A4A40', cursor: 'pointer' }}>
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </form>
+
+        {/* Suggestions — 검색 전에만 */}
+        {!hasQuery && !isLoading && (
+          <div style={{ width: '100%' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.3em', color: '#4A3A30', textTransform: 'uppercase', marginBottom: '10px' }}>추천 검색어</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
+              {SUGGESTIONS.map(s => (
+                <button key={s} onClick={() => submit(s)}
+                  style={{ padding: '6px 14px', background: 'transparent', border: '1px solid rgba(184,144,112,0.18)', borderRadius: '2px', fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#7A6A5A', cursor: 'pointer' }}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ── 결과 영역 ── */}
+      {(hasQuery || isLoading) && (
+        <div>
+          {/* 결과 헤더 */}
+          {!isLoading && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', color: '#6A5A50', fontStyle: 'italic', whiteSpace: 'nowrap' }}>"{query}"</span>
+              <div style={{ flex: 1, height: '1px', background: 'rgba(184,144,112,0.1)' }} />
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#4A3A30', letterSpacing: '0.1em', whiteSpace: 'nowrap' }}>{cocktails.length} RESULTS</span>
+            </div>
+          )}
+
+          <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.05)', marginBottom: '16px' }} />
+
+          {isLoading && (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', padding: '32px 0' }}>
+              <div style={{ display: 'flex', gap: '7px' }}>
+                {[0, 1, 2].map(n => (
+                  <span key={n} style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#B89070', opacity: 0.6, animation: `dot 1.2s ${n * 0.2}s infinite` }} />
+                ))}
+              </div>
+              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#5A4A40', letterSpacing: '0.06em' }}>AI가 칵테일을 찾고 있습니다</p>
+              <style>{`@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:0.3}40%{transform:translateY(-7px);opacity:1}}`}</style>
+            </div>
+          )}
+
+          {!isLoading && error && (
+            <div style={{ padding: '14px 16px', borderRadius: '3px', background: 'rgba(180,80,80,0.07)', border: '1px solid rgba(180,80,80,0.18)' }}>
+              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#C47A7A' }}>{error}</p>
+            </div>
+          )}
+
+          {!isLoading && !error && hasQuery && cocktails.length === 0 && (
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#5C5450', textAlign: 'center', padding: '28px 0', lineHeight: 1.8 }}>
+              검색 결과가 없습니다.<br />
+              <span style={{ fontSize: '13px', color: '#4A3A30' }}>다른 표현으로 시도해 보세요.</span>
+            </p>
+          )}
+
+          {hasResults && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {cocktails.map((c, i) => (
+                <RecommendResultCard key={c.id} cocktail={c} rank={i + 1} onClick={() => setSelected(c)} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {selected && <CocktailDetailModal cocktail={selected} onClose={() => setSelected(null)} />}
+    </div>
+  );
+}

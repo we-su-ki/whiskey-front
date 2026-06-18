@@ -1,13 +1,38 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import DesktopHomePage from './DesktopHomePage';
 import DesktopRecipePage from './DesktopRecipePage';
 import DesktopPredictPage from './DesktopPredictPage';
+import DesktopRecommendPage from './DesktopRecommendPage';
+import { recommendCocktails } from '../../api';
+import type { Cocktail } from '../../types';
 
-type DesktopTabType = 'recipe' | 'home' | 'predict';
+type DesktopTabType = 'recipe' | 'home' | 'predict' | 'recommend';
 const DEBOSS_TEXT = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
 
 export default function DesktopPage() {
   const [activeTab, setActiveTab] = useState<DesktopTabType>('home');
+  const [recommendResults, setRecommendResults] = useState<Cocktail[]>([]);
+  const [recommendQuery, setRecommendQuery] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
+  const [searchError, setSearchError] = useState('');
+
+  const handleSearch = async (query: string, isAlcohol: boolean | null = null) => {
+    if (!query.trim()) return;
+    setRecommendQuery(query);
+    setRecommendResults([]);
+    setSearchError('');
+    setActiveTab('recommend');
+    setIsSearching(true);
+    try {
+      const results = await recommendCocktails(query, isAlcohol);
+      setRecommendResults(results);
+    } catch {
+      setRecommendResults([]);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
   return (
     <div className="h-[100dvh] w-full flex flex-col overflow-y-auto">
       <header className="h-[84px] w-full backdrop-blur-md sticky top-0 z-50 flex items-center justify-center px-8 lg:px-16"
@@ -17,7 +42,7 @@ export default function DesktopPage() {
             style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, textShadow: DEBOSS_TEXT }}
             onClick={() => setActiveTab('home')}>WESUKI</button>
           <nav className="flex gap-12">
-            {([{ id: 'home', label: '홈' },{ id: 'recipe', label: '레시피' },{ id: 'predict', label: '칵테일 생성' }] as const).map((tab) => (
+            {([{ id: 'home', label: '홈' },{ id: 'recipe', label: '레시피' },{ id: 'recommend', label: '추천' },{ id: 'predict', label: '칵테일 생성' }] as const).map((tab) => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                 className="relative text-[13px] tracking-[0.22em] uppercase transition-all duration-300 bg-transparent border-none p-0 cursor-pointer"
                 style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: activeTab === tab.id ? 500 : 300, color: activeTab === tab.id ? '#B89070' : '#7A6A5E', textShadow: activeTab === tab.id ? DEBOSS_TEXT : 'none' }}>
@@ -30,8 +55,9 @@ export default function DesktopPage() {
       </header>
       <main className="flex-1 w-full flex justify-center py-10 px-8 lg:px-16">
         <div className="w-full max-w-[1440px] p-8">
-          {activeTab === 'home' && <DesktopHomePage onNavigate={setActiveTab} />}
+          {activeTab === 'home' && <DesktopHomePage onNavigate={setActiveTab} onSearch={handleSearch} />}
           {activeTab === 'recipe' && <DesktopRecipePage />}
+          {activeTab === 'recommend' && <DesktopRecommendPage cocktails={recommendResults} query={recommendQuery} isLoading={isSearching} error={searchError} onSearch={handleSearch} />}
           {activeTab === 'predict' && <DesktopPredictPage />}
         </div>
       </main>

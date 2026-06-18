@@ -1,18 +1,43 @@
-﻿import { useState } from 'react';
-import { Home, BookOpen, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { Home, BookOpen, Sparkles, MessageCircle } from 'lucide-react';
 import HomePage from './HomePage';
 import RecipePage from './RecipePage';
 import CreatePage from './PredictPage';
+import RecommendPage from './RecommendPage';
+import { recommendCocktails } from '../../api';
+import type { Cocktail } from '../../types';
 
-type MobileTabType = 'recipe' | 'home' | 'create';
+type MobileTabType = 'recipe' | 'home' | 'recommend' | 'create';
 
 export default function MobilePage() {
   const [activeTab, setActiveTab] = useState<MobileTabType>('home');
+  const [recommendResults, setRecommendResults] = useState<Cocktail[]>([]);
+  const [recommendQuery, setRecommendQuery] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
+  const [searchError, setSearchError] = useState('');
+
+  const handleSearch = async (query: string, isAlcohol: boolean | null = null) => {
+    if (!query.trim()) return;
+    setRecommendQuery(query);
+    setRecommendResults([]);
+    setSearchError('');
+    setActiveTab('recommend');
+    setIsSearching(true);
+    try {
+      const results = await recommendCocktails(query, isAlcohol);
+      setRecommendResults(results);
+    } catch {
+      setRecommendResults([]);
+    } finally {
+      setIsSearching(false);
+    }
+  };
 
   const renderContent = () => {
     switch (activeTab) {
       case 'recipe': return <RecipePage />;
-      case 'home': return <HomePage />;
+      case 'home': return <HomePage onSearch={handleSearch} />;
+      case 'recommend': return <RecommendPage cocktails={recommendResults} query={recommendQuery} isLoading={isSearching} error={searchError} onSearch={handleSearch} />;
       case 'create': return <CreatePage />;
       default: return null;
     }
@@ -21,6 +46,7 @@ export default function MobilePage() {
   const tabs: { key: MobileTabType; label: string; Icon: typeof Home }[] = [
     { key: 'recipe', label: 'Recipe', Icon: BookOpen },
     { key: 'home', label: 'Home', Icon: Home },
+    { key: 'recommend', label: 'Chat', Icon: MessageCircle },
     { key: 'create', label: 'Create', Icon: Sparkles },
   ];
 
@@ -30,7 +56,6 @@ export default function MobilePage() {
         className="w-full max-w-[430px] h-full flex flex-col relative overflow-hidden"
         style={{ background: '#3C3A37' }}
       >
-        {/* Main content */}
         <main
           className="flex-1 w-full overflow-y-auto"
           style={{ paddingTop: '0px', paddingBottom: '65px', background: '#3C3A37' }}
@@ -38,7 +63,6 @@ export default function MobilePage() {
           {renderContent()}
         </main>
 
-        {/* Tab bar */}
         <nav
           className="h-[65px] w-full flex justify-around items-center absolute bottom-0 left-0 z-10"
           style={{

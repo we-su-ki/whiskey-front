@@ -45,12 +45,14 @@ type Props = {
 
 const labelStyle: React.CSSProperties = {
   fontFamily: "'Montserrat', sans-serif",
-  fontSize: '11px',
-  letterSpacing: '0.4em',
+  fontSize: '12px',
+  letterSpacing: '0.28em',
   textTransform: 'uppercase',
-  color: '#B89070',
+  color: '#D4B890',
   marginBottom: '10px',
   display: 'block',
+  fontWeight: 600,
+  textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)',
 };
 
 const dividerStyle: React.CSSProperties = {
@@ -69,8 +71,8 @@ const activePill: React.CSSProperties = {
 };
 
 const inactivePill: React.CSSProperties = {
-  background: '#424040', color: '#7A6A5E',
-  border: '1px solid rgba(255,255,255,0.06)',
+  background: '#424040', color: '#B09878',
+  border: '1px solid rgba(176,152,120,0.25)',
   fontFamily: "'Montserrat', sans-serif",
   fontSize: '12px', letterSpacing: '0.12em',
   padding: '6px 14px', borderRadius: '2px',
@@ -92,10 +94,10 @@ function DualSlider({
   return (
     <div style={{ marginBottom: '16px' }}>
       <div className="flex justify-between items-center" style={{ marginBottom: '8px' }}>
-        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7A6A5E' }}>
+        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', letterSpacing: '0.08em', color: '#C4A882', fontWeight: 500 }}>
           {label}
         </span>
-        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: isDefault ? '#5C5450' : '#B89070' }}>
+        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: isDefault ? '#7A6A5E' : '#B89070', letterSpacing: '0.04em' }}>
           {isDefault ? '전체' : `${minVal}${abbr ?? ''} – ${maxVal}${abbr ?? ''}`}
         </span>
       </div>
@@ -214,7 +216,7 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         style={{
           width: '100%', height: '38px',
           background: 'transparent',
-          color: '#5C5450',
+          color: '#8A7A6A',
           fontFamily: "'Montserrat', sans-serif",
           fontSize: '11px', letterSpacing: '0.25em',
           textTransform: 'uppercase',

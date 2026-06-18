@@ -15,6 +15,12 @@ html, body, #root {
   height: 100dvh;
   margin: 0;
   box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -74,6 +80,30 @@ h1 {
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+.scrollbar-thin-gold {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 184, 152, 0.45) transparent;
+}
+.scrollbar-thin-gold::-webkit-scrollbar {
+  display: block;
+  width: 3px;
+}
+.scrollbar-thin-gold::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 33% 0;
+}
+.scrollbar-thin-gold::-webkit-scrollbar-thumb {
+  background: rgba(200, 184, 152, 0.45);
+  border-radius: 2px;
+}
+.scrollbar-thin-gold::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 184, 152, 0.7);
+}
+.scrollbar-thin-gold::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
 }
 
 /* Dual range slider — hide native track & thumb */

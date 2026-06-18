@@ -19,13 +19,16 @@ export default function DesktopRecipePage() {
   return (
     <div className="flex gap-8 items-start animate-fadeIn">
       {/* Sidebar filter */}
-      <aside className="w-[260px] shrink-0 sticky top-0">
+      <aside className="w-[260px] shrink-0 sticky top-0" style={{ height: 'calc((100dvh - 156px) * 0.9)' }}>
         <div
+          className="scrollbar-thin-gold"
           style={{
+            height: '100%',
+            overflowY: 'auto',
             background: '#424040',
             border: '1px solid rgba(255,255,255,0.05)',
             borderRadius: '3px',
-            padding: '20px',
+            padding: '20px 20px 0 20px',
             boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
@@ -34,6 +37,7 @@ export default function DesktopRecipePage() {
           </p>
           <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
           <FilterContent params={params} setParams={setParams} showApplyButton={false} />
+          <div style={{ height: '20px', flexShrink: 0 }} />
         </div>
       </aside>
 

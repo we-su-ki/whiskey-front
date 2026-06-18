@@ -106,6 +106,21 @@ export function DrinkCarousel() {
 
   return (
     <section className="w-full flex flex-col relative select-none py-8">
+      <div className="flex items-center gap-4 px-8 mb-2">
+        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, rgba(184,144,112,0.3))' }} />
+        <span style={{
+          fontFamily: "'Cinzel', serif",
+          fontSize: '11px',
+          letterSpacing: '0.3em',
+          textTransform: 'uppercase',
+          color: '#B89070',
+          textShadow: '-1px -1px 1px rgba(255,255,255,0.1), 1px 1px 2px rgba(0,0,0,0.7)',
+        }}>
+          Today's Pick
+        </span>
+        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, transparent, rgba(184,144,112,0.3))' }} />
+      </div>
+
       <div
         ref={scrollRef}
         className="flex overflow-x-auto gap-5 snap-x snap-mandatory scrollbar-none py-10 -my-4 px-8 w-full items-center"

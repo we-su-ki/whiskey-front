@@ -37,8 +37,7 @@ export default function DesktopHomePage({ onNavigate }: Props) {
   return (
     <div className="w-full animate-fadeIn min-h-full">
       <section className="mb-10">
-        <div className="text-center py-10">
-          <p className="text-[11px] tracking-[0.55em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.65, textShadow: DEBOSS_SUBTLE }}>Curated Collection</p>
+        <div className="text-center -mt-6 pb-10">
           <HairlineDivider width="w-14" />
           <h1 className="text-[48px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
           <p className="text-[12px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>

@@ -86,17 +86,22 @@ const inactivePill: React.CSSProperties = {
 };
 
 function DualSlider({
-  label, abbr, min, max, step, minVal, maxVal, onMinChange, onMaxChange,
+  label, abbr, min, max, step, minVal, maxVal, onMinChange, onMaxChange, tickInterval,
 }: {
   label: string; abbr?: string; min: number; max: number; step: number;
   minVal: number; maxVal: number;
   onMinChange: (v: number) => void;
   onMaxChange: (v: number) => void;
+  tickInterval?: number;
 }) {
   const minPct = ((minVal - min) / (max - min)) * 100;
   const maxPct = ((maxVal - min) / (max - min)) * 100;
   const isDefault = minVal === min && maxVal === max;
   const [pointerOnLeft, setPointerOnLeft] = useState(true);
+
+  const ticks = tickInterval
+    ? Array.from({ length: Math.floor((max - min) / tickInterval) + 1 }, (_, i) => min + i * tickInterval)
+    : [];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -115,11 +120,20 @@ function DualSlider({
         </span>
       </div>
 
-      <div style={{ position: 'relative', height: '20px' }} onMouseMove={handleMouseMove}>
+      <div style={{ position: 'relative', height: ticks.length ? '28px' : '20px' }} onMouseMove={handleMouseMove}>
         {/* Track */}
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: '2px', transform: 'translateY(-50%)', background: '#2C2A28', borderRadius: '1px' }}>
           <div style={{ position: 'absolute', left: `${minPct}%`, width: `${maxPct - minPct}%`, height: '100%', background: '#C59C7C', borderRadius: '1px' }} />
         </div>
+
+        {/* Ticks */}
+        {ticks.map(t => {
+          const pct = ((t - min) / (max - min)) * 100;
+          const inRange = t >= minVal && t <= maxVal;
+          return (
+            <div key={t} style={{ position: 'absolute', top: '62%', left: `${pct}%`, transform: 'translateX(-50%)', width: '1px', height: '5px', background: inRange ? 'rgba(197,156,124,0.7)' : 'rgba(197,156,124,0.2)', pointerEvents: 'none' }} />
+          );
+        })}
 
         {/* Thumbs (visual only) */}
         <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
@@ -197,7 +211,7 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         <span style={labelStyle}>도수 (ABV)</span>
         <div style={dividerStyle} />
         <DualSlider
-          label="" abbr="%" min={0} max={60} step={1}
+          label="" abbr="%" min={0} max={60} step={1} tickInterval={10}
           minVal={params.minProof} maxVal={params.maxProof}
           onMinChange={v => set('minProof', v)}
           onMaxChange={v => set('maxProof', v)}
@@ -213,7 +227,7 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
             <DualSlider
               key={label}
               label={label}
-              min={0} max={10} step={0.5}
+              min={0} max={10} step={0.5} tickInterval={1}
               minVal={params[minKey] as number}
               maxVal={params[maxKey] as number}
               onMinChange={v => set(minKey, v as FilterParams[typeof minKey])}

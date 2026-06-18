@@ -87,6 +87,7 @@ export function DrinkCarousel() {
       const centerPos = currentScroll + container.clientWidth / 2 - CARD_WIDTH / 2;
       const displayIndex = Math.round(centerPos / SCROLL_AMOUNT);
       setActiveIndex(((displayIndex % N) + N) % N);
+
     };
 
     container.addEventListener('scroll', handleScroll);
@@ -142,7 +143,7 @@ export function DrinkCarousel() {
               showTaste={true}
               onClick={() => setSelectedCocktail(drink)}
               className={`w-[240px] flex-shrink-0 snap-center transition-all duration-300 ${
-                isActive ? 'scale-100 opacity-100' : 'scale-95 opacity-40'
+                isActive ? 'scale-110 opacity-100' : 'scale-90 opacity-35'
               }`}
             />
           );

@@ -30,34 +30,10 @@ export default function MobilePage() {
         className="w-full max-w-[430px] h-full flex flex-col relative overflow-hidden"
         style={{ background: '#3C3A37' }}
       >
-        {/* Header */}
-        <header
-          className="h-[55px] w-full flex items-center justify-center absolute top-0 left-0 z-10"
-          style={{
-            background: 'rgba(60,58,55,0.95)',
-            borderBottom: '1px solid rgba(255,255,255,0.06)',
-            backdropFilter: 'blur(8px)',
-          }}
-        >
-          <h1
-            style={{
-              fontFamily: "'Cinzel', serif",
-              fontSize: '20px',
-              fontWeight: 500,
-              letterSpacing: '0.28em',
-              color: '#B89070',
-              textShadow: '0 1px 2px rgba(0,0,0,0.4)',
-              margin: 0,
-            }}
-          >
-            WESUKI
-          </h1>
-        </header>
-
         {/* Main content */}
         <main
           className="flex-1 w-full overflow-y-auto"
-          style={{ paddingTop: '55px', paddingBottom: '65px', background: '#3C3A37' }}
+          style={{ paddingTop: '0px', paddingBottom: '65px', background: '#3C3A37' }}
         >
           {renderContent()}
         </main>

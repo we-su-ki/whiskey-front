@@ -1,4 +1,5 @@
 ﻿// src/pages/desktop/DesktopHomePage.tsx
+import { useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
 
@@ -34,6 +35,15 @@ function FeatureCard({ label, title, description, cta, onClick }: { label: strin
 }
 
 export default function DesktopHomePage({ onNavigate }: Props) {
+  const [query, setQuery] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!query.trim()) return;
+    // TODO: connect to recommendation API
+    console.log('cocktail query:', query);
+  };
+
   return (
     <div className="w-full animate-fadeIn min-h-full">
       <section className="mb-10">
@@ -42,6 +52,53 @@ export default function DesktopHomePage({ onNavigate }: Props) {
           <h1 className="text-[48px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
           <p className="text-[12px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
           <HairlineDivider width="w-14" />
+
+          <form onSubmit={handleSubmit} className="mx-auto mt-8" style={{ maxWidth: '480px' }}>
+            <div style={{
+              display: 'flex',
+              border: '1px solid rgba(184,144,112,0.35)',
+              borderRadius: '2px',
+              background: 'rgba(40,38,36,0.6)',
+              boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.3)',
+            }}>
+              <input
+                type="text"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                placeholder="어떤 칵테일을 찾고 계신가요?"
+                style={{
+                  flex: 1,
+                  background: 'transparent',
+                  border: 'none',
+                  outline: 'none',
+                  padding: '11px 18px',
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: '16px',
+                  color: '#D2C2A8',
+                  letterSpacing: '0.04em',
+                }}
+              />
+              <button
+                type="submit"
+                style={{
+                  padding: '11px 18px',
+                  background: 'transparent',
+                  border: 'none',
+                  borderLeft: '1px solid rgba(184,144,112,0.2)',
+                  color: '#B89070',
+                  fontFamily: "'Cinzel', serif",
+                  fontSize: '13px',
+                  letterSpacing: '0.15em',
+                  cursor: 'pointer',
+                  transition: 'color 0.2s',
+                }}
+                onMouseEnter={e => (e.currentTarget.style.color = '#D4B890')}
+                onMouseLeave={e => (e.currentTarget.style.color = '#B89070')}
+              >
+                →
+              </button>
+            </div>
+          </form>
         </div>
         <div style={{ background: 'transparent', padding: '3px', borderRadius: '4px', boxShadow: '0 4px 16px rgba(0,0,0,0.25)' }}>
           <DrinkCarousel />

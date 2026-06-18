@@ -1,8 +1,75 @@
-﻿import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
+﻿import { useState } from 'react';
+import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
+
+const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
+const DEBOSS_SUBTLE = '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)';
+
+function HairlineDivider() {
+  return <div className="w-10 mx-auto" style={{ height: '1px', borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.09)' }} />;
+}
 
 export default function HomePage() {
+  const [query, setQuery] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!query.trim()) return;
+    // TODO: connect to recommendation API
+    console.log('cocktail query:', query);
+  };
+
   return (
     <div style={{ background: '#3C3A37', minHeight: '100%' }}>
+      <div className="text-center px-6 pt-4 pb-6">
+        <HairlineDivider />
+        <h1 className="text-[32px] tracking-[0.2em] my-4" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
+        <p className="text-[10px] tracking-[0.45em] uppercase mb-4" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
+        <HairlineDivider />
+
+        <form onSubmit={handleSubmit} className="mt-6">
+          <div style={{
+            display: 'flex',
+            border: '1px solid rgba(184,144,112,0.35)',
+            borderRadius: '2px',
+            background: 'rgba(40,38,36,0.6)',
+            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.3)',
+          }}>
+            <input
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder="어떤 칵테일을 찾고 계신가요?"
+              style={{
+                flex: 1,
+                background: 'transparent',
+                border: 'none',
+                outline: 'none',
+                padding: '10px 14px',
+                fontFamily: "'Cormorant Garamond', serif",
+                fontSize: '15px',
+                color: '#D2C2A8',
+                letterSpacing: '0.04em',
+              }}
+            />
+            <button
+              type="submit"
+              style={{
+                padding: '10px 14px',
+                background: 'transparent',
+                border: 'none',
+                borderLeft: '1px solid rgba(184,144,112,0.2)',
+                color: '#B89070',
+                fontFamily: "'Cinzel', serif",
+                fontSize: '13px',
+                cursor: 'pointer',
+              }}
+            >
+              →
+            </button>
+          </div>
+        </form>
+      </div>
+
       <DrinkCarousel />
     </div>
   );

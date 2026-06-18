@@ -44,8 +44,8 @@ export default function MobilePage() {
   };
 
   const tabs: { key: MobileTabType; label: string; Icon: typeof Home }[] = [
-    { key: 'recipe', label: 'Recipe', Icon: BookOpen },
     { key: 'home', label: 'Home', Icon: Home },
+    { key: 'recipe', label: 'Recipe', Icon: BookOpen },
     { key: 'recommend', label: 'Chat', Icon: MessageCircle },
     { key: 'create', label: 'Create', Icon: Sparkles },
   ];

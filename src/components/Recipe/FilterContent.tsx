@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 
 export type FilterParams = {
   keyword: string;
@@ -97,17 +97,37 @@ function DualSlider({
   const minPct = ((minVal - min) / (max - min)) * 100;
   const maxPct = ((maxVal - min) / (max - min)) * 100;
   const isDefault = minVal === min && maxVal === max;
-  const [pointerOnLeft, setPointerOnLeft] = useState(true);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef<'min' | 'max' | null>(null);
 
   const ticks = tickInterval
     ? Array.from({ length: Math.floor((max - min) / tickInterval) + 1 }, (_, i) => min + i * tickInterval)
     : [];
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const pct = ((e.clientX - rect.left) / rect.width) * 100;
-    setPointerOnLeft(pct <= (minPct + maxPct) / 2);
+  const getVal = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!trackRef.current) return null;
+    const rect = trackRef.current.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const raw = min + pct * (max - min);
+    return Math.round(raw / step) * step;
   };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const val = getVal(e);
+    if (val === null) return;
+    dragging.current = Math.abs(val - minVal) <= Math.abs(val - maxVal) ? 'min' : 'max';
+    (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return;
+    const val = getVal(e);
+    if (val === null) return;
+    if (dragging.current === 'min') onMinChange(Math.max(min, Math.min(val, maxVal)));
+    else onMaxChange(Math.min(max, Math.max(val, minVal)));
+  };
+
+  const handlePointerUp = () => { dragging.current = null; };
 
   return (
     <div style={{ marginBottom: '16px' }}>
@@ -120,7 +140,14 @@ function DualSlider({
         </span>
       </div>
 
-      <div style={{ position: 'relative', height: ticks.length ? '28px' : '20px' }} onMouseMove={handleMouseMove}>
+      <div
+        ref={trackRef}
+        style={{ position: 'relative', height: ticks.length ? '28px' : '20px', cursor: 'pointer', touchAction: 'none' }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
         {/* Track */}
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: '2px', transform: 'translateY(-50%)', background: '#2C2A28', borderRadius: '1px' }}>
           <div style={{ position: 'absolute', left: `${minPct}%`, width: `${maxPct - minPct}%`, height: '100%', background: '#C59C7C', borderRadius: '1px' }} />
@@ -135,22 +162,9 @@ function DualSlider({
           );
         })}
 
-        {/* Thumbs (visual only) */}
-        <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
-        <div style={{ position: 'absolute', top: '50%', left: `${maxPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
-
-        {/* Min range input */}
-        <input
-          type="range" min={min} max={max} step={step} value={minVal}
-          onChange={e => { const v = +e.target.value; onMinChange(Math.min(v, maxVal)); }}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: pointerOnLeft ? 5 : 3 }}
-        />
-        {/* Max range input */}
-        <input
-          type="range" min={min} max={max} step={step} value={maxVal}
-          onChange={e => { const v = +e.target.value; onMaxChange(Math.max(v, minVal)); }}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: pointerOnLeft ? 3 : 5 }}
-        />
+        {/* Thumbs */}
+        <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: '50%', left: `${maxPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none' }} />
       </div>
     </div>
   );

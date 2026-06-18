@@ -17,7 +17,7 @@ export default function MethodSelector({ method, setMethod }: Props) {
         marginBottom: '8px',
       }}
     >
-      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D4B890', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)' }}>
         제조 방법
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />

@@ -1,4 +1,4 @@
-﻿import CategorySection from '../../components/Predict/CategorySection';
+﻿import IngredientPicker from '../../components/Predict/IngredientPicker';
 import SelectedIngredients from '../../components/Predict/SelectedIngredients';
 import MethodSelector from '../../components/Predict/MethodSelector';
 import PredictionButton from '../../components/Predict/PredictionButton';
@@ -27,17 +27,11 @@ export default function CreatePage() {
       <div className="space-y-3">
         <PredictGuide />
 
-        <div className="space-y-2">
-          {groupedCategories.map((cat) => (
-            <CategorySection
-              key={cat.title}
-              title={cat.title}
-              items={cat.items}
-              isSelected={(id) => selectedIngredients.some((s) => s.id === id)}
-              onToggle={toggleIngredient}
-            />
-          ))}
-        </div>
+        <IngredientPicker
+          groupedCategories={groupedCategories}
+          isSelected={(id) => selectedIngredients.some((s) => s.id === id)}
+          onToggle={toggleIngredient}
+        />
 
         <SelectedIngredients
           items={selectedIngredients}

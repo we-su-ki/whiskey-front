@@ -1,34 +1,85 @@
-﻿export default function PredictGuide() {
+import React from 'react';
+
+const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
+
+export default function PredictGuide() {
   const steps = [
-    { num: '01', text: '재료를 2개 이상 선택해주세요.' },
-    { num: '02', text: '원하는 제조 방식을 선택해주세요.' },
-    { num: '03', text: '칵테일 생성 버튼을 누르면 예상 맛 프로필을 보여드려요.' },
+    { num: '01', text: '재료 선택' },
+    { num: '02', text: '제조 방식 선택' },
+    { num: '03', text: '맛 프로필 예측' },
   ];
 
   return (
-    <div
-      style={{
-        background: '#424040',
-        border: '1px solid rgba(255,255,255,0.05)',
-        borderRadius: '3px',
-        padding: '20px',
-        boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
-      }}
-    >
-      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '16px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
-        How to Use
+    <div style={{ marginBottom: '28px' }}>
+      {/* Title */}
+      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '20px' }} />
+      <p
+        style={{
+          fontFamily: "'Cinzel', serif",
+          fontSize: '22px',
+          letterSpacing: '0.18em',
+          color: '#D2C2A8',
+          textShadow: DEBOSS,
+          marginBottom: '8px',
+          fontWeight: 500,
+        }}
+      >
+        AI 칵테일 맛 예측
       </p>
-      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
-      <div className="space-y-3">
-        {steps.map((step) => (
-          <div key={step.num} className="flex items-start gap-4">
-            <span style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', color: '#B89070', letterSpacing: '0.1em', minWidth: '24px', lineHeight: 1.6 }}>
-              {step.num}
-            </span>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#7A6A5E', lineHeight: 1.7 }}>
-              {step.text}
-            </p>
-          </div>
+      <p
+        style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: '16px',
+          letterSpacing: '0.04em',
+          color: '#7A6A5E',
+          marginBottom: '24px',
+          lineHeight: 1.6,
+        }}
+      >
+        재료를 조합하면 AI가 칵테일의 맛 프로필을 예측합니다.
+      </p>
+
+      {/* Steps — horizontal */}
+      <div className="flex items-center gap-0 overflow-x-auto scrollbar-none">
+        {steps.map((step, i) => (
+          <React.Fragment key={step.num}>
+            <div
+              className="flex items-center gap-3"
+              style={{
+                background: '#424040',
+                border: '1px solid rgba(255,255,255,0.05)',
+                borderRadius: '2px',
+                padding: '10px 16px',
+                boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25)',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Cinzel', serif",
+                  fontSize: '12px',
+                  color: '#B89070',
+                  letterSpacing: '0.08em',
+                  opacity: 0.7,
+                }}
+              >
+                {step.num}
+              </span>
+              <span
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: '15px',
+                  color: '#C4A882',
+                  letterSpacing: '0.04em',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {step.text}
+              </span>
+            </div>
+            {i < steps.length - 1 && (
+              <div style={{ flex: 1, height: '1px', background: 'rgba(184,144,112,0.2)', minWidth: '12px' }} />
+            )}
+          </React.Fragment>
         ))}
       </div>
     </div>

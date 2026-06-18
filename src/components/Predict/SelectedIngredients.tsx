@@ -18,7 +18,7 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
         marginBottom: '8px',
       }}
     >
-      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#B89070', marginBottom: '12px' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D4B890', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)' }}>
         선택한 재료
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
@@ -26,7 +26,7 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
       <div className="space-y-3">
         {items.map((item) => (
           <div key={item.id} className="flex items-center justify-between">
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#887870', letterSpacing: '0.08em' }}>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#C4A882', letterSpacing: '0.04em' }}>
               {item.name}
             </span>
             <div className="flex items-center gap-2">

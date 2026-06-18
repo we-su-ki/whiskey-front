@@ -1,4 +1,4 @@
-import CategorySection from '../../components/Predict/CategorySection';
+import IngredientPicker from '../../components/Predict/IngredientPicker';
 import SelectedIngredients from '../../components/Predict/SelectedIngredients';
 import MethodSelector from '../../components/Predict/MethodSelector';
 import PredictionButton from '../../components/Predict/PredictionButton';
@@ -27,17 +27,11 @@ export default function DesktopPredictPage() {
       {/* Left column: ingredient selection */}
       <div className="flex-1 min-w-0">
         <PredictGuide />
-        <div className="space-y-2 mt-4">
-          {groupedCategories.map((cat) => (
-            <CategorySection
-              key={cat.title}
-              title={cat.title}
-              items={cat.items}
-              isSelected={(id) => selectedIngredients.some((s) => s.id === id)}
-              onToggle={toggleIngredient}
-            />
-          ))}
-        </div>
+        <IngredientPicker
+          groupedCategories={groupedCategories}
+          isSelected={(id) => selectedIngredients.some((s) => s.id === id)}
+          onToggle={toggleIngredient}
+        />
       </div>
 
       {/* Right column: sticky panel */}

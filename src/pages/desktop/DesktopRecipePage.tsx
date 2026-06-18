@@ -19,7 +19,7 @@ export default function DesktopRecipePage() {
   return (
     <div className="flex gap-8 items-start animate-fadeIn">
       {/* Sidebar filter */}
-      <aside className="w-[260px] shrink-0 sticky top-0" style={{ height: 'calc((100dvh - 156px) * 0.9)' }}>
+      <aside className="shrink-0 sticky top-0" style={{ width: 'clamp(200px, 18vw, 300px)', height: 'calc((100dvh - 9.75rem) * 0.9)' }}>
         <div
           className="scrollbar-thin-gold"
           style={{
@@ -28,11 +28,11 @@ export default function DesktopRecipePage() {
             background: '#424040',
             border: '1px solid rgba(255,255,255,0.05)',
             borderRadius: '3px',
-            padding: '20px 20px 0 20px',
+            padding: '1.25rem 1.25rem 0 1.25rem',
             boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
-          <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', color: '#C59C7C', textTransform: 'uppercase', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)' }}>
+          <p style={{ fontFamily: "'Cinzel', serif", fontSize: '0.8125rem', letterSpacing: '0.2em', color: '#C59C7C', textTransform: 'uppercase', marginBottom: '0.75rem', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)' }}>
             Filter
           </p>
           <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
@@ -58,7 +58,7 @@ export default function DesktopRecipePage() {
                   border: '1px solid rgba(255,255,255,0.06)',
                   borderRadius: '2px',
                   fontFamily: "'Montserrat', sans-serif",
-                  fontSize: '12px',
+                  fontSize: '0.75rem',
                   color: '#E0C8A0',
                   letterSpacing: '0.08em',
                   boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
@@ -68,14 +68,14 @@ export default function DesktopRecipePage() {
             <button
               type="submit"
               style={{
-                height: '44px',
-                padding: '0 20px',
+                height: '2.75rem',
+                padding: '0 1.25rem',
                 background: '#C59C7C',
                 color: '#2E3133',
                 border: 'none',
                 borderRadius: '2px',
                 fontFamily: "'Montserrat', sans-serif",
-                fontSize: '10px',
+                fontSize: '0.625rem',
                 letterSpacing: '0.3em',
                 textTransform: 'uppercase',
                 fontWeight: 600,

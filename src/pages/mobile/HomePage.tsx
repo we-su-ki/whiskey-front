@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
 import CocktailDetailModal from '../../components/CocktailDetailModal';
 import type { Cocktail } from '../../types';
@@ -27,8 +27,8 @@ export default function HomePage({ onSearch }: Props) {
     <div style={{ background: '#2E3133', minHeight: '100%' }}>
       <div className="text-center px-6 pt-4 pb-6">
         <HairlineDivider />
-        <h1 className="text-[32px] tracking-[0.2em] my-4" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#C59C7C', textShadow: DEBOSS }}>WESUKI</h1>
-        <p className="text-[10px] tracking-[0.45em] uppercase mb-4" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#C59C7C', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
+        <h1 style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, fontSize: '2rem', letterSpacing: '0.2em', color: '#C59C7C', textShadow: DEBOSS, margin: '1rem 0' }}>WESUKI</h1>
+        <p style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, fontSize: '0.625rem', letterSpacing: '0.45em', textTransform: 'uppercase', color: '#C59C7C', opacity: 0.6, textShadow: DEBOSS_SUBTLE, marginBottom: '1rem' }}>Cocktail Guide</p>
         <HairlineDivider />
 
         <form onSubmit={handleSubmit} className="mt-6">
@@ -49,9 +49,9 @@ export default function HomePage({ onSearch }: Props) {
                 background: 'transparent',
                 border: 'none',
                 outline: 'none',
-                padding: '10px 14px',
+                padding: '0.625rem 0.875rem',
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: '15px',
+                fontSize: '0.9375rem',
                 color: '#E0C8A0',
                 letterSpacing: '0.04em',
               }}
@@ -59,13 +59,13 @@ export default function HomePage({ onSearch }: Props) {
             <button
               type="submit"
               style={{
-                padding: '10px 14px',
+                padding: '0.625rem 0.875rem',
                 background: 'transparent',
                 border: 'none',
                 borderLeft: '1px solid rgba(197,156,124,0.2)',
                 color: '#C59C7C',
                 fontFamily: "'Cinzel', serif",
-                fontSize: '13px',
+                fontSize: '0.8125rem',
                 cursor: 'pointer',
               }}
             >

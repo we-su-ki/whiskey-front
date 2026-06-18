@@ -33,27 +33,25 @@ export function RecipeCocktailCard({ cocktail, onClick, className = '' }: Recipe
         boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
       }}
     >
-      {/* Full-bleed image */}
       <img
         src={cocktail.imageUrl}
         alt={cocktail.name}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
 
-      {/* Method badge — top left */}
       {cocktail.method && (
         <div
           className="absolute top-3 left-3"
           style={{
             fontFamily: "'Montserrat', sans-serif",
-            fontSize: '8px',
+            fontSize: '0.5rem',
             letterSpacing: '0.25em',
             textTransform: 'uppercase',
             color: '#E0C8A0',
             background: 'rgba(46,49,51,0.82)',
             border: '1px solid rgba(197,156,124,0.3)',
             borderRadius: '2px',
-            padding: '3px 8px',
+            padding: '0.1875rem 0.5rem',
             backdropFilter: 'blur(4px)',
           }}
         >
@@ -61,19 +59,18 @@ export function RecipeCocktailCard({ cocktail, onClick, className = '' }: Recipe
         </div>
       )}
 
-      {/* Bottom gradient + name + taste */}
       <div
         className="absolute bottom-0 left-0 right-0"
         style={{
           background: 'linear-gradient(to top, rgba(20,18,16,0.92) 0%, rgba(20,18,16,0.55) 50%, transparent 100%)',
-          padding: '48px 14px 14px',
+          padding: '3rem 0.875rem 0.875rem',
         }}
       >
         <h3
           className="text-center truncate tracking-[0.14em] uppercase mb-3"
           style={{
             fontFamily: "'Cinzel', serif",
-            fontSize: '12px',
+            fontSize: '0.75rem',
             fontWeight: 500,
             color: '#E0C8A0',
             textShadow: '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)',
@@ -86,10 +83,10 @@ export function RecipeCocktailCard({ cocktail, onClick, className = '' }: Recipe
           {topThreeTastes.map((taste, tIdx) => (
             <div key={tIdx}>
               <div className="flex items-center justify-between mb-1">
-                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.85)' }}>
+                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.85)' }}>
                   {taste.label}
                 </span>
-                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#C59C7C' }}>
+                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', color: '#C59C7C' }}>
                   {taste.value.toFixed(1)}
                 </span>
               </div>

@@ -1,3 +1,4 @@
+import React from 'react';
 import type { Cocktail } from '../types';
 
 const TASTE_LABELS: Record<string, string> = {
@@ -12,9 +13,10 @@ interface CardProps {
   onClick: () => void;
   showTaste?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export function CocktailCard({ cocktail, onClick, showTaste = false, className = '' }: CardProps) {
+export function CocktailCard({ cocktail, onClick, showTaste = false, className = '', style }: CardProps) {
   const topThreeTastes = cocktail.tasteProfile
     ? Object.entries(cocktail.tasteProfile)
         .sort((a, b) => Number(b[1]) - Number(a[1]))
@@ -32,6 +34,7 @@ export function CocktailCard({ cocktail, onClick, showTaste = false, className =
         background: '#424040',
         border: '1px solid rgba(0,0,0,0.6)',
         boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
+        ...style,
       }}
     >
       {/* Full-bleed image */}
@@ -47,7 +50,7 @@ export function CocktailCard({ cocktail, onClick, showTaste = false, className =
           className="absolute top-3 left-3"
           style={{
             fontFamily: "'Montserrat', sans-serif",
-            fontSize: '8px',
+            fontSize: '0.5rem',
             letterSpacing: '0.25em',
             textTransform: 'uppercase',
             color: '#E0C8A0',
@@ -74,7 +77,7 @@ export function CocktailCard({ cocktail, onClick, showTaste = false, className =
           className="text-center truncate tracking-[0.14em] uppercase mb-0"
           style={{
             fontFamily: "'Cinzel', serif",
-            fontSize: '12px',
+            fontSize: '0.75rem',
             fontWeight: 500,
             color: '#E0C8A0',
             textShadow: '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)',
@@ -88,10 +91,10 @@ export function CocktailCard({ cocktail, onClick, showTaste = false, className =
             {topThreeTastes.map((taste, tIdx) => (
               <div key={tIdx}>
                 <div className="flex items-center justify-between mb-1">
-                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.85)' }}>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.85)' }}>
                     {taste.label}
                   </span>
-                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#C59C7C' }}>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', color: '#C59C7C' }}>
                     {taste.value.toFixed(1)}
                   </span>
                 </div>

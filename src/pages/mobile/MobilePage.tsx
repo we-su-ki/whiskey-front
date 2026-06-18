@@ -51,20 +51,20 @@ export default function MobilePage() {
   ];
 
   return (
-    <div className="w-full h-full flex justify-center items-center" style={{ background: '#383533' }}>
+    <div className="w-full h-full" style={{ background: '#2E3133' }}>
       <div
-        className="w-full max-w-[430px] h-full flex flex-col relative overflow-hidden"
+        className="w-full h-full flex flex-col relative overflow-hidden"
         style={{ background: '#2E3133' }}
       >
         <main
           className="flex-1 w-full overflow-y-auto"
-          style={{ paddingTop: '0px', paddingBottom: '65px', background: '#2E3133' }}
+          style={{ paddingTop: '0px', paddingBottom: '4.0625rem', background: '#2E3133' }}
         >
           {renderContent()}
         </main>
 
         <nav
-          className="h-[65px] w-full flex justify-around items-center absolute bottom-0 left-0 z-10"
+          className="h-[4.0625rem] w-full flex justify-around items-center absolute bottom-0 left-0 z-10"
           style={{
             background: 'rgba(46,49,51,0.97)',
             borderTop: '1px solid rgba(255,255,255,0.06)',

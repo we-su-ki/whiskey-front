@@ -11,17 +11,16 @@ export default function PredictGuide() {
   ];
 
   return (
-    <div style={{ marginBottom: '28px' }}>
-      {/* Title */}
-      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '20px' }} />
+    <div style={{ marginBottom: '1.75rem' }}>
+      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '1.25rem' }} />
       <p
         style={{
           fontFamily: "'Cinzel', serif",
-          fontSize: '22px',
+          fontSize: '1.375rem',
           letterSpacing: '0.18em',
           color: '#E0C8A0',
           textShadow: DEBOSS,
-          marginBottom: '8px',
+          marginBottom: '0.5rem',
           fontWeight: 500,
         }}
       >
@@ -30,17 +29,17 @@ export default function PredictGuide() {
       <p
         style={{
           fontFamily: "'Cormorant Garamond', serif",
-          fontSize: '16px',
+          fontSize: '1rem',
           letterSpacing: '0.04em',
           color: '#8A6A48',
-          marginBottom: '24px',
+          marginBottom: '1.5rem',
           lineHeight: 1.6,
         }}
       >
         재료를 조합하면 AI가 칵테일의 맛 프로필을 예측합니다.
       </p>
 
-      {/* Steps — horizontal, desktop only */}
+      {/* Steps — desktop only */}
       <div className="hidden md:flex items-center gap-0 overflow-x-auto scrollbar-none">
         {steps.map((step, i) => (
           <React.Fragment key={step.num}>
@@ -50,14 +49,14 @@ export default function PredictGuide() {
                 background: '#424040',
                 border: '1px solid rgba(255,255,255,0.05)',
                 borderRadius: '2px',
-                padding: '10px 16px',
+                padding: '0.625rem 1rem',
                 boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25)',
               }}
             >
               <span
                 style={{
                   fontFamily: "'Cinzel', serif",
-                  fontSize: '12px',
+                  fontSize: '0.75rem',
                   color: '#C59C7C',
                   letterSpacing: '0.08em',
                   opacity: 0.7,
@@ -68,7 +67,7 @@ export default function PredictGuide() {
               <span
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
-                  fontSize: '15px',
+                  fontSize: '0.9375rem',
                   color: '#C89A6E',
                   letterSpacing: '0.04em',
                   whiteSpace: 'nowrap',
@@ -78,7 +77,7 @@ export default function PredictGuide() {
               </span>
             </div>
             {i < steps.length - 1 && (
-              <div style={{ flex: 1, height: '1px', background: 'rgba(197,156,124,0.2)', minWidth: '12px' }} />
+              <div style={{ flex: 1, height: '1px', background: 'rgba(197,156,124,0.2)', minWidth: '0.75rem' }} />
             )}
           </React.Fragment>
         ))}

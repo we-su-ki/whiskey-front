@@ -7,7 +7,10 @@ import type { Cocktail } from '../../types';
 
 export function DrinkCarousel({ onCardClick }: { onCardClick?: (cocktail: Cocktail) => void } = {}) {
   const GAP_WIDTH = 20;
-  const CARD_WIDTH = 240;
+  const CARD_WIDTH = useMemo(() => {
+    const vw = window.innerWidth;
+    return vw >= 1440 ? 240 : vw >= 1280 ? 210 : 180;
+  }, []);
   const SCROLL_AMOUNT = CARD_WIDTH + GAP_WIDTH;
 
   const [drinks, setDrinks] = useState<Cocktail[]>([]);
@@ -142,9 +145,10 @@ export function DrinkCarousel({ onCardClick }: { onCardClick?: (cocktail: Cockta
               cocktail={drink}
               showTaste={true}
               onClick={() => onCardClick ? onCardClick(drink) : setSelectedCocktail(drink)}
-              className={`w-[240px] flex-shrink-0 snap-center transition-all duration-300 ${
+              className={`flex-shrink-0 snap-center transition-all duration-300 ${
                 isActive ? 'scale-110 opacity-100' : 'scale-90 opacity-35'
               }`}
+              style={{ width: `${CARD_WIDTH}px` }}
             />
           );
         })}

@@ -1,4 +1,4 @@
-﻿import type { TasteProfile } from '../../types';
+import type { TasteProfile } from '../../types';
 
 interface PredictionResultCardProps {
   prediction: TasteProfile | null;
@@ -46,31 +46,30 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
         background: '#424040',
         border: '1px solid rgba(255,255,255,0.05)',
         borderRadius: '3px',
-        padding: '20px',
+        padding: '1.25rem',
         boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
       }}
     >
-      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', letterSpacing: '0.2em', color: '#C59C7C', textTransform: 'uppercase', marginBottom: '4px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '0.9375rem', letterSpacing: '0.2em', color: '#C59C7C', textTransform: 'uppercase', marginBottom: '0.25rem', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
         AI 예측 결과
       </p>
-      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#6A5038', letterSpacing: '0.08em', marginBottom: '16px' }}>
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: '#6A5038', letterSpacing: '0.08em', marginBottom: '1rem' }}>
         선택한 재료를 기반으로 예상되는 칵테일 프로필
       </p>
-      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
+      <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '1rem' }} />
 
-      {/* Top flavors */}
       <div className="flex flex-wrap gap-2 mb-5">
         {topFlavors.map((flavor) => (
           <span
             key={flavor.label}
             style={{
               fontFamily: "'Montserrat', sans-serif",
-              fontSize: '11px',
+              fontSize: '0.6875rem',
               letterSpacing: '0.2em',
               color: '#C59C7C',
               border: '1px solid rgba(197,156,124,0.4)',
               borderRadius: '2px',
-              padding: '4px 10px',
+              padding: '0.25rem 0.625rem',
             }}
           >
             {flavor.label}
@@ -79,11 +78,10 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
       </div>
 
       <div className="space-y-3">
-        {/* ABV */}
         <div>
-          <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#8A6A48' }}>예상 알코올 도수 (ABV)</span>
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#C59C7C', fontWeight: 600 }}>
+          <div className="flex justify-between" style={{ marginBottom: '0.25rem' }}>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.625rem', color: '#8A6A48' }}>예상 알코올 도수 (ABV)</span>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.625rem', color: '#C59C7C', fontWeight: 600 }}>
               {(data.abv ?? 0).toFixed(1)}%
             </span>
           </div>
@@ -94,9 +92,9 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
 
         {stats.map((stat) => (
           <div key={stat.label}>
-            <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#8A6A48' }}>{stat.label}</span>
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#C59C7C', fontWeight: 600 }}>
+            <div className="flex justify-between" style={{ marginBottom: '0.25rem' }}>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: '#8A6A48' }}>{stat.label}</span>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: '#C59C7C', fontWeight: 600 }}>
                 {stat.value.toFixed(1)} / 10
               </span>
             </div>

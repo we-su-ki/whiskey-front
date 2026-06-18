@@ -45,11 +45,11 @@ type Props = {
 
 const labelStyle: React.CSSProperties = {
   fontFamily: "'Cinzel', serif",
-  fontSize: '15px',
+  fontSize: '0.9375rem',
   letterSpacing: '0.2em',
   textTransform: 'uppercase',
   color: '#D4A860',
-  marginBottom: '10px',
+  marginBottom: '0.625rem',
   display: 'block',
   fontWeight: 600,
   textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)',
@@ -58,7 +58,7 @@ const labelStyle: React.CSSProperties = {
 const dividerStyle: React.CSSProperties = {
   borderTop: '1px solid rgba(0,0,0,0.4)',
   borderBottom: '1px solid rgba(255,255,255,0.07)',
-  marginBottom: '14px',
+  marginBottom: '0.875rem',
 };
 
 const emboss: React.CSSProperties = {
@@ -69,8 +69,8 @@ const activePill: React.CSSProperties = {
   background: '#C59C7C', color: '#2E3133',
   border: '1px solid #C59C7C',
   fontFamily: "'Cormorant Garamond', serif",
-  fontSize: '12px', letterSpacing: '0.1em',
-  padding: '6px 14px', borderRadius: '2px',
+  fontSize: '0.75rem', letterSpacing: '0.1em',
+  padding: '0.375rem 0.875rem', borderRadius: '2px',
   cursor: 'pointer', fontWeight: 600,
   textShadow: '0 1px 1px rgba(255,255,255,0.2), 0 -1px 1px rgba(0,0,0,0.3)',
 };
@@ -79,8 +79,8 @@ const inactivePill: React.CSSProperties = {
   background: '#424040', color: '#C09060',
   border: '1px solid rgba(176,152,120,0.25)',
   fontFamily: "'Cormorant Garamond', serif",
-  fontSize: '12px', letterSpacing: '0.1em',
-  padding: '6px 14px', borderRadius: '2px',
+  fontSize: '0.75rem', letterSpacing: '0.1em',
+  padding: '0.375rem 0.875rem', borderRadius: '2px',
   cursor: 'pointer',
   ...emboss,
 };
@@ -130,30 +130,28 @@ function DualSlider({
   const handlePointerUp = () => { dragging.current = null; };
 
   return (
-    <div style={{ marginBottom: '16px' }}>
-      <div className="flex justify-between items-center" style={{ marginBottom: '8px' }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', letterSpacing: '0.06em', color: '#C89A6E', fontWeight: 500, textShadow: emboss.textShadow }}>
+    <div style={{ marginBottom: '1rem' }}>
+      <div className="flex justify-between items-center" style={{ marginBottom: '0.5rem' }}>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '0.8125rem', letterSpacing: '0.06em', color: '#C89A6E', fontWeight: 500, textShadow: emboss.textShadow }}>
           {label}
         </span>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '11px', color: isDefault ? '#8A6A48' : '#C59C7C', letterSpacing: '0.04em', textShadow: isDefault ? 'none' : emboss.textShadow }}>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '0.6875rem', color: isDefault ? '#8A6A48' : '#C59C7C', letterSpacing: '0.04em', textShadow: isDefault ? 'none' : emboss.textShadow }}>
           {isDefault ? '전체' : `${minVal}${abbr ?? ''} – ${maxVal}${abbr ?? ''}`}
         </span>
       </div>
 
       <div
         ref={trackRef}
-        style={{ position: 'relative', height: ticks.length ? '28px' : '20px', cursor: 'pointer', touchAction: 'none' }}
+        style={{ position: 'relative', height: ticks.length ? '1.75rem' : '1.25rem', cursor: 'pointer', touchAction: 'none' }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        {/* Track */}
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: '2px', transform: 'translateY(-50%)', background: '#2C2A28', borderRadius: '1px' }}>
           <div style={{ position: 'absolute', left: `${minPct}%`, width: `${maxPct - minPct}%`, height: '100%', background: '#C59C7C', borderRadius: '1px' }} />
         </div>
 
-        {/* Ticks */}
         {ticks.map(t => {
           const pct = ((t - min) / (max - min)) * 100;
           const inRange = t >= minVal && t <= maxVal;
@@ -162,9 +160,8 @@ function DualSlider({
           );
         })}
 
-        {/* Thumbs */}
-        <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', top: '50%', left: `${maxPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '0.75rem', height: '0.75rem', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: '50%', left: `${maxPct}%`, transform: 'translate(-50%, -50%)', width: '0.75rem', height: '0.75rem', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none' }} />
       </div>
     </div>
   );
@@ -192,7 +189,6 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
   return (
     <div className="w-full space-y-5">
 
-      {/* 제조 방식 */}
       <div>
         <span style={labelStyle}>제조 방식</span>
         <div style={dividerStyle} />
@@ -206,7 +202,6 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         </div>
       </div>
 
-      {/* 알코올 유무 */}
       <div>
         <span style={labelStyle}>알코올</span>
         <div style={dividerStyle} />
@@ -220,7 +215,6 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         </div>
       </div>
 
-      {/* 도수 */}
       <div>
         <span style={labelStyle}>도수 (ABV)</span>
         <div style={dividerStyle} />
@@ -232,7 +226,6 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         />
       </div>
 
-      {/* 맛 지표 */}
       <div>
         <span style={labelStyle}>맛 지표</span>
         <div style={dividerStyle} />
@@ -251,15 +244,14 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         </div>
       </div>
 
-      {/* 초기화 */}
       <button
         onClick={() => setParams(p => ({ ...DEFAULT_FILTER_PARAMS, keyword: p.keyword }))}
         style={{
-          width: '100%', height: '38px',
+          width: '100%', height: '2.375rem',
           background: 'transparent',
           color: '#907050',
           fontFamily: "'Cinzel', serif",
-          fontSize: '10px', letterSpacing: '0.2em',
+          fontSize: '0.625rem', letterSpacing: '0.2em',
           textTransform: 'uppercase',
           textShadow: emboss.textShadow,
           border: '1px solid rgba(255,255,255,0.06)',
@@ -273,10 +265,10 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         <button
           onClick={onApply}
           style={{
-            width: '100%', height: '44px',
+            width: '100%', height: '2.75rem',
             background: '#C59C7C', color: '#2E3133',
             fontFamily: "'Cinzel', serif",
-            fontSize: '11px', letterSpacing: '0.25em',
+            fontSize: '0.6875rem', letterSpacing: '0.25em',
             textTransform: 'uppercase', fontWeight: 600,
             textShadow: '0 1px 1px rgba(255,255,255,0.15), 0 -1px 1px rgba(0,0,0,0.4)',
             border: 'none', borderRadius: '2px', cursor: 'pointer',

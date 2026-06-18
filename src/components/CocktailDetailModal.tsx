@@ -1,4 +1,4 @@
-﻿import type { Cocktail } from '../types';
+import type { Cocktail } from '../types';
 
 interface CocktailDetailModalProps {
   cocktail: Cocktail;
@@ -48,13 +48,13 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
             onClick={onClose}
             className="absolute top-4 right-4 flex items-center justify-center transition-opacity hover:opacity-70"
             style={{
-              width: '28px', height: '28px',
+              width: '1.75rem', height: '1.75rem',
               border: '1px solid #C59C7C',
               borderRadius: '2px',
               color: '#C59C7C',
               background: 'rgba(46,49,51,0.7)',
               fontFamily: "'Montserrat', sans-serif",
-              fontSize: '14px',
+              fontSize: '0.875rem',
             }}
           >
             ✕
@@ -69,12 +69,12 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
               border: '1px solid #C59C7C',
               color: '#C59C7C',
               fontFamily: "'Montserrat', sans-serif",
-              fontSize: '11px',
+              fontSize: '0.6875rem',
               letterSpacing: '0.22em',
-              padding: '3px 8px',
+              padding: '0.1875rem 0.5rem',
               borderRadius: '2px',
               textTransform: 'uppercase',
-              marginBottom: '10px',
+              marginBottom: '0.625rem',
             }}
           >
             {cocktail.methodCategory}
@@ -82,7 +82,7 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
           <h2
             style={{
               fontFamily: "'Cinzel', serif",
-              fontSize: '24px',
+              fontSize: '1.5rem',
               fontWeight: 500,
               letterSpacing: '0.08em',
               color: '#E0C8A0',
@@ -96,28 +96,28 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
 
         {/* Body */}
         <div className="px-6 pb-6 overflow-y-auto space-y-5">
-          <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#C8B898', fontStyle: 'italic', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.8125rem', color: '#C8B898', fontStyle: 'italic', lineHeight: 1.7 }}>
             "{cocktail.reviewText}"
           </p>
 
           {/* Recipe */}
-          <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '14px' }}>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#C59C7C', marginBottom: '10px' }}>
+          <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '0.875rem' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#C59C7C', marginBottom: '0.625rem' }}>
               Recipe
             </p>
-            <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '10px' }} />
+            <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '0.625rem' }} />
             <div className="flex flex-wrap gap-2">
               {cocktail.ingredients.map((ing, idx) => (
                 <span
                   key={idx}
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: '12px',
+                    fontSize: '0.75rem',
                     color: '#906848',
                     background: '#2E3133',
                     border: '1px solid rgba(255,255,255,0.06)',
                     borderRadius: '2px',
-                    padding: '4px 8px',
+                    padding: '0.25rem 0.5rem',
                   }}
                 >
                   {ing.name}{' '}
@@ -125,24 +125,24 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
                 </span>
               ))}
             </div>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#6A5038', marginTop: '8px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', color: '#6A5038', marginTop: '0.5rem' }}>
               {cocktail.glassRaw} / {cocktail.garnishRaw}
             </p>
           </div>
 
           {/* Taste Profile */}
           <div>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#C59C7C', marginBottom: '12px' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#C59C7C', marginBottom: '0.75rem' }}>
               Taste Profile
             </p>
-            <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
+            <div style={{ borderTop: '1px solid rgba(0,0,0,0.6)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '0.75rem' }} />
 
             <div className="space-y-3">
               {/* ABV */}
               <div>
-                <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#C8B898' }}>알코올 도수 (ABV)</span>
-                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#C59C7C', fontWeight: 600 }}>
+                <div className="flex justify-between" style={{ marginBottom: '0.25rem' }}>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: '#C8B898' }}>알코올 도수 (ABV)</span>
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: '#C59C7C', fontWeight: 600 }}>
                     {(cocktail.proofInsideBracket ?? 0).toFixed(1)}%
                   </span>
                 </div>
@@ -159,9 +159,9 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
 
               {allStats.map((stat, idx) => (
                 <div key={idx}>
-                  <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#C8B898' }}>{stat.label}</span>
-                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#C59C7C', fontWeight: 600 }}>
+                  <div className="flex justify-between" style={{ marginBottom: '0.25rem' }}>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: '#C8B898' }}>{stat.label}</span>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: '#C59C7C', fontWeight: 600 }}>
                       {stat.value.toFixed(1)} / 10
                     </span>
                   </div>
@@ -174,11 +174,11 @@ export default function CocktailDetailModal({ cocktail, onClose }: CocktailDetai
           </div>
 
           {/* Method Guide */}
-          <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '14px' }}>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#C59C7C', marginBottom: '8px' }}>
+          <div style={{ background: '#424040', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '3px', padding: '0.875rem' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.6875rem', letterSpacing: '0.4em', textTransform: 'uppercase', color: '#C59C7C', marginBottom: '0.5rem' }}>
               Method
             </p>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '13px', color: '#C8B898', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.8125rem', color: '#C8B898', lineHeight: 1.7 }}>
               {cocktail.methodRaw}
             </p>
           </div>

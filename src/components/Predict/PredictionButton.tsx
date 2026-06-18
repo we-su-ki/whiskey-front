@@ -1,4 +1,4 @@
-﻿interface Props {
+interface Props {
   onClick: () => void;
   isLoading: boolean;
   disabled: boolean;
@@ -14,8 +14,8 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
       disabled={disabled || isLoading}
       className="w-full flex items-center justify-between transition-all"
       style={{
-        height: '64px',
-        padding: '0 20px',
+        height: '4rem',
+        padding: '0 1.25rem',
         background: isActive ? '#C59C7C' : '#424040',
         border: isActive ? '1px solid #C59C7C' : '1px solid rgba(255,255,255,0.05)',
         borderRadius: '3px',
@@ -29,7 +29,7 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
       <div className="text-left">
         <p style={{
           fontFamily: "'Cinzel', serif",
-          fontSize: '15px',
+          fontSize: '0.9375rem',
           letterSpacing: '0.18em',
           color: isActive ? '#2E3133' : '#8A6A48',
           fontWeight: 500,
@@ -39,10 +39,10 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
         </p>
         <p style={{
           fontFamily: "'Montserrat', sans-serif",
-          fontSize: '11px',
+          fontSize: '0.6875rem',
           letterSpacing: '0.2em',
           color: isActive ? 'rgba(46,49,51,0.7)' : '#6A5038',
-          marginTop: '3px',
+          marginTop: '0.1875rem',
         }}>
           예측 결과 상세보기
         </p>
@@ -50,12 +50,12 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
       <div
         className="flex items-center justify-center"
         style={{
-          width: '36px', height: '36px',
+          width: '2.25rem', height: '2.25rem',
           border: `1px solid ${isActive ? 'rgba(46,49,51,0.4)' : '#504D4A'}`,
           borderRadius: '2px',
           color: isActive ? '#2E3133' : '#6A5038',
           fontFamily: "'Cinzel', serif",
-          fontSize: '18px',
+          fontSize: '1.125rem',
           letterSpacing: 0,
         }}
       >

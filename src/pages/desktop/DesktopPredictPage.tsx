@@ -68,7 +68,8 @@ export default function DesktopPredictPage() {
 
       {/* Right column: sticky panel */}
       <aside
-        className="w-[420px] shrink-0 sticky top-0 max-h-[calc(100vh-84px)] overflow-y-auto scrollbar-none flex flex-col gap-3"
+        className="shrink-0 sticky top-0 max-h-[calc(100dvh-5.25rem)] overflow-y-auto scrollbar-none flex flex-col gap-3"
+        style={{ width: 'clamp(220px, 28vw, 440px)' }}
       >
         <MethodSelector method={method} setMethod={setMethod} />
 

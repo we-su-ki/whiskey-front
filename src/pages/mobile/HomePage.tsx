@@ -1,5 +1,7 @@
 ﻿import { useState } from 'react';
 import { DrinkCarousel } from '../../components/Home/DrinkCarousel';
+import CocktailDetailModal from '../../components/CocktailDetailModal';
+import type { Cocktail } from '../../types';
 
 const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';
 const DEBOSS_SUBTLE = '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)';
@@ -12,6 +14,7 @@ interface Props { onSearch: (query: string, isAlcohol?: boolean | null) => void 
 
 export default function HomePage({ onSearch }: Props) {
   const [query, setQuery] = useState('');
+  const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,7 +75,11 @@ export default function HomePage({ onSearch }: Props) {
         </form>
       </div>
 
-      <DrinkCarousel />
+      <DrinkCarousel onCardClick={setSelectedCocktail} />
+
+      {selectedCocktail && (
+        <CocktailDetailModal cocktail={selectedCocktail} onClose={() => setSelectedCocktail(null)} />
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import DesktopCocktailDetailModal from '../DesktopCocktailDetailModal';
 import { CocktailCard } from '../CocktailCard';
 import type { Cocktail } from '../../types';
 
-export function DrinkCarousel() {
+export function DrinkCarousel({ onCardClick }: { onCardClick?: (cocktail: Cocktail) => void } = {}) {
   const GAP_WIDTH = 20;
   const CARD_WIDTH = 240;
   const SCROLL_AMOUNT = CARD_WIDTH + GAP_WIDTH;
@@ -141,7 +141,7 @@ export function DrinkCarousel() {
               key={`${drink.id}-${idx}`}
               cocktail={drink}
               showTaste={true}
-              onClick={() => setSelectedCocktail(drink)}
+              onClick={() => onCardClick ? onCardClick(drink) : setSelectedCocktail(drink)}
               className={`w-[240px] flex-shrink-0 snap-center transition-all duration-300 ${
                 isActive ? 'scale-110 opacity-100' : 'scale-90 opacity-35'
               }`}

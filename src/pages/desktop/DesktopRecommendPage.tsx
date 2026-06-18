@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import RecommendResultCard from '../../components/Recommend/RecommendResultCard';
-import CocktailDetailModal from '../../components/CocktailDetailModal';
+import CocktailDetailModal from '../../components/DesktopCocktailDetailModal';
 import type { Cocktail } from '../../types';
 
 const DEBOSS = '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)';

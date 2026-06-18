@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WESUKI</string>
+    <string name="title_activity_main">WESUKI</string>
+    <string name="package_name">com.wesuki.app</string>
+    <string name="custom_url_scheme">com.wesuki.app</string>
+</resources>

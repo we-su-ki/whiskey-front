@@ -134,8 +134,8 @@ export function DrinkCarousel({ onCardClick }: { onCardClick?: (cocktail: Cockta
 
       <div
         ref={scrollRef}
-        className="flex overflow-x-auto gap-5 snap-x snap-mandatory scrollbar-none py-10 -my-4 px-8 w-full items-center"
-        style={{ willChange: 'scroll-position' }}
+        className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none py-10 -my-4 px-8 w-full items-center"
+        style={{ willChange: 'scroll-position', gap: `${GAP_WIDTH}px` }}
       >
         {MULTI_DISPLAY_DATA.map((drink, idx) => {
           const isActive = activeIndex === idx % N;

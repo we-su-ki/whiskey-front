@@ -42,7 +42,7 @@ export default function DesktopPage() {
             style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, textShadow: DEBOSS_TEXT }}
             onClick={() => setActiveTab('home')}>WESUKI</button>
           <nav className="flex gap-12">
-            {([{ id: 'home', label: '홈' },{ id: 'recipe', label: '레시피' },{ id: 'recommend', label: '추천' },{ id: 'predict', label: '칵테일 생성' }] as const).map((tab) => (
+            {([{ id: 'home', label: '홈' },{ id: 'recommend', label: '추천' },{ id: 'recipe', label: '레시피' },{ id: 'predict', label: '칵테일 생성' }] as const).map((tab) => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                 className="relative text-[13px] tracking-[0.22em] uppercase transition-all duration-300 bg-transparent border-none p-0 cursor-pointer"
                 style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: activeTab === tab.id ? 500 : 300, color: activeTab === tab.id ? '#C59C7C' : '#8A6A48', textShadow: activeTab === tab.id ? DEBOSS_TEXT : 'none' }}>

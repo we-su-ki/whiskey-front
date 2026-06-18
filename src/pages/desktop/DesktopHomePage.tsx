@@ -52,57 +52,57 @@ export default function DesktopHomePage({ onNavigate, onSearch }: Props) {
           <h1 className="text-[48px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#C59C7C', textShadow: DEBOSS }}>WESUKI</h1>
           <p className="text-[12px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#C59C7C', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
           <HairlineDivider width="w-14" />
-
-          <form onSubmit={handleSubmit} className="mx-auto mt-8" style={{ maxWidth: '480px' }}>
-            <div style={{
-              display: 'flex',
-              border: '1px solid rgba(197,156,124,0.35)',
-              borderRadius: '2px',
-              background: 'rgba(40,38,36,0.6)',
-              boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.3)',
-            }}>
-              <input
-                type="text"
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                placeholder="어떤 칵테일을 찾고 계신가요?"
-                style={{
-                  flex: 1,
-                  background: 'transparent',
-                  border: 'none',
-                  outline: 'none',
-                  padding: '11px 18px',
-                  fontFamily: "'Cormorant Garamond', serif",
-                  fontSize: '16px',
-                  color: '#E0C8A0',
-                  letterSpacing: '0.04em',
-                }}
-              />
-              <button
-                type="submit"
-                style={{
-                  padding: '11px 18px',
-                  background: 'transparent',
-                  border: 'none',
-                  borderLeft: '1px solid rgba(197,156,124,0.2)',
-                  color: '#C59C7C',
-                  fontFamily: "'Cinzel', serif",
-                  fontSize: '13px',
-                  letterSpacing: '0.15em',
-                  cursor: 'pointer',
-                  transition: 'color 0.2s',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.color = '#D4A860')}
-                onMouseLeave={e => (e.currentTarget.style.color = '#C59C7C')}
-              >
-                →
-              </button>
-            </div>
-          </form>
         </div>
         <div style={{ background: 'transparent', padding: '3px', borderRadius: '4px', boxShadow: '0 4px 16px rgba(0,0,0,0.25)' }}>
           <DrinkCarousel />
         </div>
+
+        <form onSubmit={handleSubmit} className="w-full mt-12" style={{ padding: '0 32px' }}>
+          <div style={{
+            display: 'flex',
+            border: '1px solid rgba(197,156,124,0.35)',
+            borderRadius: '2px',
+            background: 'rgba(40,38,36,0.6)',
+            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.3)',
+          }}>
+            <input
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder="어떤 칵테일을 찾고 계신가요?"
+              style={{
+                flex: 1,
+                background: 'transparent',
+                border: 'none',
+                outline: 'none',
+                padding: '17px 18px',
+                fontFamily: "'Cormorant Garamond', serif",
+                fontSize: '16px',
+                color: '#E0C8A0',
+                letterSpacing: '0.04em',
+              }}
+            />
+            <button
+              type="submit"
+              style={{
+                padding: '17px 18px',
+                background: 'transparent',
+                border: 'none',
+                borderLeft: '1px solid rgba(197,156,124,0.2)',
+                color: '#C59C7C',
+                fontFamily: "'Cinzel', serif",
+                fontSize: '13px',
+                letterSpacing: '0.15em',
+                cursor: 'pointer',
+                transition: 'color 0.2s',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.color = '#D4A860')}
+              onMouseLeave={e => (e.currentTarget.style.color = '#C59C7C')}
+            >
+              →
+            </button>
+          </div>
+        </form>
       </section>
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
         <FeatureCard label="Explore" title="칵테일 레시피 탐색" description={<>다양한 베이스와 도수의 칵테일 레시피를 탐색하세요.<br />원하는 스타일을 빠르게 찾을 수 있습니다.</>} cta="탐색하기" onClick={() => onNavigate('recipe')} />

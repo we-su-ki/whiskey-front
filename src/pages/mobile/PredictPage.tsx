@@ -23,7 +23,7 @@ export default function CreatePage() {
   } = usePredict();
 
   return (
-    <div className="min-h-full px-4 py-4 pb-8" style={{ background: '#3C3A37' }}>
+    <div className="min-h-full px-4 py-4 pb-8" style={{ background: '#2E3133' }}>
       <div className="space-y-3">
         <PredictGuide />
 

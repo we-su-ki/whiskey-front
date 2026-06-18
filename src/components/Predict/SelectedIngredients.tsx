@@ -18,7 +18,7 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
         marginBottom: '8px',
       }}
     >
-      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D4B890', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D4A860', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)' }}>
         선택한 재료
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
@@ -26,7 +26,7 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
       <div className="space-y-3">
         {items.map((item) => (
           <div key={item.id} className="flex items-center justify-between">
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#C4A882', letterSpacing: '0.04em' }}>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#C89A6E', letterSpacing: '0.04em' }}>
               {item.name}
             </span>
             <div className="flex items-center gap-2">
@@ -37,24 +37,24 @@ export default function SelectedIngredients({ items, onUpdateMl, onRemove }: Pro
                 className="outline-none"
                 style={{
                   width: '64px', height: '32px',
-                  background: '#3C3A37',
+                  background: '#2E3133',
                   border: '1px solid rgba(255,255,255,0.06)',
                   borderRadius: '2px',
                   fontFamily: "'Montserrat', sans-serif",
                   fontSize: '13px',
-                  color: '#D2C2A8',
+                  color: '#E0C8A0',
                   textAlign: 'center',
                   boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
                 }}
               />
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#5C5450', letterSpacing: '0.1em' }}>ml</span>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#6A5038', letterSpacing: '0.1em' }}>ml</span>
               <button
                 onClick={() => onRemove(item.id)}
                 style={{
                   width: '24px', height: '24px',
-                  border: '1px solid rgba(184,144,112,0.3)',
+                  border: '1px solid rgba(197,156,124,0.3)',
                   borderRadius: '2px',
-                  color: '#B89070',
+                  color: '#C59C7C',
                   background: 'transparent',
                   fontSize: '14px',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',

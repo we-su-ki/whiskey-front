@@ -13,7 +13,7 @@ export default function RecipeSearchHeader({ onSearch, onOpenFilter }: any) {
     <div
       className="sticky top-0 z-10 px-4 py-3"
       style={{
-        background: 'rgba(60,58,55,0.96)',
+        background: 'rgba(46,49,51,0.96)',
         borderBottom: '1px solid rgba(255,255,255,0.06)',
         backdropFilter: 'blur(8px)',
       }}
@@ -31,7 +31,7 @@ export default function RecipeSearchHeader({ onSearch, onOpenFilter }: any) {
               borderRadius: '2px',
               fontFamily: "'Montserrat', sans-serif",
               fontSize: '14px',
-              color: '#D2C2A8',
+              color: '#E0C8A0',
               letterSpacing: '0.08em',
               boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
             }}
@@ -43,9 +43,9 @@ export default function RecipeSearchHeader({ onSearch, onOpenFilter }: any) {
           style={{
             width: '40px', height: '40px',
             background: '#424040',
-            border: '1px solid rgba(184,144,112,0.3)',
+            border: '1px solid rgba(197,156,124,0.3)',
             borderRadius: '2px',
-            color: '#B89070',
+            color: '#C59C7C',
           }}
         >
           <SlidersHorizontal size={16} />

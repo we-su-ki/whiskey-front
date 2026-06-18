@@ -24,16 +24,16 @@ export default function LoadingObserver({ onIntersect, isLoading, isLast }: any)
             className="w-5 h-5 border-t-transparent animate-spin"
             style={{
               border: '1px solid #504D4A',
-              borderTopColor: '#B89070',
+              borderTopColor: '#C59C7C',
               borderRadius: '50%',
             }}
           />
-          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.3em', color: '#7A6A5E', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.3em', color: '#8A6A48', textTransform: 'uppercase' }}>
             Loading
           </span>
         </div>
       ) : isLast ? (
-        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.3em', color: '#5C5450', textTransform: 'uppercase' }}>
+        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.3em', color: '#6A5038', textTransform: 'uppercase' }}>
           — End of Collection —
         </span>
       ) : null}

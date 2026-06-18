@@ -44,34 +44,34 @@ export default function RecommendPage({ cocktails, query, isLoading, error, onSe
   const hasResults = !isLoading && cocktails.length > 0;
 
   return (
-    <div style={{ background: '#3C3A37', minHeight: '100%', padding: '36px 16px 32px' }}>
+    <div style={{ background: '#2E3133', minHeight: '100%', padding: '36px 16px 32px' }}>
 
       {/* ── HERO (항상 표시) ── */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: '28px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px', width: '100%' }}>
-          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, rgba(184,144,112,0.2))' }} />
-          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', color: '#5A4A40', textTransform: 'uppercase' }}>AI Powered</span>
-          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, transparent, rgba(184,144,112,0.2))' }} />
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, rgba(197,156,124,0.2))' }} />
+          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.4em', color: '#907050', textTransform: 'uppercase' }}>AI Powered</span>
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, transparent, rgba(197,156,124,0.2))' }} />
         </div>
 
-        <h1 style={{ fontFamily: "'Cinzel', serif", fontSize: '24px', letterSpacing: '0.2em', color: '#D2C2A8', textShadow: DEBOSS, fontWeight: 500, marginBottom: '10px' }}>
+        <h1 style={{ fontFamily: "'Cinzel', serif", fontSize: '24px', letterSpacing: '0.2em', color: '#E0C8A0', textShadow: DEBOSS, fontWeight: 500, marginBottom: '10px' }}>
           AI 칵테일 추천
         </h1>
-        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#5A4A40', letterSpacing: '0.04em', marginBottom: '28px', lineHeight: 1.8 }}>
+        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#A07850', letterSpacing: '0.04em', marginBottom: '28px', lineHeight: 1.8 }}>
           원하는 맛과 분위기를 말하면<br />AI가 칵테일을 추천해 드립니다
         </p>
 
         {/* Search */}
         <form onSubmit={handleSubmit} style={{ width: '100%', marginBottom: '16px' }}>
-          <div style={{ display: 'flex', border: '1px solid rgba(184,144,112,0.35)', borderRadius: '2px', background: 'rgba(40,38,36,0.7)', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.35)', marginBottom: '10px' }}>
+          <div style={{ display: 'flex', border: '1px solid rgba(197,156,124,0.35)', borderRadius: '2px', background: 'rgba(40,38,36,0.7)', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.35)', marginBottom: '10px' }}>
             <input
               type="text"
               value={input}
               onChange={e => setInput(e.target.value)}
               placeholder="어떤 칵테일을 찾고 계신가요?"
-              style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', padding: '12px 16px', fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: '#D2C2A8', letterSpacing: '0.04em' }}
+              style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', padding: '12px 16px', fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: '#E0C8A0', letterSpacing: '0.04em' }}
             />
-            <button type="submit" style={{ padding: '12px 16px', background: 'transparent', border: 'none', borderLeft: '1px solid rgba(184,144,112,0.2)', color: '#B89070', fontFamily: "'Cinzel', serif", fontSize: '14px', cursor: 'pointer' }}>
+            <button type="submit" style={{ padding: '12px 16px', background: 'transparent', border: 'none', borderLeft: '1px solid rgba(197,156,124,0.2)', color: '#C59C7C', fontFamily: "'Cinzel', serif", fontSize: '14px', cursor: 'pointer' }}>
               →
             </button>
           </div>
@@ -80,7 +80,7 @@ export default function RecommendPage({ cocktails, query, isLoading, error, onSe
               const active = alcoholFilter === opt.key;
               return (
                 <button key={opt.key} type="button" onClick={() => setAlcoholFilter(opt.key)}
-                  style={{ flex: 1, padding: '5px 0', borderRadius: '2px', border: active ? '1px solid rgba(184,144,112,0.5)' : '1px solid rgba(184,144,112,0.12)', background: active ? 'rgba(184,144,112,0.12)' : 'transparent', fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', color: active ? '#D4B890' : '#5A4A40', cursor: 'pointer' }}>
+                  style={{ flex: 1, padding: '5px 0', borderRadius: '2px', border: active ? '1px solid rgba(197,156,124,0.5)' : '1px solid rgba(197,156,124,0.12)', background: active ? 'rgba(197,156,124,0.12)' : 'transparent', fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', color: active ? '#D4A860' : '#907050', cursor: 'pointer' }}>
                   {opt.label}
                 </button>
               );
@@ -91,11 +91,11 @@ export default function RecommendPage({ cocktails, query, isLoading, error, onSe
         {/* Suggestions — 검색 전에만 */}
         {!hasQuery && !isLoading && (
           <div style={{ width: '100%' }}>
-            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.3em', color: '#4A3A30', textTransform: 'uppercase', marginBottom: '10px' }}>추천 검색어</p>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.3em', color: '#806040', textTransform: 'uppercase', marginBottom: '10px' }}>추천 검색어</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
               {SUGGESTIONS.map(s => (
                 <button key={s} onClick={() => submit(s)}
-                  style={{ padding: '6px 14px', background: 'transparent', border: '1px solid rgba(184,144,112,0.18)', borderRadius: '2px', fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#7A6A5A', cursor: 'pointer' }}>
+                  style={{ padding: '6px 14px', background: 'transparent', border: '1px solid rgba(197,156,124,0.25)', borderRadius: '2px', fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#B07850', cursor: 'pointer' }}>
                   {s}
                 </button>
               ))}
@@ -110,9 +110,9 @@ export default function RecommendPage({ cocktails, query, isLoading, error, onSe
           {/* 결과 헤더 */}
           {!isLoading && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', color: '#6A5A50', fontStyle: 'italic', whiteSpace: 'nowrap' }}>"{query}"</span>
-              <div style={{ flex: 1, height: '1px', background: 'rgba(184,144,112,0.1)' }} />
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#4A3A30', letterSpacing: '0.1em', whiteSpace: 'nowrap' }}>{cocktails.length} RESULTS</span>
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', color: '#C89A6E', fontStyle: 'italic', whiteSpace: 'nowrap' }}>"{query}"</span>
+              <div style={{ flex: 1, height: '1px', background: 'rgba(197,156,124,0.15)' }} />
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#907050', letterSpacing: '0.1em', whiteSpace: 'nowrap' }}>{cocktails.length} RESULTS</span>
             </div>
           )}
 
@@ -122,10 +122,10 @@ export default function RecommendPage({ cocktails, query, isLoading, error, onSe
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', padding: '32px 0' }}>
               <div style={{ display: 'flex', gap: '7px' }}>
                 {[0, 1, 2].map(n => (
-                  <span key={n} style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#B89070', opacity: 0.6, animation: `dot 1.2s ${n * 0.2}s infinite` }} />
+                  <span key={n} style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#C59C7C', opacity: 0.6, animation: `dot 1.2s ${n * 0.2}s infinite` }} />
                 ))}
               </div>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#5A4A40', letterSpacing: '0.06em' }}>AI가 칵테일을 찾고 있습니다</p>
+              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#A07850', letterSpacing: '0.06em' }}>AI가 칵테일을 찾고 있습니다</p>
               <style>{`@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:0.3}40%{transform:translateY(-7px);opacity:1}}`}</style>
             </div>
           )}
@@ -137,9 +137,9 @@ export default function RecommendPage({ cocktails, query, isLoading, error, onSe
           )}
 
           {!isLoading && !error && hasQuery && cocktails.length === 0 && (
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#5C5450', textAlign: 'center', padding: '28px 0', lineHeight: 1.8 }}>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '15px', color: '#A07850', textAlign: 'center', padding: '28px 0', lineHeight: 1.8 }}>
               검색 결과가 없습니다.<br />
-              <span style={{ fontSize: '13px', color: '#4A3A30' }}>다른 표현으로 시도해 보세요.</span>
+              <span style={{ fontSize: '13px', color: '#806040' }}>다른 표현으로 시도해 보세요.</span>
             </p>
           )}
 

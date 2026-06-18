@@ -36,18 +36,18 @@ export default function DesktopPage() {
   return (
     <div className="h-[100dvh] w-full flex flex-col overflow-y-auto">
       <header className="h-[84px] w-full backdrop-blur-md sticky top-0 z-50 flex items-center justify-center px-8 lg:px-16"
-        style={{ background: 'rgba(60,58,55,0.92)', borderBottom: '1px solid rgba(0,0,0,0.85)', boxShadow: '0 1px 0 rgba(255,255,255,0.055)' }}>
+        style={{ background: 'rgba(46,49,51,0.92)', borderBottom: '1px solid rgba(0,0,0,0.85)', boxShadow: '0 1px 0 rgba(255,255,255,0.055)' }}>
         <div className="w-full max-w-[1440px] flex items-center justify-between">
-          <button className="text-[26px] text-[#B89070] cursor-pointer tracking-[0.28em] transition-colors duration-300 hover:text-[#C8A880] bg-transparent border-none p-0"
+          <button className="text-[26px] text-[#C59C7C] cursor-pointer tracking-[0.28em] transition-colors duration-300 hover:text-[#C89A6E] bg-transparent border-none p-0"
             style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, textShadow: DEBOSS_TEXT }}
             onClick={() => setActiveTab('home')}>WESUKI</button>
           <nav className="flex gap-12">
             {([{ id: 'home', label: '홈' },{ id: 'recipe', label: '레시피' },{ id: 'recommend', label: '추천' },{ id: 'predict', label: '칵테일 생성' }] as const).map((tab) => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                 className="relative text-[13px] tracking-[0.22em] uppercase transition-all duration-300 bg-transparent border-none p-0 cursor-pointer"
-                style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: activeTab === tab.id ? 500 : 300, color: activeTab === tab.id ? '#B89070' : '#7A6A5E', textShadow: activeTab === tab.id ? DEBOSS_TEXT : 'none' }}>
+                style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: activeTab === tab.id ? 500 : 300, color: activeTab === tab.id ? '#C59C7C' : '#8A6A48', textShadow: activeTab === tab.id ? DEBOSS_TEXT : 'none' }}>
                 {tab.label}
-                {activeTab === tab.id && <span className="absolute left-0 -bottom-2 w-full" style={{ height: '1px', background: '#B89070', boxShadow: '0 -1px 0 rgba(0,0,0,0.6)' }} />}
+                {activeTab === tab.id && <span className="absolute left-0 -bottom-2 w-full" style={{ height: '1px', background: '#C59C7C', boxShadow: '0 -1px 0 rgba(0,0,0,0.6)' }} />}
               </button>
             ))}
           </nav>

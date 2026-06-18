@@ -29,7 +29,7 @@ export default function DesktopRecipePage() {
             boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
-          <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)' }}>
+          <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', color: '#C59C7C', textTransform: 'uppercase', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(0,0,0,0.45), 1px 1px 1px rgba(255,255,255,0.07)' }}>
             Filter
           </p>
           <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
@@ -55,7 +55,7 @@ export default function DesktopRecipePage() {
                   borderRadius: '2px',
                   fontFamily: "'Montserrat', sans-serif",
                   fontSize: '12px',
-                  color: '#D2C2A8',
+                  color: '#E0C8A0',
                   letterSpacing: '0.08em',
                   boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
                 }}
@@ -66,8 +66,8 @@ export default function DesktopRecipePage() {
               style={{
                 height: '44px',
                 padding: '0 20px',
-                background: '#B89070',
-                color: '#3C3A37',
+                background: '#C59C7C',
+                color: '#2E3133',
                 border: 'none',
                 borderRadius: '2px',
                 fontFamily: "'Montserrat', sans-serif",
@@ -85,7 +85,7 @@ export default function DesktopRecipePage() {
 
         {cocktails.length === 0 && !isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', letterSpacing: '0.3em', color: '#5C5450', textTransform: 'uppercase' }}>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', letterSpacing: '0.3em', color: '#6A5038', textTransform: 'uppercase' }}>
               검색 결과가 없습니다
             </span>
           </div>

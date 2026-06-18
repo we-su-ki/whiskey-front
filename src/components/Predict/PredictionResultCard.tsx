@@ -50,10 +50,10 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
         boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.05)',
       }}
     >
-      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', letterSpacing: '0.2em', color: '#B89070', textTransform: 'uppercase', marginBottom: '4px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', letterSpacing: '0.2em', color: '#C59C7C', textTransform: 'uppercase', marginBottom: '4px', textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>
         AI 예측 결과
       </p>
-      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#5C5450', letterSpacing: '0.08em', marginBottom: '16px' }}>
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#6A5038', letterSpacing: '0.08em', marginBottom: '16px' }}>
         선택한 재료를 기반으로 예상되는 칵테일 프로필
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '16px' }} />
@@ -67,8 +67,8 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
               fontFamily: "'Montserrat', sans-serif",
               fontSize: '11px',
               letterSpacing: '0.2em',
-              color: '#B89070',
-              border: '1px solid rgba(184,144,112,0.4)',
+              color: '#C59C7C',
+              border: '1px solid rgba(197,156,124,0.4)',
               borderRadius: '2px',
               padding: '4px 10px',
             }}
@@ -82,27 +82,27 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
         {/* ABV */}
         <div>
           <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#7A6A5E' }}>예상 알코올 도수 (ABV)</span>
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', fontWeight: 600 }}>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#8A6A48' }}>예상 알코올 도수 (ABV)</span>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#C59C7C', fontWeight: 600 }}>
               {(data.abv ?? 0).toFixed(1)}%
             </span>
           </div>
           <div style={{ width: '100%', height: '3px', background: '#383533', borderRadius: '1px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}>
-            <div style={{ height: '100%', width: `${Math.min((data.abv ?? 0) * 2.5, 100)}%`, background: '#B89070' }} />
+            <div style={{ height: '100%', width: `${Math.min((data.abv ?? 0) * 2.5, 100)}%`, background: '#C59C7C' }} />
           </div>
         </div>
 
         {stats.map((stat) => (
           <div key={stat.label}>
             <div className="flex justify-between" style={{ marginBottom: '4px' }}>
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#7A6A5E' }}>{stat.label}</span>
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#B89070', fontWeight: 600 }}>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#8A6A48' }}>{stat.label}</span>
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', color: '#C59C7C', fontWeight: 600 }}>
                 {stat.value.toFixed(1)} / 10
               </span>
             </div>
             <div style={{ width: '100%', height: '3px', background: '#383533', borderRadius: '1px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}>
               <div
-                style={{ height: '100%', width: `${Math.min(stat.value * 10, 100)}%`, background: '#B89070', transition: 'width 0.7s ease' }}
+                style={{ height: '100%', width: `${Math.min(stat.value * 10, 100)}%`, background: '#C59C7C', transition: 'width 0.7s ease' }}
               />
             </div>
           </div>

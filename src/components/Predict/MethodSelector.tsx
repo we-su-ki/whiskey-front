@@ -17,7 +17,7 @@ export default function MethodSelector({ method, setMethod }: Props) {
         marginBottom: '8px',
       }}
     >
-      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D4B890', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)' }}>
+      <p style={{ fontFamily: "'Cinzel', serif", fontSize: '13px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D4A860', marginBottom: '12px', textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)' }}>
         제조 방법
       </p>
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.07)', marginBottom: '12px' }} />
@@ -31,9 +31,9 @@ export default function MethodSelector({ method, setMethod }: Props) {
             style={
               method === m
                 ? {
-                    background: '#B89070',
-                    color: '#3C3A37',
-                    border: '1px solid #B89070',
+                    background: '#C59C7C',
+                    color: '#2E3133',
+                    border: '1px solid #C59C7C',
                     fontFamily: "'Montserrat', sans-serif",
                     fontSize: '12px',
                     letterSpacing: '0.15em',
@@ -43,8 +43,8 @@ export default function MethodSelector({ method, setMethod }: Props) {
                     fontWeight: 600,
                   }
                 : {
-                    background: '#3C3A37',
-                    color: '#7A6A5E',
+                    background: '#2E3133',
+                    color: '#8A6A48',
                     border: '1px solid rgba(255,255,255,0.05)',
                     fontFamily: "'Montserrat', sans-serif",
                     fontSize: '12px',

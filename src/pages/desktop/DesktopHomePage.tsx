@@ -16,17 +16,17 @@ function HairlineDivider({ width = 'w-10' }: { width?: string }) {
 function FeatureCard({ label, title, description, cta, onClick }: { label: string; title: string; description: React.ReactNode; cta: string; onClick: () => void }) {
   return (
     <div onClick={onClick} className="group relative overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-0.5 flex flex-col justify-between p-10 min-h-[260px]"
-      style={{ background: '#3C3A37', border: '1px solid rgba(0,0,0,0.75)', borderRadius: '3px', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05)' }}>
+      style={{ background: '#2E3133', border: '1px solid rgba(0,0,0,0.75)', borderRadius: '3px', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05)' }}>
       <div className="relative z-10">
-        <p className="text-[11px] tracking-[0.5em] uppercase mb-3" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070', opacity: 0.75, textShadow: DEBOSS_SUBTLE }}>{label}</p>
+        <p className="text-[11px] tracking-[0.5em] uppercase mb-3" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#C59C7C', opacity: 0.75, textShadow: DEBOSS_SUBTLE }}>{label}</p>
         <HairlineDivider width="w-8" />
-        <h2 className="text-[26px] tracking-[0.08em] mt-5 mb-5 transition-colors duration-300 group-hover:text-[#C8A880]"
-          style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#D2C2A8', textShadow: DEBOSS }}>{title}</h2>
-        <p className="leading-relaxed text-[15px]" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#7A6A5E', textShadow: '-1px -1px 1px rgba(0,0,0,0.4)' }}>{description}</p>
+        <h2 className="text-[26px] tracking-[0.08em] mt-5 mb-5 transition-colors duration-300 group-hover:text-[#C89A6E]"
+          style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#E0C8A0', textShadow: DEBOSS }}>{title}</h2>
+        <p className="leading-relaxed text-[15px]" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#8A6A48', textShadow: '-1px -1px 1px rgba(0,0,0,0.4)' }}>{description}</p>
       </div>
       <div className="relative z-10 flex justify-end mt-8">
-        <span className="flex items-center gap-2 text-[11px] tracking-[0.35em] uppercase transition-colors duration-300 group-hover:text-[#C8A880]"
-          style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#B89070', textShadow: DEBOSS_SUBTLE }}>
+        <span className="flex items-center gap-2 text-[11px] tracking-[0.35em] uppercase transition-colors duration-300 group-hover:text-[#C89A6E]"
+          style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400, color: '#C59C7C', textShadow: DEBOSS_SUBTLE }}>
           {cta}<span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </span>
       </div>
@@ -49,14 +49,14 @@ export default function DesktopHomePage({ onNavigate, onSearch }: Props) {
       <section className="mb-10">
         <div className="text-center -mt-6 pb-10">
           <HairlineDivider width="w-14" />
-          <h1 className="text-[48px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
-          <p className="text-[12px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
+          <h1 className="text-[48px] tracking-[0.2em] my-6" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#C59C7C', textShadow: DEBOSS }}>WESUKI</h1>
+          <p className="text-[12px] tracking-[0.45em] uppercase mb-6" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#C59C7C', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
           <HairlineDivider width="w-14" />
 
           <form onSubmit={handleSubmit} className="mx-auto mt-8" style={{ maxWidth: '480px' }}>
             <div style={{
               display: 'flex',
-              border: '1px solid rgba(184,144,112,0.35)',
+              border: '1px solid rgba(197,156,124,0.35)',
               borderRadius: '2px',
               background: 'rgba(40,38,36,0.6)',
               boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.3)',
@@ -74,7 +74,7 @@ export default function DesktopHomePage({ onNavigate, onSearch }: Props) {
                   padding: '11px 18px',
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: '16px',
-                  color: '#D2C2A8',
+                  color: '#E0C8A0',
                   letterSpacing: '0.04em',
                 }}
               />
@@ -84,16 +84,16 @@ export default function DesktopHomePage({ onNavigate, onSearch }: Props) {
                   padding: '11px 18px',
                   background: 'transparent',
                   border: 'none',
-                  borderLeft: '1px solid rgba(184,144,112,0.2)',
-                  color: '#B89070',
+                  borderLeft: '1px solid rgba(197,156,124,0.2)',
+                  color: '#C59C7C',
                   fontFamily: "'Cinzel', serif",
                   fontSize: '13px',
                   letterSpacing: '0.15em',
                   cursor: 'pointer',
                   transition: 'color 0.2s',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.color = '#D4B890')}
-                onMouseLeave={e => (e.currentTarget.style.color = '#B89070')}
+                onMouseEnter={e => (e.currentTarget.style.color = '#D4A860')}
+                onMouseLeave={e => (e.currentTarget.style.color = '#C59C7C')}
               >
                 →
               </button>

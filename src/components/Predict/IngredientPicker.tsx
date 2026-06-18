@@ -56,7 +56,7 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
             background: 'transparent',
             border: 'none',
             borderRight: '1px solid rgba(255,255,255,0.05)',
-            color: canPrev ? '#B89070' : '#3C3A37',
+            color: canPrev ? '#C59C7C' : '#2E3133',
             fontSize: '18px',
             cursor: canPrev ? 'pointer' : 'default',
             transition: 'color 0.2s',
@@ -82,10 +82,10 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: '14px',
                   letterSpacing: '0.04em',
-                  color: isActive ? '#D4B890' : '#7A6A5E',
-                  background: isActive ? 'rgba(184,144,112,0.08)' : 'transparent',
+                  color: isActive ? '#D4A860' : '#8A6A48',
+                  background: isActive ? 'rgba(197,156,124,0.08)' : 'transparent',
                   border: 'none',
-                  borderBottom: isActive ? '2px solid #B89070' : '2px solid transparent',
+                  borderBottom: isActive ? '2px solid #C59C7C' : '2px solid transparent',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
                 }}
@@ -106,7 +106,7 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
             background: 'transparent',
             border: 'none',
             borderLeft: '1px solid rgba(255,255,255,0.05)',
-            color: canNext ? '#B89070' : '#3C3A37',
+            color: canNext ? '#C59C7C' : '#2E3133',
             fontSize: '18px',
             cursor: canNext ? 'pointer' : 'default',
             transition: 'color 0.2s',
@@ -125,12 +125,12 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
           onChange={(e) => setSearchTerm(e.target.value)}
           className="w-full h-9 px-3 outline-none mb-4"
           style={{
-            background: '#3C3A37',
+            background: '#2E3133',
             border: '1px solid rgba(255,255,255,0.06)',
             borderRadius: '2px',
             fontFamily: "'Cormorant Garamond', serif",
             fontSize: '15px',
-            color: '#D2C2A8',
+            color: '#E0C8A0',
             boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.3)',
           }}
         />
@@ -145,18 +145,18 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: 'rgba(184,144,112,0.12)',
-                  border: '1px solid rgba(184,144,112,0.35)',
+                  background: 'rgba(197,156,124,0.12)',
+                  border: '1px solid rgba(197,156,124,0.35)',
                   borderRadius: '2px',
                   padding: '3px 10px',
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: '13px',
-                  color: '#C4A882',
+                  color: '#C89A6E',
                   cursor: 'pointer',
                 }}
               >
                 {item.name}
-                <span style={{ fontSize: '12px', color: '#B89070', lineHeight: 1 }}>×</span>
+                <span style={{ fontSize: '12px', color: '#C59C7C', lineHeight: 1 }}>×</span>
               </button>
             ))}
           </div>
@@ -170,9 +170,9 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
               style={
                 isSelected(item.id)
                   ? {
-                      background: '#B89070',
-                      color: '#3C3A37',
-                      border: '1px solid #B89070',
+                      background: '#C59C7C',
+                      color: '#2E3133',
+                      border: '1px solid #C59C7C',
                       fontFamily: "'Cormorant Garamond', serif",
                       fontSize: '14px',
                       letterSpacing: '0.04em',
@@ -182,9 +182,9 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
                       fontWeight: 600,
                     }
                   : {
-                      background: '#3C3A37',
-                      color: '#A89878',
-                      border: '1px solid rgba(184,144,112,0.15)',
+                      background: '#2E3133',
+                      color: '#B08860',
+                      border: '1px solid rgba(197,156,124,0.15)',
                       fontFamily: "'Cormorant Garamond', serif",
                       fontSize: '14px',
                       letterSpacing: '0.04em',
@@ -198,7 +198,7 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
             </button>
           ))}
           {filtered.length === 0 && (
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#5C5450', padding: '8px 0' }}>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#6A5038', padding: '8px 0' }}>
               검색 결과가 없습니다.
             </p>
           )}

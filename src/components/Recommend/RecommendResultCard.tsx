@@ -43,11 +43,11 @@ export default function RecommendResultCard({ cocktail, rank, onClick }: Props) 
         position: 'relative',
         overflow: 'hidden',
       }}
-      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(184,144,112,0.2)'; (e.currentTarget as HTMLDivElement).style.background = '#464442'; }}
+      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(197,156,124,0.2)'; (e.currentTarget as HTMLDivElement).style.background = '#464442'; }}
       onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(255,255,255,0.04)'; (e.currentTarget as HTMLDivElement).style.background = '#424040'; }}
     >
       {/* Rank */}
-      <div style={{ position: 'absolute', top: '14px', left: '16px', fontFamily: "'Cinzel', serif", fontSize: '10px', color: 'rgba(184,144,112,0.35)', letterSpacing: '0.1em', zIndex: 1 }}>
+      <div style={{ position: 'absolute', top: '14px', left: '16px', fontFamily: "'Cinzel', serif", fontSize: '10px', color: 'rgba(197,156,124,0.35)', letterSpacing: '0.1em', zIndex: 1 }}>
         {String(rank).padStart(2, '0')}
       </div>
 
@@ -58,7 +58,7 @@ export default function RecommendResultCard({ cocktail, rank, onClick }: Props) 
               onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')}
               onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')} />
           : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: "'Cinzel', serif", fontSize: '20px', color: 'rgba(184,144,112,0.2)' }}>W</span>
+              <span style={{ fontFamily: "'Cinzel', serif", fontSize: '20px', color: 'rgba(197,156,124,0.2)' }}>W</span>
             </div>
         }
       </div>
@@ -67,12 +67,12 @@ export default function RecommendResultCard({ cocktail, rank, onClick }: Props) 
       <div style={{ flex: 1, minWidth: 0, paddingLeft: '8px' }}>
         {/* Name + match */}
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', marginBottom: '6px' }}>
-          <h3 style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', color: '#D2C2A8', letterSpacing: '0.08em', textShadow: DEBOSS, fontWeight: 500, lineHeight: 1.3, transition: 'color 0.2s' }}
-            className="group-hover:text-[#C8A880]">
+          <h3 style={{ fontFamily: "'Cinzel', serif", fontSize: '15px', color: '#E0C8A0', letterSpacing: '0.08em', textShadow: DEBOSS, fontWeight: 500, lineHeight: 1.3, transition: 'color 0.2s' }}
+            className="group-hover:text-[#C89A6E]">
             {cocktail.name}
           </h3>
           {matchPct && (
-            <span style={{ flexShrink: 0, fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', letterSpacing: '0.1em', background: 'rgba(184,144,112,0.08)', border: '1px solid rgba(184,144,112,0.2)', borderRadius: '2px', padding: '2px 8px', marginTop: '1px' }}>
+            <span style={{ flexShrink: 0, fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#C59C7C', letterSpacing: '0.1em', background: 'rgba(197,156,124,0.08)', border: '1px solid rgba(197,156,124,0.2)', borderRadius: '2px', padding: '2px 8px', marginTop: '1px' }}>
               {matchPct}%
             </span>
           )}
@@ -81,20 +81,20 @@ export default function RecommendResultCard({ cocktail, rank, onClick }: Props) 
         {/* Meta */}
         <div style={{ display: 'flex', gap: '10px', marginBottom: '8px', alignItems: 'center' }}>
           {cocktail.methodCategory && (
-            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#5A4A40', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#907050', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
               {cocktail.methodCategory}
             </span>
           )}
           {cocktail.methodCategory && cocktail.isAlcohol != null && (
-            <span style={{ width: '1px', height: '10px', background: 'rgba(184,144,112,0.15)', display: 'inline-block' }} />
+            <span style={{ width: '1px', height: '10px', background: 'rgba(197,156,124,0.25)', display: 'inline-block' }} />
           )}
-          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#5A4A40', letterSpacing: '0.15em' }}>
+          <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#907050', letterSpacing: '0.15em' }}>
             {cocktail.isAlcohol ? 'ALCOHOL' : 'NON-ALCOHOL'}
           </span>
           {cocktail.proofInsideBracket != null && (
             <>
-              <span style={{ width: '1px', height: '10px', background: 'rgba(184,144,112,0.15)', display: 'inline-block' }} />
-              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#5A4A40', letterSpacing: '0.1em' }}>
+              <span style={{ width: '1px', height: '10px', background: 'rgba(197,156,124,0.25)', display: 'inline-block' }} />
+              <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#907050', letterSpacing: '0.1em' }}>
                 {cocktail.proofInsideBracket.toFixed(1)}%
               </span>
             </>
@@ -103,7 +103,7 @@ export default function RecommendResultCard({ cocktail, rank, onClick }: Props) 
 
         {/* Review */}
         {cocktail.reviewText && (
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#6A5A50', lineHeight: 1.6, letterSpacing: '0.02em', marginBottom: '10px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: '#C8B898', lineHeight: 1.6, letterSpacing: '0.02em', marginBottom: '10px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
             {cocktail.reviewText}
           </p>
         )}
@@ -111,7 +111,7 @@ export default function RecommendResultCard({ cocktail, rank, onClick }: Props) 
         {/* Taste tags */}
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
           {top3.map(([key]) => (
-            <span key={key} style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '12px', color: '#7A6A58', background: 'rgba(184,144,112,0.06)', border: '1px solid rgba(184,144,112,0.12)', borderRadius: '2px', padding: '2px 8px', letterSpacing: '0.04em' }}>
+            <span key={key} style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '12px', color: '#C8B898', background: 'rgba(197,156,124,0.08)', border: '1px solid rgba(197,156,124,0.2)', borderRadius: '2px', padding: '2px 8px', letterSpacing: '0.04em' }}>
               {TASTE_KR[key] ?? key}
             </span>
           ))}
@@ -119,8 +119,8 @@ export default function RecommendResultCard({ cocktail, rank, onClick }: Props) 
       </div>
 
       {/* Arrow */}
-      <div style={{ display: 'flex', alignItems: 'center', color: 'rgba(184,144,112,0.25)', fontSize: '16px', transition: 'all 0.2s', paddingRight: '4px' }}
-        className="group-hover:text-[#B89070] group-hover:translate-x-0.5">
+      <div style={{ display: 'flex', alignItems: 'center', color: 'rgba(197,156,124,0.25)', fontSize: '16px', transition: 'all 0.2s', paddingRight: '4px' }}
+        className="group-hover:text-[#C59C7C] group-hover:translate-x-0.5">
         ›
       </div>
     </div>

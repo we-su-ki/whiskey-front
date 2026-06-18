@@ -19,7 +19,7 @@ export default function PredictGuide() {
           fontFamily: "'Cinzel', serif",
           fontSize: '22px',
           letterSpacing: '0.18em',
-          color: '#D2C2A8',
+          color: '#E0C8A0',
           textShadow: DEBOSS,
           marginBottom: '8px',
           fontWeight: 500,
@@ -32,7 +32,7 @@ export default function PredictGuide() {
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: '16px',
           letterSpacing: '0.04em',
-          color: '#7A6A5E',
+          color: '#8A6A48',
           marginBottom: '24px',
           lineHeight: 1.6,
         }}
@@ -58,7 +58,7 @@ export default function PredictGuide() {
                 style={{
                   fontFamily: "'Cinzel', serif",
                   fontSize: '12px',
-                  color: '#B89070',
+                  color: '#C59C7C',
                   letterSpacing: '0.08em',
                   opacity: 0.7,
                 }}
@@ -69,7 +69,7 @@ export default function PredictGuide() {
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: '15px',
-                  color: '#C4A882',
+                  color: '#C89A6E',
                   letterSpacing: '0.04em',
                   whiteSpace: 'nowrap',
                 }}
@@ -78,7 +78,7 @@ export default function PredictGuide() {
               </span>
             </div>
             {i < steps.length - 1 && (
-              <div style={{ flex: 1, height: '1px', background: 'rgba(184,144,112,0.2)', minWidth: '12px' }} />
+              <div style={{ flex: 1, height: '1px', background: 'rgba(197,156,124,0.2)', minWidth: '12px' }} />
             )}
           </React.Fragment>
         ))}

@@ -97,7 +97,7 @@ export function DrinkCarousel() {
   if (N === 0) {
     return (
       <section className="w-full flex justify-center py-16">
-        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.2em', color: '#7A6A5E' }}>
+        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.2em', color: '#8A6A48' }}>
           LOADING...
         </span>
       </section>
@@ -107,18 +107,18 @@ export function DrinkCarousel() {
   return (
     <section className="w-full flex flex-col relative select-none py-8">
       <div className="flex items-center gap-4 px-8 mb-2">
-        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, rgba(184,144,112,0.3))' }} />
+        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, rgba(197,156,124,0.3))' }} />
         <span style={{
           fontFamily: "'Cinzel', serif",
           fontSize: '11px',
           letterSpacing: '0.3em',
           textTransform: 'uppercase',
-          color: '#B89070',
+          color: '#C59C7C',
           textShadow: '-1px -1px 1px rgba(255,255,255,0.1), 1px 1px 2px rgba(0,0,0,0.7)',
         }}>
           Today's Pick
         </span>
-        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, transparent, rgba(184,144,112,0.3))' }} />
+        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, transparent, rgba(197,156,124,0.3))' }} />
       </div>
 
       <div
@@ -154,7 +154,7 @@ export function DrinkCarousel() {
               width: activeIndex === idx ? '28px' : '4px',
               height: '3px',
               borderRadius: '1px',
-              background: activeIndex === idx ? '#B89070' : '#504D4A',
+              background: activeIndex === idx ? '#C59C7C' : '#504D4A',
               boxShadow: activeIndex === idx
                 ? '0 2px 6px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.2)'
                 : '0 1px 3px rgba(0,0,0,0.5)',

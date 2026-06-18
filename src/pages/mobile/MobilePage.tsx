@@ -54,11 +54,11 @@ export default function MobilePage() {
     <div className="w-full h-full flex justify-center items-center" style={{ background: '#383533' }}>
       <div
         className="w-full max-w-[430px] h-full flex flex-col relative overflow-hidden"
-        style={{ background: '#3C3A37' }}
+        style={{ background: '#2E3133' }}
       >
         <main
           className="flex-1 w-full overflow-y-auto"
-          style={{ paddingTop: '0px', paddingBottom: '65px', background: '#3C3A37' }}
+          style={{ paddingTop: '0px', paddingBottom: '65px', background: '#2E3133' }}
         >
           {renderContent()}
         </main>
@@ -66,7 +66,7 @@ export default function MobilePage() {
         <nav
           className="h-[65px] w-full flex justify-around items-center absolute bottom-0 left-0 z-10"
           style={{
-            background: 'rgba(60,58,55,0.97)',
+            background: 'rgba(46,49,51,0.97)',
             borderTop: '1px solid rgba(255,255,255,0.06)',
           }}
         >
@@ -86,14 +86,14 @@ export default function MobilePage() {
                       top: 0,
                       width: '32px',
                       height: '1px',
-                      background: '#B89070',
-                      boxShadow: '0 0 6px rgba(184,144,112,0.6)',
+                      background: '#C59C7C',
+                      boxShadow: '0 0 6px rgba(197,156,124,0.6)',
                     }}
                   />
                 )}
                 <Icon
                   size={18}
-                  style={{ color: isActive ? '#B89070' : '#5C5450', strokeWidth: 1.5 }}
+                  style={{ color: isActive ? '#C59C7C' : '#6A5038', strokeWidth: 1.5 }}
                 />
                 <span
                   style={{
@@ -101,7 +101,7 @@ export default function MobilePage() {
                     fontSize: '10px',
                     letterSpacing: '0.2em',
                     textTransform: 'uppercase',
-                    color: isActive ? '#B89070' : '#5C5450',
+                    color: isActive ? '#C59C7C' : '#6A5038',
                   }}
                 >
                   {label}

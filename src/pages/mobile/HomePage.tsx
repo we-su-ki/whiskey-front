@@ -21,17 +21,17 @@ export default function HomePage({ onSearch }: Props) {
   };
 
   return (
-    <div style={{ background: '#3C3A37', minHeight: '100%' }}>
+    <div style={{ background: '#2E3133', minHeight: '100%' }}>
       <div className="text-center px-6 pt-4 pb-6">
         <HairlineDivider />
-        <h1 className="text-[32px] tracking-[0.2em] my-4" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#B89070', textShadow: DEBOSS }}>WESUKI</h1>
-        <p className="text-[10px] tracking-[0.45em] uppercase mb-4" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#B89070', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
+        <h1 className="text-[32px] tracking-[0.2em] my-4" style={{ fontFamily: "'Cinzel', serif", fontWeight: 500, color: '#C59C7C', textShadow: DEBOSS }}>WESUKI</h1>
+        <p className="text-[10px] tracking-[0.45em] uppercase mb-4" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 300, color: '#C59C7C', opacity: 0.6, textShadow: DEBOSS_SUBTLE }}>Cocktail Guide</p>
         <HairlineDivider />
 
         <form onSubmit={handleSubmit} className="mt-6">
           <div style={{
             display: 'flex',
-            border: '1px solid rgba(184,144,112,0.35)',
+            border: '1px solid rgba(197,156,124,0.35)',
             borderRadius: '2px',
             background: 'rgba(40,38,36,0.6)',
             boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.3)',
@@ -49,7 +49,7 @@ export default function HomePage({ onSearch }: Props) {
                 padding: '10px 14px',
                 fontFamily: "'Cormorant Garamond', serif",
                 fontSize: '15px',
-                color: '#D2C2A8',
+                color: '#E0C8A0',
                 letterSpacing: '0.04em',
               }}
             />
@@ -59,8 +59,8 @@ export default function HomePage({ onSearch }: Props) {
                 padding: '10px 14px',
                 background: 'transparent',
                 border: 'none',
-                borderLeft: '1px solid rgba(184,144,112,0.2)',
-                color: '#B89070',
+                borderLeft: '1px solid rgba(197,156,124,0.2)',
+                color: '#C59C7C',
                 fontFamily: "'Cinzel', serif",
                 fontSize: '13px',
                 cursor: 'pointer',

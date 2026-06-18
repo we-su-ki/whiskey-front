@@ -48,7 +48,7 @@ const labelStyle: React.CSSProperties = {
   fontSize: '15px',
   letterSpacing: '0.2em',
   textTransform: 'uppercase',
-  color: '#D4B890',
+  color: '#D4A860',
   marginBottom: '10px',
   display: 'block',
   fontWeight: 600,
@@ -66,8 +66,8 @@ const emboss: React.CSSProperties = {
 };
 
 const activePill: React.CSSProperties = {
-  background: '#B89070', color: '#3C3A37',
-  border: '1px solid #B89070',
+  background: '#C59C7C', color: '#2E3133',
+  border: '1px solid #C59C7C',
   fontFamily: "'Cormorant Garamond', serif",
   fontSize: '12px', letterSpacing: '0.1em',
   padding: '6px 14px', borderRadius: '2px',
@@ -76,7 +76,7 @@ const activePill: React.CSSProperties = {
 };
 
 const inactivePill: React.CSSProperties = {
-  background: '#424040', color: '#B09878',
+  background: '#424040', color: '#C09060',
   border: '1px solid rgba(176,152,120,0.25)',
   fontFamily: "'Cormorant Garamond', serif",
   fontSize: '12px', letterSpacing: '0.1em',
@@ -100,10 +100,10 @@ function DualSlider({
   return (
     <div style={{ marginBottom: '16px' }}>
       <div className="flex justify-between items-center" style={{ marginBottom: '8px' }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', letterSpacing: '0.06em', color: '#C4A882', fontWeight: 500, textShadow: emboss.textShadow }}>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', letterSpacing: '0.06em', color: '#C89A6E', fontWeight: 500, textShadow: emboss.textShadow }}>
           {label}
         </span>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '11px', color: isDefault ? '#7A6A5E' : '#B89070', letterSpacing: '0.04em', textShadow: isDefault ? 'none' : emboss.textShadow }}>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '11px', color: isDefault ? '#8A6A48' : '#C59C7C', letterSpacing: '0.04em', textShadow: isDefault ? 'none' : emboss.textShadow }}>
           {isDefault ? '전체' : `${minVal}${abbr ?? ''} – ${maxVal}${abbr ?? ''}`}
         </span>
       </div>
@@ -111,12 +111,12 @@ function DualSlider({
       <div style={{ position: 'relative', height: '20px' }}>
         {/* Track */}
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: '2px', transform: 'translateY(-50%)', background: '#2C2A28', borderRadius: '1px' }}>
-          <div style={{ position: 'absolute', left: `${minPct}%`, width: `${maxPct - minPct}%`, height: '100%', background: '#B89070', borderRadius: '1px' }} />
+          <div style={{ position: 'absolute', left: `${minPct}%`, width: `${maxPct - minPct}%`, height: '100%', background: '#C59C7C', borderRadius: '1px' }} />
         </div>
 
         {/* Thumbs (visual only) */}
-        <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#B89070', borderRadius: '50%', border: '2px solid #3C3A37', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
-        <div style={{ position: 'absolute', top: '50%', left: `${maxPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#B89070', borderRadius: '50%', border: '2px solid #3C3A37', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
+        <div style={{ position: 'absolute', top: '50%', left: `${minPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
+        <div style={{ position: 'absolute', top: '50%', left: `${maxPct}%`, transform: 'translate(-50%, -50%)', width: '12px', height: '12px', background: '#C59C7C', borderRadius: '50%', border: '2px solid #2E3133', boxShadow: '0 1px 4px rgba(0,0,0,0.5)', pointerEvents: 'none', zIndex: 2 }} />
 
         {/* Min range input */}
         <input
@@ -222,7 +222,7 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
         style={{
           width: '100%', height: '38px',
           background: 'transparent',
-          color: '#8A7A6A',
+          color: '#907050',
           fontFamily: "'Cinzel', serif",
           fontSize: '10px', letterSpacing: '0.2em',
           textTransform: 'uppercase',
@@ -239,7 +239,7 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
           onClick={onApply}
           style={{
             width: '100%', height: '44px',
-            background: '#B89070', color: '#3C3A37',
+            background: '#C59C7C', color: '#2E3133',
             fontFamily: "'Cinzel', serif",
             fontSize: '11px', letterSpacing: '0.25em',
             textTransform: 'uppercase', fontWeight: 600,

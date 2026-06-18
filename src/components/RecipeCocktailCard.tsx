@@ -49,9 +49,9 @@ export function RecipeCocktailCard({ cocktail, onClick, className = '' }: Recipe
             fontSize: '8px',
             letterSpacing: '0.25em',
             textTransform: 'uppercase',
-            color: '#D2C2A8',
-            background: 'rgba(60,58,55,0.82)',
-            border: '1px solid rgba(184,144,112,0.3)',
+            color: '#E0C8A0',
+            background: 'rgba(46,49,51,0.82)',
+            border: '1px solid rgba(197,156,124,0.3)',
             borderRadius: '2px',
             padding: '3px 8px',
             backdropFilter: 'blur(4px)',
@@ -75,7 +75,7 @@ export function RecipeCocktailCard({ cocktail, onClick, className = '' }: Recipe
             fontFamily: "'Cinzel', serif",
             fontSize: '12px',
             fontWeight: 500,
-            color: '#D2C2A8',
+            color: '#E0C8A0',
             textShadow: '-1px -1px 1px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.07)',
           }}
         >
@@ -89,12 +89,12 @@ export function RecipeCocktailCard({ cocktail, onClick, className = '' }: Recipe
                 <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.85)' }}>
                   {taste.label}
                 </span>
-                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#C8986A' }}>
+                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#C59C7C' }}>
                   {taste.value.toFixed(1)}
                 </span>
               </div>
               <div style={{ width: '100%', height: '1px', background: 'rgba(255,255,255,0.08)' }}>
-                <div style={{ height: '100%', width: `${Math.min(taste.value * 10, 100)}%`, background: '#B89070' }} />
+                <div style={{ height: '100%', width: `${Math.min(taste.value * 10, 100)}%`, background: '#C59C7C' }} />
               </div>
             </div>
           ))}

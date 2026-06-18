@@ -16,8 +16,8 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
       style={{
         height: '64px',
         padding: '0 20px',
-        background: isActive ? '#B89070' : '#424040',
-        border: isActive ? '1px solid #B89070' : '1px solid rgba(255,255,255,0.05)',
+        background: isActive ? '#C59C7C' : '#424040',
+        border: isActive ? '1px solid #C59C7C' : '1px solid rgba(255,255,255,0.05)',
         borderRadius: '3px',
         cursor: isActive ? 'pointer' : 'not-allowed',
         opacity: disabled && !isLoading ? 0.4 : 1,
@@ -31,7 +31,7 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
           fontFamily: "'Cinzel', serif",
           fontSize: '15px',
           letterSpacing: '0.18em',
-          color: isActive ? '#3C3A37' : '#7A6A5E',
+          color: isActive ? '#2E3133' : '#8A6A48',
           fontWeight: 500,
           margin: 0,
         }}>
@@ -41,7 +41,7 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
           fontFamily: "'Montserrat', sans-serif",
           fontSize: '11px',
           letterSpacing: '0.2em',
-          color: isActive ? 'rgba(60,58,55,0.7)' : '#5C5450',
+          color: isActive ? 'rgba(46,49,51,0.7)' : '#6A5038',
           marginTop: '3px',
         }}>
           {method} 방식으로 추천받기
@@ -51,9 +51,9 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
         className="flex items-center justify-center"
         style={{
           width: '36px', height: '36px',
-          border: `2px solid ${isActive ? '#3C3A37' : '#504D4A'}`,
+          border: `2px solid ${isActive ? '#2E3133' : '#504D4A'}`,
           borderRadius: '50%',
-          color: isActive ? '#3C3A37' : '#5C5450',
+          color: isActive ? '#2E3133' : '#6A5038',
           fontSize: '14px',
         }}
       >

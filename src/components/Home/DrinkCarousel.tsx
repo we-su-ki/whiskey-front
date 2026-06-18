@@ -1,7 +1,7 @@
 ﻿// src/components/Home/DrinkCarousel.tsx
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { fetchCocktails } from '../../api';
-import CocktailDetailModal from '../CocktailDetailModal';
+import DesktopCocktailDetailModal from '../DesktopCocktailDetailModal';
 import { CocktailCard } from '../CocktailCard';
 import type { Cocktail } from '../../types';
 
@@ -164,7 +164,7 @@ export function DrinkCarousel() {
       </div>
 
       {selectedCocktail && (
-        <CocktailDetailModal cocktail={selectedCocktail} onClose={() => setSelectedCocktail(null)} />
+        <DesktopCocktailDetailModal cocktail={selectedCocktail} onClose={() => setSelectedCocktail(null)} />
       )}
     </section>
   );

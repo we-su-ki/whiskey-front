@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import CocktailDetailModal from '../../components/CocktailDetailModal';
+import DesktopCocktailDetailModal from '../../components/DesktopCocktailDetailModal';
 import FilterContent from '../../components/Recipe/FilterContent';
 import CocktailGrid from '../../components/Recipe/CocktailGrid';
 import LoadingObserver from '../../components/LoadingObserver';
@@ -107,7 +107,7 @@ export default function DesktopRecipePage() {
       </div>
 
       {selectedCocktail && (
-        <CocktailDetailModal cocktail={selectedCocktail} onClose={() => setSelectedCocktail(null)} />
+        <DesktopCocktailDetailModal cocktail={selectedCocktail} onClose={() => setSelectedCocktail(null)} />
       )}
     </div>
   );

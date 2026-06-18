@@ -51,13 +51,15 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
         className="flex items-center justify-center"
         style={{
           width: '36px', height: '36px',
-          border: `2px solid ${isActive ? '#2E3133' : '#504D4A'}`,
-          borderRadius: '50%',
+          border: `1px solid ${isActive ? 'rgba(46,49,51,0.4)' : '#504D4A'}`,
+          borderRadius: '2px',
           color: isActive ? '#2E3133' : '#6A5038',
-          fontSize: '14px',
+          fontFamily: "'Cinzel', serif",
+          fontSize: '18px',
+          letterSpacing: 0,
         }}
       >
-        ▶
+        →
       </div>
     </button>
   );

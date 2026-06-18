@@ -86,10 +86,10 @@ export function RecipeCocktailCard({ cocktail, onClick, className = '' }: Recipe
           {topThreeTastes.map((taste, tIdx) => (
             <div key={tIdx}>
               <div className="flex items-center justify-between mb-1">
-                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.6)' }}>
+                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(210,194,168,0.85)' }}>
                   {taste.label}
                 </span>
-                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '9px', color: '#B89070' }}>
+                <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: '#C8986A' }}>
                   {taste.value.toFixed(1)}
                 </span>
               </div>

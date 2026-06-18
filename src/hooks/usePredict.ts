@@ -31,6 +31,11 @@ export function usePredict() {
       .catch(console.error);
   }, []);
 
+  const CATEGORY_ORDER = [
+    '증류주', '리큐르', '와인 / 베르무트', '맥주 / 사이다',
+    '시럽류', '포장 주스 & 믹서', '냉장 / 팬트리', '생과일 / 채소', '비터·팅크처',
+  ];
+
   const groupedCategories = useMemo(() => {
     const groups = ingredients.reduce((acc, item) => {
       const title = categoryMap[item.category] ?? '기타';
@@ -39,10 +44,13 @@ export function usePredict() {
       return acc;
     }, {} as Record<string, Ingredient[]>);
 
-    return Object.entries(groups).map(([title, items]) => ({
-      title,
-      items,
-    }));
+    return Object.entries(groups)
+      .sort(([a], [b]) => {
+        const ai = CATEGORY_ORDER.indexOf(a);
+        const bi = CATEGORY_ORDER.indexOf(b);
+        return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+      })
+      .map(([title, items]) => ({ title, items }));
   }, [ingredients]);
 
   const toggleIngredient = (ingredient: Ingredient) => {

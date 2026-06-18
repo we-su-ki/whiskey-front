@@ -162,7 +162,7 @@ export default function IngredientPicker({ groupedCategories, isSelected, onTogg
           </div>
         )}
 
-        <div className="flex flex-wrap gap-2 max-h-52 overflow-y-auto scrollbar-none">
+        <div className="flex flex-wrap gap-2 max-h-52 overflow-y-auto scrollbar-thin-gold">
           {filtered.map((item) => (
             <button
               key={item.id}

@@ -42,11 +42,9 @@ export default function CreatePage() {
 
         <MethodSelector method={method} setMethod={setMethod} />
 
-        {prediction && (
-          <div ref={predictionRef} className="scroll-mt-[60px]">
-            <PredictionResultCard prediction={prediction} />
-          </div>
-        )}
+        <div ref={predictionRef} className="scroll-mt-[60px]">
+          <PredictionResultCard prediction={prediction} />
+        </div>
 
         <PredictionButton
           onClick={handlePredict}

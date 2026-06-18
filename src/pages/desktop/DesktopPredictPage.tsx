@@ -48,11 +48,9 @@ export default function DesktopPredictPage() {
       >
         <MethodSelector method={method} setMethod={setMethod} />
 
-        {prediction && (
-          <div ref={predictionRef} className="scroll-mt-[120px]">
-            <PredictionResultCard prediction={prediction} />
-          </div>
-        )}
+        <div ref={predictionRef} className="scroll-mt-[120px]">
+          <PredictionResultCard prediction={prediction} />
+        </div>
 
         <PredictionButton
           onClick={handlePredict}

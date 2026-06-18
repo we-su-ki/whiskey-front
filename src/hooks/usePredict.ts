@@ -19,7 +19,7 @@ export type MethodType = '' | 'Shake' | 'Stir' | 'NONE' | 'Build' | 'Blend' | 'F
 export function usePredict() {
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<any[]>([]);
-  const [method, setMethod] = useState<MethodType>('');
+  const [method, setMethod] = useState<MethodType>('Build');
   const [isLoading, setIsLoading] = useState(false);
   const [prediction, setPrediction] = useState<TasteProfile | null>(null);
 

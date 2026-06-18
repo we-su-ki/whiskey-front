@@ -1,33 +1,41 @@
 ﻿import type { TasteProfile } from '../../types';
 
 interface PredictionResultCardProps {
-  prediction: TasteProfile;
+  prediction: TasteProfile | null;
 }
 
+const ZERO: TasteProfile = {
+  sweetness: 0, sourness: 0, bitterness: 0, umamiSalty: 0,
+  fruity: 0, citrus: 0, floral: 0, herbal: 0, spicy: 0,
+  woodySmoky: 0, body: 0, fizzy: 0, abv: 0,
+};
+
 export default function PredictionResultCard({ prediction }: PredictionResultCardProps) {
+  const data = prediction ?? ZERO;
+
   const stats = [
-    { label: '단맛', value: prediction.sweetness },
-    { label: '산미', value: prediction.sourness },
-    { label: '쓴맛', value: prediction.bitterness },
-    { label: '감칠/짠맛', value: prediction.umamiSalty },
-    { label: '과일향', value: prediction.fruity },
-    { label: '시트러스', value: prediction.citrus },
-    { label: '플로럴', value: prediction.floral },
-    { label: '허브', value: prediction.herbal },
-    { label: '스파이시', value: prediction.spicy },
-    { label: '우디/스모키', value: prediction.woodySmoky },
-    { label: '바디감', value: prediction.body },
-    { label: '탄산감', value: prediction.fizzy },
+    { label: '단맛', value: data.sweetness },
+    { label: '산미', value: data.sourness },
+    { label: '쓴맛', value: data.bitterness },
+    { label: '감칠/짠맛', value: data.umamiSalty },
+    { label: '과일향', value: data.fruity },
+    { label: '시트러스', value: data.citrus },
+    { label: '플로럴', value: data.floral },
+    { label: '허브', value: data.herbal },
+    { label: '스파이시', value: data.spicy },
+    { label: '우디/스모키', value: data.woodySmoky },
+    { label: '바디감', value: data.body },
+    { label: '탄산감', value: data.fizzy },
   ];
 
   const topFlavors = [
-    { label: '달콤함', value: prediction.sweetness },
-    { label: '상큼함', value: prediction.sourness },
-    { label: '쌉쌀함', value: prediction.bitterness },
-    { label: '과일향', value: prediction.fruity },
-    { label: '시트러스', value: prediction.citrus },
-    { label: '청량감', value: prediction.fizzy },
-    { label: '묵직함', value: prediction.body },
+    { label: '달콤함', value: data.sweetness },
+    { label: '상큼함', value: data.sourness },
+    { label: '쌉쌀함', value: data.bitterness },
+    { label: '과일향', value: data.fruity },
+    { label: '시트러스', value: data.citrus },
+    { label: '청량감', value: data.fizzy },
+    { label: '묵직함', value: data.body },
   ]
     .sort((a, b) => b.value - a.value)
     .slice(0, 3);
@@ -76,11 +84,11 @@ export default function PredictionResultCard({ prediction }: PredictionResultCar
           <div className="flex justify-between" style={{ marginBottom: '4px' }}>
             <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#7A6A5E' }}>예상 알코올 도수 (ABV)</span>
             <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '10px', color: '#B89070', fontWeight: 600 }}>
-              {(prediction.abv ?? 0).toFixed(1)}%
+              {(data.abv ?? 0).toFixed(1)}%
             </span>
           </div>
           <div style={{ width: '100%', height: '3px', background: '#383533', borderRadius: '1px', overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.35)' }}>
-            <div style={{ height: '100%', width: `${Math.min((prediction.abv ?? 0) * 2.5, 100)}%`, background: '#B89070' }} />
+            <div style={{ height: '100%', width: `${Math.min((data.abv ?? 0) * 2.5, 100)}%`, background: '#B89070' }} />
           </div>
         </div>
 

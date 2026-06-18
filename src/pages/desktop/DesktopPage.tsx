@@ -34,8 +34,8 @@ export default function DesktopPage() {
   };
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col overflow-y-auto">
-      <header className="h-[84px] w-full backdrop-blur-md sticky top-0 z-50 flex items-center justify-center px-8 lg:px-16"
+    <div className="h-[100dvh] w-full flex flex-col">
+      <header className="h-[84px] w-full shrink-0 backdrop-blur-md z-50 flex items-center justify-center px-8 lg:px-16"
         style={{ background: 'rgba(46,49,51,0.92)', borderBottom: '1px solid rgba(0,0,0,0.85)', boxShadow: '0 1px 0 rgba(255,255,255,0.055)' }}>
         <div className="w-full max-w-[1440px] flex items-center justify-between">
           <button className="text-[26px] text-[#C59C7C] cursor-pointer tracking-[0.28em] transition-colors duration-300 hover:text-[#C89A6E] bg-transparent border-none p-0"
@@ -53,7 +53,7 @@ export default function DesktopPage() {
           </nav>
         </div>
       </header>
-      <main className="flex-1 w-full flex justify-center py-10 px-8 lg:px-16">
+      <main className="flex-1 w-full overflow-y-auto flex justify-center py-10 px-8 lg:px-16">
         <div className="w-full max-w-[1440px] p-8">
           {activeTab === 'home' && <DesktopHomePage onNavigate={setActiveTab} onSearch={handleSearch} />}
           {activeTab === 'recipe' && <DesktopRecipePage />}

@@ -19,7 +19,7 @@ export default function DesktopRecipePage() {
   return (
     <div className="flex gap-8 items-start animate-fadeIn">
       {/* Sidebar filter */}
-      <aside className="w-[260px] shrink-0 sticky top-[100px]">
+      <aside className="w-[260px] shrink-0 sticky top-0">
         <div
           style={{
             background: '#424040',

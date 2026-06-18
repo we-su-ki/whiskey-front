@@ -40,8 +40,8 @@ export default function PredictGuide() {
         재료를 조합하면 AI가 칵테일의 맛 프로필을 예측합니다.
       </p>
 
-      {/* Steps — horizontal */}
-      <div className="flex items-center gap-0 overflow-x-auto scrollbar-none">
+      {/* Steps — horizontal, desktop only */}
+      <div className="hidden md:flex items-center gap-0 overflow-x-auto scrollbar-none">
         {steps.map((step, i) => (
           <React.Fragment key={step.num}>
             <div

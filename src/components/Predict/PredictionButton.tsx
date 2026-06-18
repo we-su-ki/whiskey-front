@@ -35,7 +35,7 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
           fontWeight: 500,
           margin: 0,
         }}>
-          {isLoading ? '생성 중...' : '칵테일 생성'}
+          {isLoading ? '예측 중...' : '상세보기'}
         </p>
         <p style={{
           fontFamily: "'Montserrat', sans-serif",
@@ -44,7 +44,7 @@ export default function PredictionButton({ onClick, isLoading, disabled, method 
           color: isActive ? 'rgba(46,49,51,0.7)' : '#6A5038',
           marginTop: '3px',
         }}>
-          {method} 방식으로 추천받기
+          예측 결과 상세보기
         </p>
       </div>
       <div

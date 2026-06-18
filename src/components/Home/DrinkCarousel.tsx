@@ -46,6 +46,11 @@ export function DrinkCarousel() {
     container.style.scrollBehavior = 'auto';
     container.scrollLeft = centerOffset;
 
+    // 초기 activeIndex를 뷰포트 중앙 기준으로 설정
+    const hw = container.clientWidth / 2;
+    const initIdx = Math.round((centerOffset + hw - CARD_WIDTH / 2) / SCROLL_AMOUNT);
+    setActiveIndex(((initIdx % N) + N) % N);
+
     let isWarping = false;
 
     const moveNext = () => {
@@ -78,7 +83,9 @@ export function DrinkCarousel() {
         requestAnimationFrame(() => { isWarping = false; });
       }
 
-      const displayIndex = Math.round(currentScroll / SCROLL_AMOUNT);
+      // 뷰포트 중앙에 있는 카드를 active로
+      const centerPos = currentScroll + container.clientWidth / 2 - CARD_WIDTH / 2;
+      const displayIndex = Math.round(centerPos / SCROLL_AMOUNT);
       setActiveIndex(((displayIndex % N) + N) % N);
     };
 
@@ -146,9 +153,11 @@ export function DrinkCarousel() {
         {drinks.map((_, idx) => (
           <button
             key={idx}
-            onClick={() =>
-              scrollRef.current?.scrollTo({ left: centerOffset + idx * SCROLL_AMOUNT, behavior: 'smooth' })
-            }
+            onClick={() => {
+              const el = scrollRef.current;
+              if (!el) return;
+              el.scrollTo({ left: centerOffset + idx * SCROLL_AMOUNT - el.clientWidth / 2 + CARD_WIDTH / 2, behavior: 'smooth' });
+            }}
             className="transition-all duration-300"
             style={{
               width: activeIndex === idx ? '28px' : '4px',

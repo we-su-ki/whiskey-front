@@ -44,7 +44,7 @@ export default function RecommendPage({ cocktails, query, isLoading, error, onSe
   const hasResults = !isLoading && cocktails.length > 0;
 
   return (
-    <div style={{ background: '#2E3133', minHeight: '100%', padding: '36px 16px 32px' }}>
+    <div style={{ background: '#2E3133', minHeight: 'calc(100dvh - 65px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '32px 16px' }}>
 
       {/* ── HERO (항상 표시) ── */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: '28px' }}>

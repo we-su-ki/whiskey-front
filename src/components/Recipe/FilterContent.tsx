@@ -44,9 +44,9 @@ type Props = {
 };
 
 const labelStyle: React.CSSProperties = {
-  fontFamily: "'Montserrat', sans-serif",
-  fontSize: '12px',
-  letterSpacing: '0.28em',
+  fontFamily: "'Cinzel', serif",
+  fontSize: '15px',
+  letterSpacing: '0.2em',
   textTransform: 'uppercase',
   color: '#D4B890',
   marginBottom: '10px',
@@ -61,22 +61,28 @@ const dividerStyle: React.CSSProperties = {
   marginBottom: '14px',
 };
 
+const emboss: React.CSSProperties = {
+  textShadow: '-1px -1px 1px rgba(255,255,255,0.12), 1px 1px 2px rgba(0,0,0,0.7)',
+};
+
 const activePill: React.CSSProperties = {
   background: '#B89070', color: '#3C3A37',
   border: '1px solid #B89070',
-  fontFamily: "'Montserrat', sans-serif",
-  fontSize: '12px', letterSpacing: '0.12em',
+  fontFamily: "'Cormorant Garamond', serif",
+  fontSize: '12px', letterSpacing: '0.1em',
   padding: '6px 14px', borderRadius: '2px',
   cursor: 'pointer', fontWeight: 600,
+  textShadow: '0 1px 1px rgba(255,255,255,0.2), 0 -1px 1px rgba(0,0,0,0.3)',
 };
 
 const inactivePill: React.CSSProperties = {
   background: '#424040', color: '#B09878',
   border: '1px solid rgba(176,152,120,0.25)',
-  fontFamily: "'Montserrat', sans-serif",
-  fontSize: '12px', letterSpacing: '0.12em',
+  fontFamily: "'Cormorant Garamond', serif",
+  fontSize: '12px', letterSpacing: '0.1em',
   padding: '6px 14px', borderRadius: '2px',
   cursor: 'pointer',
+  ...emboss,
 };
 
 function DualSlider({
@@ -94,10 +100,10 @@ function DualSlider({
   return (
     <div style={{ marginBottom: '16px' }}>
       <div className="flex justify-between items-center" style={{ marginBottom: '8px' }}>
-        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '12px', letterSpacing: '0.08em', color: '#C4A882', fontWeight: 500 }}>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '13px', letterSpacing: '0.06em', color: '#C4A882', fontWeight: 500, textShadow: emboss.textShadow }}>
           {label}
         </span>
-        <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '11px', color: isDefault ? '#7A6A5E' : '#B89070', letterSpacing: '0.04em' }}>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '11px', color: isDefault ? '#7A6A5E' : '#B89070', letterSpacing: '0.04em', textShadow: isDefault ? 'none' : emboss.textShadow }}>
           {isDefault ? '전체' : `${minVal}${abbr ?? ''} – ${maxVal}${abbr ?? ''}`}
         </span>
       </div>
@@ -217,9 +223,10 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
           width: '100%', height: '38px',
           background: 'transparent',
           color: '#8A7A6A',
-          fontFamily: "'Montserrat', sans-serif",
-          fontSize: '11px', letterSpacing: '0.25em',
+          fontFamily: "'Cinzel', serif",
+          fontSize: '10px', letterSpacing: '0.2em',
           textTransform: 'uppercase',
+          textShadow: emboss.textShadow,
           border: '1px solid rgba(255,255,255,0.06)',
           borderRadius: '2px', cursor: 'pointer',
         }}
@@ -233,9 +240,10 @@ export default function FilterContent({ params, setParams, onApply, showApplyBut
           style={{
             width: '100%', height: '44px',
             background: '#B89070', color: '#3C3A37',
-            fontFamily: "'Montserrat', sans-serif",
-            fontSize: '12px', letterSpacing: '0.3em',
+            fontFamily: "'Cinzel', serif",
+            fontSize: '11px', letterSpacing: '0.25em',
             textTransform: 'uppercase', fontWeight: 600,
+            textShadow: '0 1px 1px rgba(255,255,255,0.15), 0 -1px 1px rgba(0,0,0,0.4)',
             border: 'none', borderRadius: '2px', cursor: 'pointer',
           }}
         >
